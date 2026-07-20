@@ -87,7 +87,7 @@ export async function calculateCharacterStats(enkaData: any, slot: number) {
         configType: orchestrator.configType,
         
         scores: {
-            originalSimScore: orchestrator.originalSimScore,
+            originalSimScore: orchestrator.originalSimResult.simScore,
             benchmarkSimScore: orchestrator.benchmarkSimScore,
             perfectionSimScore: orchestrator.perfectionSimScore,
             benchmarkBaselineScore: orchestrator.benchmarkBaselineScore,
@@ -100,7 +100,25 @@ export async function calculateCharacterStats(enkaData: any, slot: number) {
             spd: baseStats.SPD.get(),
             critRate: baseStats.CR.get(),
             critDmg: baseStats.CD.get(),
-            dmgPercent: baseStats.ELEMENTAL_DMG?.get() || 0
+            dmgPercent: baseStats.ELEMENTAL_DMG?.get() || 0,
+            // additional stats from BasicKey
+            hpPercent: baseStats.HP_P.get(),
+            atkPercent: baseStats.ATK_P.get(),
+            defPercent: baseStats.DEF_P.get(),
+            spdPercent: baseStats.SPD_P.get(),
+            ehr: baseStats.EHR.get(),
+            res: baseStats.RES.get(),
+            be: baseStats.BE.get(),
+            err: baseStats.ERR.get(),
+            ohb: baseStats.OHB.get(),
+            physicalDmgBoost: baseStats.PHYSICAL_DMG_BOOST.get(),
+            fireDmgBoost: baseStats.FIRE_DMG_BOOST.get(),
+            iceDmgBoost: baseStats.ICE_DMG_BOOST.get(),
+            lightningDmgBoost: baseStats.LIGHTNING_DMG_BOOST.get(),
+            windDmgBoost: baseStats.WIND_DMG_BOOST.get(),
+            quantumDmgBoost: baseStats.QUANTUM_DMG_BOOST.get(),
+            imaginaryDmgBoost: baseStats.IMAGINARY_DMG_BOOST.get(),
+            elation: baseStats.ELATION?.get() || 0,
         },
 
         combatStats: {
@@ -112,7 +130,32 @@ export async function calculateCharacterStats(enkaData: any, slot: number) {
             critDmg: orchestrator.originalSimResult.primaryActionStats?.sourceEntityCD || combatStats['CRIT DMG'],
             dmgPercent: orchestrator.originalSimResult.primaryActionStats ? 
                 (orchestrator.originalSimResult.primaryActionStats.sourceEntityElementDmgBoost + orchestrator.originalSimResult.primaryActionStats.BOOST) :
-                getElementalDmgFromContainer(orchestrator.originalSimResult.x, getGameMetadata().characters[targetCharacter.id].element)
+                getElementalDmgFromContainer(orchestrator.originalSimResult.x, getGameMetadata().characters[targetCharacter.id].element),
+            // additional stats from toComputedStatsObject()
+            hpPercent: combatStats['HP%'],
+            atkPercent: combatStats['ATK%'],
+            defPercent: combatStats['DEF%'],
+            spdPercent: combatStats['SPD%'],
+            ehr: combatStats['Effect Hit Rate'],
+            res: combatStats['Effect RES'],
+            be: combatStats['Break Effect'],
+            err: combatStats['Energy Regeneration Rate'],
+            ohb: combatStats['Outgoing Healing Boost'],
+            physicalDmgBoost: combatStats['Physical DMG Boost'],
+            fireDmgBoost: combatStats['Fire DMG Boost'],
+            iceDmgBoost: combatStats['Ice DMG Boost'],
+            lightningDmgBoost: combatStats['Lightning DMG Boost'],
+            windDmgBoost: combatStats['Wind DMG Boost'],
+            quantumDmgBoost: combatStats['Quantum DMG Boost'],
+            imaginaryDmgBoost: combatStats['Imaginary DMG Boost'],
+            elation: combatStats['Elation'] || 0,
+            boost: combatStats['BOOST'] || 0,
+            vulnerability: combatStats['VULNERABILITY'] || 0,
+            resPen: combatStats['RES_PEN'] || 0,
+            defPen: combatStats['DEF_PEN'] || 0,
+            ehp: combatStats['EHP'] || 0,
+            dmgReduction: combatStats['DMG_RED'] || 0,
+            effectResPen: combatStats['EFFECT_RES_PEN'] || 0,
         }
     }
 }
