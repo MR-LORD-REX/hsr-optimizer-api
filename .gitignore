@@ -1,0 +1,5 @@
+.enka_py/
+.venv/
+test.py
+package-lock.json
+node_modules
