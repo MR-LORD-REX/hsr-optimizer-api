@@ -1,17 +1,18 @@
 FROM node:26-slim
 
+RUN apt-get update && apt-get install -y git && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 
-# Install root dependencies (express, vite, vite-node)
+
 COPY package.json package-lock.json* ./
 RUN npm install
 
-# Copy submodule and install its dependencies (needed for aliases and assets)
-COPY hsr-optimizer/ ./hsr-optimizer/
+RUN git clone https://github.com/fribbels/hsr-optimizer.git hsr-optimizer
+
 WORKDIR /app/hsr-optimizer
 RUN npm install --include=dev
 
-# Copy server files and config
 WORKDIR /app
 COPY server.ts utils.ts vite.server.config.ts ./
 
