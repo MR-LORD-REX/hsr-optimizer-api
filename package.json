@@ -1,11 +1,13 @@
 {
   "scripts": {
-    "build": "npm install --include=dev && cd hsr-optimizer && npm install --include=dev",
-    "start": "cd hsr-optimizer && ./node_modules/.bin/vite-node --config vite.config.ts ../server.ts"
+    "build": "cd hsr-optimizer && npm install --include=dev",
+    "start": "node_modules/.bin/vite-node --config vite.server.config.ts server.ts"
   },
   "dependencies": {
     "@types/express": "^5.0.6",
     "express": "^5.2.1",
-    "vite-node": "^1.0.0"
+    "vite": "^6.0.0",
+    "vite-node": "^3.0.0",
+    "vite-tsconfig-paths": "^6.1.1"
   }
 }
