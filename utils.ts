@@ -4,6 +4,7 @@ import { prepareOrchestrator, executeOrchestrator } from './hsr-optimizer/src/li
 import { getScoringMetadata } from './hsr-optimizer/src/lib/stores/scoring/scoringStore'
 import { getGameMetadata } from './hsr-optimizer/src/lib/state/gameMetadata'
 import { getElementalDmgFromContainer } from './hsr-optimizer/src/lib/scoring/simScoringUtils'
+import { listConfigs } from './hsr-optimizer/src/lib/scoring/scoringConfig'
 
 interface CacheEntry {
     data: any;
@@ -33,7 +34,14 @@ export async function calculateCharacterStats(enkaData: any, slot: number) {
     // Clone to avoid mutating cached data
     let enkaDataClone = JSON.parse(JSON.stringify(enkaData));
     let characters = processEnkaData(enkaDataClone)
-    let converted = characters.map(c => CharacterConverter.convert(c))
+    
+    // Filter out characters with missing relic subAffix data (causes substats crash)
+    const validCharacters = characters.filter((c: any) => {
+        const relics = c.relics ?? []
+        return relics.every((r: any) => Array.isArray(r.subAffixList))
+    })
+    
+    let converted = validCharacters.map((c: any) => CharacterConverter.convert(c))
     
     if (slot < 0 || slot >= converted.length) {
         throw new Error(`Slot out of range. Valid slots: 0 to ${converted.length - 1}`)
@@ -41,17 +49,14 @@ export async function calculateCharacterStats(enkaData: any, slot: number) {
     
     let targetCharacter = converted[slot]
     
-    console.log("Target character ID:", targetCharacter.id);
-    console.log("Game metadata character exists:", !!getGameMetadata().characters?.[targetCharacter.id]);
-    
     const scoringMetadata = getScoringMetadata(targetCharacter.id)
 
-    const { ScoringConfigType } = await import('./hsr-optimizer/src/types/metadata')
-    
-    const config: any = {
-        configType: ScoringConfigType.DPS,
-        simulation: scoringMetadata.simulation
+    // Auto-select the first valid config (DPS → BUFFER → HEAL → SHIELD), same as website
+    const configs = listConfigs(scoringMetadata)
+    if (configs.length === 0) {
+        throw new Error(`No scoring config available for character ${targetCharacter.id}`)
     }
+    const config = configs[0]
 
     const orchestrator = prepareOrchestrator(
         targetCharacter as any, 
@@ -70,7 +75,7 @@ export async function calculateCharacterStats(enkaData: any, slot: number) {
     
     return {
         characterId: targetCharacter.id,
-        defaultTeammatesUsed: scoringMetadata.simulation!.teammates.map(t => ({
+        defaultTeammatesUsed: config.simulation.teammates.map(t => ({
             characterId: t.characterId,
             icon: `https://github.com/fribbels/hsr-optimizer/raw/main/public/assets/icon/avatar/${t.characterId}.webp`,
             eidolon: t.characterEidolon,
