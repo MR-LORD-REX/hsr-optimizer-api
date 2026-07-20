@@ -72,10 +72,10 @@ export async function calculateCharacterStats(enkaData: any, slot: number) {
         characterId: targetCharacter.id,
         defaultTeammatesUsed: scoringMetadata.simulation!.teammates.map(t => ({
             characterId: t.characterId,
-            icon: `https://github.com/fribbels/hsr-optimizer/blob/main/public/assets/icon/avatar/${t.characterId}.webp`,
+            icon: `https://github.com/fribbels/hsr-optimizer/raw/main/public/assets/icon/avatar/${t.characterId}.webp`,
             eidolon: t.characterEidolon,
             lightConeId: t.lightCone,
-            lightConeIcon: t.lightCone ? `https://github.com/fribbels/hsr-optimizer/blob/main/public/assets/icon/light_cone/${t.lightCone}.webp` : null,
+            lightConeIcon: t.lightCone ? `https://github.com/fribbels/hsr-optimizer/raw/main/public/assets/icon/light_cone/${t.lightCone}.webp` : null,
             superimposition: t.lightConeSuperimposition
         })),
         percent: orchestrator.percent,
