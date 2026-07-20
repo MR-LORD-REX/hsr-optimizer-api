@@ -1,7 +1,7 @@
 {
   "scripts": {
     "build": "npm install && cd hsr-optimizer && npm install",
-    "start": "cd hsr-optimizer && npx vite-node ../server.ts"
+    "start": "cd hsr-optimizer && npx vite-node --config vite.config.ts ../server.ts"
   },
   "dependencies": {
     "@types/express": "^5.0.6",
