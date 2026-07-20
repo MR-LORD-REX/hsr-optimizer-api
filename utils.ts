@@ -11,69 +11,116 @@ interface CacheEntry {
     timestamp: number;
 }
 
-const enkaCache = new Map<string, CacheEntry>();
+const CACHE_TTL = 5 * 60 * 1000
+const enkaCache = new Map<string, CacheEntry>()
+const simResultCache = new Map<string, CacheEntry>()
+const inFlightSims = new Map<string, Promise<any>>()
+
+const MAX_CONCURRENT_SIMS = 6
+let activeSims = 0
+const simQueue: Array<() => void> = []
+
+function acquireSemaphore(): Promise<void> {
+    return new Promise((resolve) => {
+        if (activeSims < MAX_CONCURRENT_SIMS) {
+            activeSims++
+            resolve()
+        } else {
+            simQueue.push(() => { activeSims++; resolve() })
+        }
+    })
+}
+
+function releaseSemaphore() {
+    activeSims--
+    if (simQueue.length > 0) simQueue.shift()!()
+}
+
+function relicHash(equipped: any): string {
+    const keys = Object.keys(equipped ?? {}).sort()
+    let h = ''
+    for (const k of keys) {
+        const r = equipped[k]
+        if (!r) continue
+        h += `${k}:${r.set ?? ''}:${r.enhance ?? 0}:${r.main?.stat ?? ''}:`
+        const subs = [...(r.substats ?? [])].sort((a: any, b: any) => a.stat.localeCompare(b.stat))
+        for (const s of subs) h += `${s.stat}=${Math.round(s.value * 10000)},`
+    }
+    return h
+}
 
 export async function fetchEnkaData(uid: string) {
-    const now = Date.now();
-    const cacheEntry = enkaCache.get(uid);
-    if (cacheEntry && now - cacheEntry.timestamp < 5 * 60 * 1000) {
-        return cacheEntry.data;
+    const now = Date.now()
+    const cacheEntry = enkaCache.get(uid)
+    if (cacheEntry && now - cacheEntry.timestamp < CACHE_TTL) {
+        return cacheEntry.data
     }
 
     const resp = await fetch(`https://9di5b7zvtb.execute-api.us-west-2.amazonaws.com/prod/profile/${uid}`)
-    if (!resp.ok) {
-        throw new Error(`Failed to fetch data for UID ${uid}`);
-    }
+    if (!resp.ok) throw new Error(`Failed to fetch data for UID ${uid}`)
     const data = await resp.json()
-    
-    enkaCache.set(uid, { data, timestamp: now });
-    return data;
+    enkaCache.set(uid, { data, timestamp: now })
+    return data
+}
+
+async function runSimulation(targetCharacter: any, config: any, orchestrator: any) {
+    await acquireSemaphore()
+    try {
+        globalThis.SEQUENTIAL_BENCHMARKS = true
+        await executeOrchestrator(orchestrator, { scoreOnly: true })
+        orchestrator.calculateScores()
+    } finally {
+        releaseSemaphore()
+    }
 }
 
 export async function calculateCharacterStats(enkaData: any, slot: number) {
-    // Clone to avoid mutating cached data
-    let enkaDataClone = JSON.parse(JSON.stringify(enkaData));
+    let enkaDataClone = JSON.parse(JSON.stringify(enkaData))
     let characters = processEnkaData(enkaDataClone)
-    
-    // Filter out characters with missing relic subAffix data (causes substats crash)
+
     const validCharacters = characters.filter((c: any) => {
         const relics = c.relics ?? []
         return relics.every((r: any) => Array.isArray(r.subAffixList))
     })
-    
+
     let converted = validCharacters.map((c: any) => CharacterConverter.convert(c))
-    
+
     if (slot < 0 || slot >= converted.length) {
         throw new Error(`Slot out of range. Valid slots: 0 to ${converted.length - 1}`)
     }
-    
-    let targetCharacter = converted[slot]
-    
-    const scoringMetadata = getScoringMetadata(targetCharacter.id)
 
-    // Auto-select the first valid config (DPS → BUFFER → HEAL → SHIELD), same as website
+    let targetCharacter = converted[slot]
+
+    const scoringMetadata = getScoringMetadata(targetCharacter.id)
     const configs = listConfigs(scoringMetadata)
-    if (configs.length === 0) {
-        throw new Error(`No scoring config available for character ${targetCharacter.id}`)
-    }
+    if (configs.length === 0) throw new Error(`No scoring config available for character ${targetCharacter.id}`)
     const config = configs[0]
 
-    const orchestrator = prepareOrchestrator(
-        targetCharacter as any, 
-        config, 
-        targetCharacter.equipped as any,
-        {} as any
-    )
+    const simKey = `${targetCharacter.id}:${config.configType}:${relicHash(targetCharacter.equipped)}`
+    const now = Date.now()
 
-    const baseStats = orchestrator.originalSimResult.x.c
-    const combatStats = orchestrator.originalSimResult.x.toComputedStatsObject()
-    
-    globalThis.SEQUENTIAL_BENCHMARKS = true
-    
-    await executeOrchestrator(orchestrator, { scoreOnly: true })
-    orchestrator.calculateScores()
-    
-    return {
+    const cached = simResultCache.get(simKey)
+    if (cached && now - cached.timestamp < CACHE_TTL) {
+        return cached.data
+    }
+
+    const existing = inFlightSims.get(simKey)
+    if (existing) return existing
+
+    const compute = (async () => {
+        const orchestrator = prepareOrchestrator(
+            targetCharacter as any,
+            config,
+            targetCharacter.equipped as any,
+            {} as any
+        )
+
+        const baseStats = orchestrator.originalSimResult.x.c
+        const combatStats = orchestrator.originalSimResult.x.toComputedStatsObject()
+
+        await runSimulation(targetCharacter, config, orchestrator)
+
+        const result = {
         characterId: targetCharacter.id,
         defaultTeammatesUsed: config.simulation.teammates.map(t => ({
             characterId: t.characterId,
@@ -158,4 +205,12 @@ export async function calculateCharacterStats(enkaData: any, slot: number) {
             effectResPen: combatStats['EFFECT_RES_PEN'] || 0,
         }
     }
+
+        simResultCache.set(simKey, { data: result, timestamp: Date.now() })
+        return result
+    })()
+
+    inFlightSims.set(simKey, compute)
+    compute.finally(() => inFlightSims.delete(simKey))
+    return compute
 }

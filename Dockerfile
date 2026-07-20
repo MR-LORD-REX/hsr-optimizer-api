@@ -16,6 +16,6 @@ RUN npm install --include=dev
 WORKDIR /app
 COPY server.ts utils.ts vite.server.config.ts ./
 
-EXPOSE 3000
+EXPOSE 8080
 
 CMD ["node_modules/.bin/vite-node", "--config", "vite.server.config.ts", "server.ts"]
