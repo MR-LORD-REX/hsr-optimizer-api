@@ -180,7 +180,7 @@ export async function calculateCharacterStats(enkaData: any, slot: number) {
         const equippedRelics = Object.values(targetCharacter.equipped) as any[]
 
         const PART_INDEX: Record<string, number> = {
-            Head: 0, Hands: 1, Body: 2, Feet: 3, PlanarSphere: 4, LinkRope: 5
+            Head: 0, Hands: 1, Body: 2, Feet: 3, PlanarSphere: 0, LinkRope: 1
         }
 
         const relics = equippedRelics.map((relic: any) => {
