@@ -2,14 +2,15 @@ name: Auto Update Submodules
 
 on:
   schedule:
-    # Run at 00:00 every day
     - cron: '0 0 * * *'
-  # Allow manual trigger
   workflow_dispatch:
 
 jobs:
   update:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
     
     steps:
     - name: Checkout repository
@@ -23,6 +24,8 @@ jobs:
         git submodule update --remote --merge
         
     - name: Commit and push changes
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
         git config user.name "github-actions[bot]"
         git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -32,6 +35,9 @@ jobs:
           git add hsr-optimizer
           git commit -m "chore: auto-update hsr-optimizer submodule"
           git push
+          
+          echo "Triggering Docker build workflow..."
+          gh workflow run docker.yml
         else
           echo "No updates available for submodule."
         fi
