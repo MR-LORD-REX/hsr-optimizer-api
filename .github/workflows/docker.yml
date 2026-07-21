@@ -32,3 +32,17 @@ jobs:
             ${{ secrets.DOCKERHUB_USERNAME }}/hsr-cals:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      - name: Set up Python for Reboot Script
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install Python dependencies
+        run: pip install huggingface_hub
+
+      - name: Reboot Hugging Face Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE_ID: ILCapitano01/gi-card-api
+        run: python reboot.py
