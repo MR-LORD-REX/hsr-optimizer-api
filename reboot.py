@@ -5,7 +5,7 @@ import sys
 if __name__ == "__main__":
     HF_TOKEN = os.environ.get("HF_TOKEN")
     
-    SPACE_ID = os.environ.get("ILCapitano01/gi-card-api")
+    SPACE_ID = os.environ.get("HF_SPACE_ID", "ILCapitano01/gi-card-api")
     
     if not HF_TOKEN:
         print("Error: HF_TOKEN environment variable is not set. Please add it to GitHub Secrets.")
