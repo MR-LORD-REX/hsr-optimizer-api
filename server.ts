@@ -17,6 +17,7 @@ app.post('/getcals', async (req, res) => {
     try {
         const uid = req.body.uid;
         const slot = parseInt(req.body.slot, 10);
+        const performBenchmark = req.body.benchmark !== undefined ? !!req.body.benchmark : true;
 
         if (!uid) {
             return res.status(400).json({ error: "UID is required" });
@@ -29,7 +30,7 @@ app.post('/getcals', async (req, res) => {
         const enkaData = await fetchEnkaData(uid);
         
         // Calculate stats
-        const result = await calculateCharacterStats(enkaData, slot);
+        const result = await calculateCharacterStats(enkaData, slot, performBenchmark);
         
         res.json(result);
     } catch (e: any) {

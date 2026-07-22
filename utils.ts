@@ -177,7 +177,7 @@ async function runSimulation(orchestrator: any) {
 }
 
 
-export async function calculateCharacterStats(enkaData: APIResponse, slot: number) {
+export async function calculateCharacterStats(enkaData: APIResponse, slot: number, performBenchmark: boolean = true) {
     const rawCharacters = processEnkaData(JSON.parse(JSON.stringify(enkaData)))
 
     const validCharacters = rawCharacters.filter((c: UnconvertedCharacter) => {
@@ -190,17 +190,18 @@ export async function calculateCharacterStats(enkaData: APIResponse, slot: numbe
 
     const targetCharacter: Character = CharacterConverter.convert(rawChar)
 
-    const scoringMetadata = getScoringMetadata(targetCharacter.id)
+    const scoringMetadata = getScoringMetadata(targetCharacter.id as CharacterId)
     const configs = listConfigs(scoringMetadata)
     const hasConfig = configs.length > 0
     const config = hasConfig ? configs[0] : null
-
-    const simKey = `${targetCharacter.id}:${hasConfig ? config!.configType : 'none'}:${relicHash(targetCharacter.equipped)}`
-    const now = Date.now()
-
+        
+    const simKeyBase = `sim_${targetCharacter.id}_${relicHash(targetCharacter.equipped)}`
+    const simKey = performBenchmark ? simKeyBase : `${simKeyBase}_nobenchmark`
     const cached = simResultCache.get(simKey)
-    if (cached && now - cached.timestamp < CACHE_TTL) return cached.data
-
+    if (cached && Date.now() - cached.timestamp < CACHE_TTL) {
+        return cached.data
+    }
+    
     const existing = inFlightSims.get(simKey)
     if (existing) return existing
 
@@ -280,7 +281,7 @@ export async function calculateCharacterStats(enkaData: APIResponse, slot: numbe
             }
         })
 
-        if (!hasConfig) {
+        if (!hasConfig || !performBenchmark) {
             const baseStatsList = buildBaseStatsFromMeta(
                 targetCharacter.id as CharacterId,
                 targetCharacter.form.lightCone as string | null,
