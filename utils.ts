@@ -25,6 +25,7 @@ const ELEMENT_ICON   = (el: string)  => `${ICON}/element/${el}.webp`
 const PATH_ICON      = (path: string)=> `${ICON}/path/${path}.webp`
 const PROPERTY_ICON  = (icon: string)=> `${ICON}/property/${icon}.webp`
 const SPLASH_ART     = (id: string)  => `${IMAGE}/character_preview/${id}.webp`
+const PORTRAIT_ART   = (id: string)  => `${IMAGE}/character_portrait/${id}.webp`
 const LC_ART         = (id: string)  => `${IMAGE}/light_cone_portrait/${id}.webp`
 
 const STAT_META: Record<string, { name: string, icon: string, isPercent: boolean }> = {
@@ -53,9 +54,9 @@ const STAT_META: Record<string, { name: string, icon: string, isPercent: boolean
     'Elation':                { name: 'Elation',          icon: PROPERTY_ICON('IconElation'),                  isPercent: true  },
 }
 
-function statEntry(key: string, value: number) {
+function statEntry(key: string, value: number, isDelta: boolean = false) {
     const meta = STAT_META[key] ?? { name: key, icon: '', isPercent: false }
-    return { name: meta.name, icon: meta.icon, value, isPercent: meta.isPercent }
+    return { name: meta.name, icon: meta.icon, value, isPercent: meta.isPercent, isDelta }
 }
 
 
@@ -225,6 +226,7 @@ export async function calculateCharacterStats(enkaData: APIResponse, slot: numbe
             },
             icon:      AVATAR_ICON(targetCharacter.id),
             splashArt: SPLASH_ART(targetCharacter.id),
+            portrait:  PORTRAIT_ART(targetCharacter.id),
         }
 
         const lightCone = lcId ? {
@@ -310,6 +312,7 @@ export async function calculateCharacterStats(enkaData: APIResponse, slot: numbe
                 scores: { originalSimScore: null, benchmarkSimScore: null, perfectionSimScore: null, benchmarkBaselineScore: null },
                 baseStats: baseStatsList,
                 combatStats: fallbackCombatStats,
+                benchmarkStats: fallbackCombatStats,
                 relics,
                 actions: fallbackActions,
                 benchmarkDisplay: { value: null, type: null, name: null },
@@ -373,6 +376,24 @@ export async function calculateCharacterStats(enkaData: APIResponse, slot: numbe
             ...(elementDmgKey ? { dmgBoost: statEntry(elementDmgKey, combatDmgPct) } : {}),
         }
 
+        const checkDelta = (combatVal: number, baseVal: number) => Math.abs(combatVal - baseVal) > 0.0001;
+
+        const benchmarkStatsList = {
+            hp:         statEntry('HP',          combatStats['HP'], checkDelta(combatStats['HP'], baseStats.HP.get())),
+            atk:        statEntry('ATK',         combatStats['ATK'], checkDelta(combatStats['ATK'], baseStats.ATK.get())),
+            def:        statEntry('DEF',         combatStats['DEF'], checkDelta(combatStats['DEF'], baseStats.DEF.get())),
+            spd:        statEntry('SPD',         combatStats['SPD'], checkDelta(combatStats['SPD'], baseStats.SPD.get())),
+            critRate:   statEntry('CRIT Rate',   combatCritRate, checkDelta(combatCritRate, baseStats.CR.get())),
+            critDmg:    statEntry('CRIT DMG',    combatCritDmg, checkDelta(combatCritDmg, baseStats.CD.get())),
+            ehr:        statEntry('Effect Hit Rate',        combatStats['Effect Hit Rate'] ?? 0, checkDelta(combatStats['Effect Hit Rate'] ?? 0, baseStats.EHR.get())),
+            res:        statEntry('Effect RES',             combatStats['Effect RES'] ?? 0, checkDelta(combatStats['Effect RES'] ?? 0, baseStats.RES.get())),
+            be:         statEntry('Break Effect',           combatStats['Break Effect'] ?? 0, checkDelta(combatStats['Break Effect'] ?? 0, baseStats.BE.get())),
+            err:        statEntry('Energy Regeneration Rate', combatStats['Energy Regeneration Rate'] ?? 0, checkDelta(combatStats['Energy Regeneration Rate'] ?? 0, baseStats.ERR.get())),
+            ohb:        statEntry('Outgoing Healing Boost', combatStats['Outgoing Healing Boost'] ?? 0, checkDelta(combatStats['Outgoing Healing Boost'] ?? 0, baseStats.OHB.get())),
+            elation:    statEntry('Elation',                combatStats['Elation'] ?? 0, checkDelta(combatStats['Elation'] ?? 0, baseStats.ELATION?.get() ?? 0)),
+            ...(elementDmgKey ? { dmgBoost: statEntry(elementDmgKey, combatDmgPct, checkDelta(combatDmgPct, baseStats.ELEMENTAL_DMG?.get() ?? 0)) } : {}),
+        }
+
         const configEntry = SCORING_CONFIG_REGISTRY[config!.configType as keyof typeof SCORING_CONFIG_REGISTRY]
         const thousands = configEntry?.thousands ?? false
         
@@ -407,7 +428,7 @@ export async function calculateCharacterStats(enkaData: APIResponse, slot: numbe
         let benchmarkDisplayName = ''
         let benchmarkDisplayType: 'flat' | 'percent' | 'dmg' = 'dmg'
 
-        if (buffStat != null) {
+        if (buffStat != null) { 
             benchmarkDisplayName = `${getAKeyName(buffStat).toUpperCase()} Buff`
             benchmarkDisplayType = isFlatStat(buffStat) ? 'flat' : 'percent'
         } else {
@@ -440,6 +461,7 @@ export async function calculateCharacterStats(enkaData: APIResponse, slot: numbe
             },
             baseStats:   baseStatsList,
             combatStats: combatStatsList,
+            benchmarkStats: benchmarkStatsList,
             relics,
             actions,
             benchmarkDisplay,
