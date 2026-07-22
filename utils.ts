@@ -1,11 +1,17 @@
-import { processEnkaData } from './hsr-optimizer/src/lib/tabs/tabShowcase/dataProcessors'
+import { processEnkaData, APIResponse, UnconvertedCharacter, UnconvertedRelic } from './hsr-optimizer/src/lib/tabs/tabShowcase/dataProcessors'
 import { CharacterConverter } from './hsr-optimizer/src/lib/importer/characterConverter'
 import { prepareOrchestrator, executeOrchestrator } from './hsr-optimizer/src/lib/simulations/orchestrator/runDpsScoreBenchmarkOrchestrator'
 import { getScoringMetadata } from './hsr-optimizer/src/lib/stores/scoring/scoringStore'
 import { getGameMetadata } from './hsr-optimizer/src/lib/state/gameMetadata'
-import { getElementalDmgFromContainer } from './hsr-optimizer/src/lib/scoring/simScoringUtils'
-import { listConfigs } from './hsr-optimizer/src/lib/scoring/scoringConfig'
+import { getElementalDmgFromContainer, formatSimScore } from './hsr-optimizer/src/lib/scoring/simScoringUtils'
+import { listConfigs, SCORING_CONFIG_REGISTRY } from './hsr-optimizer/src/lib/scoring/scoringConfig'
 import { ScoringCache } from './hsr-optimizer/src/lib/relics/scoring/relicScorer'
+import { getAKeyName, isFlatStat } from './hsr-optimizer/src/lib/optimization/engine/config/keys'
+import { Character, CharacterId } from './hsr-optimizer/src/types/character'
+import { ScoringConfig, SimulationTeammate } from './hsr-optimizer/src/types/metadata'
+import { Relic, PreviewRelics } from './hsr-optimizer/src/types/relic'
+import { getSimScoreGrade } from './hsr-optimizer/src/lib/scoring/dpsScore'
+import fs from 'fs'
 
 const GH_RAW = 'https://github.com/fribbels/hsr-optimizer/raw/main/public/assets'
 const ICON = `${GH_RAW}/icon`
@@ -51,23 +57,26 @@ function statEntry(key: string, value: number) {
     return { name: meta.name, icon: meta.icon, value, isPercent: meta.isPercent }
 }
 
-const BENCHMARK_TIERS = [
-    { pct: 2.0, rank: 'WTF+' }, { pct: 1.9, rank: 'WTF' },
-    { pct: 1.8, rank: 'SSS+' }, { pct: 1.7, rank: 'SSS' },
-    { pct: 1.6, rank: 'SS+'  }, { pct: 1.5, rank: 'SS'  },
-    { pct: 1.4, rank: 'S+'   }, { pct: 1.3, rank: 'S'   },
-    { pct: 1.2, rank: 'A+'   }, { pct: 1.1, rank: 'A'   },
-    { pct: 1.0, rank: 'B+'   }, { pct: 0.9, rank: 'B'   },
-    { pct: 0.8, rank: 'C+'   }, { pct: 0.7, rank: 'C'   },
-    { pct: 0.6, rank: 'D+'   }, { pct: 0.5, rank: 'D'   },
-    { pct: 0.4, rank: 'F+'   }, { pct: 0.0, rank: 'F'   },
-]
 
-function percentToRank(pct: number): string {
-    for (const tier of BENCHMARK_TIERS) {
-        if (pct >= tier.pct) return tier.rank
+
+function buildBaseStats(baseStats: any, elementDmgKey?: string | null) {
+    return {
+        hp:        statEntry('HP',       baseStats.HP.get()),
+        atk:       statEntry('ATK',      baseStats.ATK.get()),
+        def:       statEntry('DEF',      baseStats.DEF.get()),
+        spd:       statEntry('SPD',      baseStats.SPD.get()),
+        critRate:  statEntry('CRIT Rate',baseStats.CR.get()),
+        critDmg:   statEntry('CRIT DMG', baseStats.CD.get()),
+        hpPercent: statEntry('HP%',      baseStats.HP_P.get()),
+        atkPercent:statEntry('ATK%',     baseStats.ATK_P.get()),
+        defPercent:statEntry('DEF%',     baseStats.DEF_P.get()),
+        ehr:       statEntry('Effect Hit Rate',         baseStats.EHR.get()),
+        res:       statEntry('Effect RES',              baseStats.RES.get()),
+        be:        statEntry('Break Effect',            baseStats.BE.get()),
+        err:       statEntry('Energy Regeneration Rate',baseStats.ERR.get()),
+        ohb:       statEntry('Outgoing Healing Boost',  baseStats.OHB.get()),
+        ...(elementDmgKey ? { dmgBoost: statEntry(elementDmgKey, baseStats.ELEMENTAL_DMG?.get() || 0) } : {}),
     }
-    return 'F'
 }
 
 interface CacheEntry { data: any; timestamp: number }
@@ -131,25 +140,25 @@ async function runSimulation(orchestrator: any) {
 }
 
 
-export async function calculateCharacterStats(enkaData: any, slot: number) {
+export async function calculateCharacterStats(enkaData: APIResponse, slot: number) {
     const rawCharacters = processEnkaData(JSON.parse(JSON.stringify(enkaData)))
 
-    const validCharacters = rawCharacters.filter((c: any) => {
+    const validCharacters = rawCharacters.filter((c: UnconvertedCharacter) => {
         const relics = c.relicList ?? []
-        return relics.every((r: any) => Array.isArray(r.subAffixList))
+        return relics.every((r: UnconvertedRelic) => Array.isArray(r.subAffixList))
     })
 
     const rawChar = validCharacters[slot]
     if (!rawChar) throw new Error(`Slot out of range. Valid slots: 0 to ${validCharacters.length - 1}`)
 
-    const targetCharacter = CharacterConverter.convert(rawChar)
+    const targetCharacter: Character = CharacterConverter.convert(rawChar)
 
     const scoringMetadata = getScoringMetadata(targetCharacter.id)
     const configs = listConfigs(scoringMetadata)
-    if (configs.length === 0) throw new Error(`No scoring config available for character ${targetCharacter.id}`)
-    const config = configs[0]
+    const hasConfig = configs.length > 0
+    const config = hasConfig ? configs[0] : null
 
-    const simKey = `${targetCharacter.id}:${config.configType}:${relicHash(targetCharacter.equipped)}`
+    const simKey = `${targetCharacter.id}:${hasConfig ? config!.configType : 'none'}:${relicHash(targetCharacter.equipped)}`
     const now = Date.now()
 
     const cached = simResultCache.get(simKey)
@@ -160,63 +169,15 @@ export async function calculateCharacterStats(enkaData: any, slot: number) {
 
     const compute = (async () => {
         const gameMetadata = getGameMetadata()
-        const charMeta = gameMetadata.characters[targetCharacter.id as any]
+        const charMeta = gameMetadata.characters[targetCharacter.id as CharacterId]
         const lcId = targetCharacter.form.lightCone as string | null
-        const lcMeta = lcId ? gameMetadata.lightCones[lcId as any] : null
-
-        const orchestrator = prepareOrchestrator(
-            targetCharacter as any,
-            config,
-            targetCharacter.equipped as any,
-            {} as any
-        )
-
-        const baseStats   = orchestrator.originalSimResult.x.c
-        const combatStats = orchestrator.originalSimResult.x.toComputedStatsObject()
-
-        await runSimulation(orchestrator)
-
-        const scoringCache = new ScoringCache()
-        const equippedRelics = Object.values(targetCharacter.equipped) as any[]
-
-        const PART_INDEX: Record<string, number> = {
-            Head: 0, Hands: 1, Body: 2, Feet: 3, PlanarSphere: 0, LinkRope: 1
-        }
-
-        const relics = equippedRelics.map((relic: any) => {
-            const score = scoringCache.getCurrentRelicScore(relic, targetCharacter.id as any)
-
-            const relicSets = gameMetadata.relics.relicSets
-            const setEntry = Object.values(relicSets).find((s: any) => s.name === relic.set) as any
-            const setId = setEntry?.id ?? ''
-            const partIdx = PART_INDEX[relic.part] ?? 0
-            const isMaxed = relic.enhance >= 15
-
-            return {
-                part:     relic.part,
-                set:      relic.set,
-                icon:     RELIC_SET_ICON(`${setId}_${partIdx}`),
-                charIcon: AVATAR_ICON(targetCharacter.id),
-                lvl:      relic.enhance,
-                isMaxed,
-                grade:    relic.grade,
-                mainStat: statEntry(relic.main.stat, relic.main.value),
-                substats: (relic.substats ?? []).map((s: any) => ({
-                    ...statEntry(s.stat, s.value),
-                    rolledTimes: (s.rolls?.high ?? 0) + (s.rolls?.mid ?? 0) + (s.rolls?.low ?? 0),
-                })),
-                score: {
-                    value: score.percentScore,
-                    rank:  score.rating,
-                },
-            }
-        })
+        const lcMeta = lcId ? gameMetadata.lightCones[lcId] : null
 
         const character = {
             id:       targetCharacter.id,
             name:     charMeta?.name ?? targetCharacter.id,
             eidolon:  targetCharacter.form.characterEidolon ?? 0,
-            level:    (rawChar as any).level ?? 80,
+            level:    (rawChar as UnconvertedCharacter).level ?? 80,
             rarity:   charMeta?.rarity ?? 5,
             element: {
                 name: charMeta?.element ?? '',
@@ -239,7 +200,110 @@ export async function calculateCharacterStats(enkaData: any, slot: number) {
             superimpose: targetCharacter.form.lightConeSuperimposition ?? 1,
         } : null
 
-        const teammates = config.simulation.teammates.map((t: any) => ({
+        const PART_INDEX: Record<string, number> = {
+            Head: 0, Hands: 1, Body: 2, Feet: 3, PlanarSphere: 0, LinkRope: 1
+        }
+
+        const scoringCache = hasConfig ? new ScoringCache() : null
+        const equippedRelics = Object.values(targetCharacter.equipped) as Relic[]
+        const relics = equippedRelics.map((relic: Relic) => {
+            let score = { percentScore: 0, rating: 'F' }
+            if (scoringCache) {
+                try {
+                    score = scoringCache.getCurrentRelicScore(relic, targetCharacter.id as CharacterId)
+                } catch (e) {
+                    // fallback if scoring fails
+                }
+            }
+
+            const relicSets = gameMetadata.relics.relicSets
+            const setEntry = Object.values(relicSets).find((s) => s.name === relic.set)
+            const setId = setEntry?.id ?? ''
+            const partIdx = PART_INDEX[relic.part] ?? 0
+            const isMaxed = relic.enhance >= 15
+
+            return {
+                part:     relic.part,
+                set:      relic.set,
+                icon:     RELIC_SET_ICON(`${setId}_${partIdx}`),
+                charIcon: AVATAR_ICON(targetCharacter.id),
+                lvl:      relic.enhance,
+                isMaxed,
+                grade:    relic.grade,
+                mainStat: statEntry(relic.main.stat, relic.main.value),
+                substats: (relic.substats ?? []).map((s) => ({
+                    ...statEntry(s.stat, s.value),
+                    rolledTimes: (s.rolls?.high ?? 0) + (s.rolls?.mid ?? 0) + (s.rolls?.low ?? 0),
+                })),
+                score: {
+                    value: score.percentScore,
+                    rank:  score.rating,
+                },
+            }
+        })
+
+        if (!hasConfig) {
+            // No scoring config — compute base stats only, skip simulation
+            const fallbackConfig = { configType: 'none', simulation: { teammates: [], substats: [], parts: {}, relicSets: [], ornamentSets: [], comboTurnAbilities: [] } }
+            let baseStatsList: Record<string, ReturnType<typeof statEntry>> | null = null
+            try {
+                const fbOrchestrator = prepareOrchestrator(
+                    targetCharacter, 
+                    fallbackConfig as unknown as ScoringConfig, 
+                    targetCharacter.equipped as unknown as PreviewRelics, 
+                    {}
+                )
+                const fbBase = fbOrchestrator.originalSimResult.x.c
+                baseStatsList = buildBaseStats(fbBase)
+            } catch (_) {}
+
+            const fallbackActions: Record<string, null> = {
+                BASIC: null, SKILL: null, ULT: null, FUA: null, DOT: null, BREAK: null,
+                MEMO_SKILL: null, MEMO_TALENT: null, ELATION_SKILL: null, UNIQUE: null,
+                BASIC_HEAL: null, SKILL_HEAL: null, ULT_HEAL: null, FUA_HEAL: null, TALENT_HEAL: null,
+                BASIC_SHIELD: null, SKILL_SHIELD: null, ULT_SHIELD: null, FUA_SHIELD: null, TALENT_SHIELD: null,
+                BUFF: null
+            }
+
+            const fallbackCombatStats = {
+                hp: null, atk: null, def: null, spd: null,
+                critRate: null, critDmg: null, ehr: null, res: null,
+                be: null, err: null, ohb: null, dmgBoost: null
+            }
+
+            const result = {
+                uid: enkaData.detailInfo?.uid ?? null,
+                hasBenchmark: false,
+                configType: null,
+                character,
+                lightCone,
+                benchmark: { percent: null, rank: null },
+                teammates: [],
+                scores: { originalSimScore: null, benchmarkSimScore: null, perfectionSimScore: null, benchmarkBaselineScore: null },
+                baseStats: baseStatsList,
+                combatStats: fallbackCombatStats,
+                relics,
+                actions: fallbackActions,
+                benchmarkDisplay: { value: null, type: null, name: null },
+            }
+            simResultCache.set(simKey, { data: result, timestamp: Date.now() })
+            return result
+        }
+
+        const orchestrator = prepareOrchestrator(
+            targetCharacter,
+            config!,
+            targetCharacter.equipped as unknown as PreviewRelics,
+            {}
+        )
+
+        const baseStats   = orchestrator.originalSimResult.x.c
+        const combatStats = orchestrator.originalSimResult.x.toComputedStatsObject()
+
+        await runSimulation(orchestrator)
+
+
+        const teammates = (config?.simulation.teammates ?? []).map((t: SimulationTeammate) => ({
             characterId:    t.characterId,
             icon:           AVATAR_ICON(t.characterId),
             eidolon:        t.characterEidolon,
@@ -251,30 +315,14 @@ export async function calculateCharacterStats(enkaData: any, slot: number) {
         const percent = orchestrator.percent ?? 0
         const benchmark = {
             percent,
-            rank: percentToRank(percent),
+            rank: getSimScoreGrade(percent, false, 6, !!lcId),
         }
 
         const elementDmgKey = charMeta?.element
             ? `${charMeta.element} DMG Boost`
             : null
 
-        const baseStatsList = {
-            hp:             statEntry('HP',                    baseStats.HP.get()),
-            atk:            statEntry('ATK',                   baseStats.ATK.get()),
-            def:            statEntry('DEF',                   baseStats.DEF.get()),
-            spd:            statEntry('SPD',                   baseStats.SPD.get()),
-            critRate:       statEntry('CRIT Rate',             baseStats.CR.get()),
-            critDmg:        statEntry('CRIT DMG',              baseStats.CD.get()),
-            hpPercent:      statEntry('HP%',                   baseStats.HP_P.get()),
-            atkPercent:     statEntry('ATK%',                  baseStats.ATK_P.get()),
-            defPercent:     statEntry('DEF%',                  baseStats.DEF_P.get()),
-            ehr:            statEntry('Effect Hit Rate',        baseStats.EHR.get()),
-            res:            statEntry('Effect RES',             baseStats.RES.get()),
-            be:             statEntry('Break Effect',           baseStats.BE.get()),
-            err:            statEntry('Energy Regeneration Rate', baseStats.ERR.get()),
-            ohb:            statEntry('Outgoing Healing Boost', baseStats.OHB.get()),
-            ...(elementDmgKey ? { dmgBoost: statEntry(elementDmgKey, baseStats.ELEMENTAL_DMG?.get() || 0) } : {}),
-        }
+        const baseStatsList = buildBaseStats(baseStats, elementDmgKey)
 
         const combatCritRate = orchestrator.originalSimResult.primaryActionStats?.sourceEntityCR ?? combatStats['CRIT Rate']
         const combatCritDmg  = orchestrator.originalSimResult.primaryActionStats?.sourceEntityCD  ?? combatStats['CRIT DMG']
@@ -297,8 +345,60 @@ export async function calculateCharacterStats(enkaData: any, slot: number) {
             ...(elementDmgKey ? { dmgBoost: statEntry(elementDmgKey, combatDmgPct) } : {}),
         }
 
+        const configEntry = SCORING_CONFIG_REGISTRY[config!.configType as keyof typeof SCORING_CONFIG_REGISTRY]
+        const thousands = configEntry?.thousands ?? false
+        
+        const actionDamage = orchestrator.originalSimResult.actionDamage ?? {}
+        const actionKeys = [
+            'BASIC', 'SKILL', 'ULT', 'FUA', 'DOT', 'BREAK',
+            'MEMO_SKILL', 'MEMO_TALENT', 'ELATION_SKILL', 'UNIQUE',
+            'BASIC_HEAL', 'SKILL_HEAL', 'ULT_HEAL', 'FUA_HEAL', 'TALENT_HEAL',
+            'BASIC_SHIELD', 'SKILL_SHIELD', 'ULT_SHIELD', 'FUA_SHIELD', 'TALENT_SHIELD',
+            'BUFF'
+        ] as const
+
+        const actions = {} as Record<string, string | null>
+        actionKeys.forEach(key => {
+            const dmg = actionDamage[key as keyof typeof actionDamage]
+            if (dmg != null && dmg > 0) {
+                let value: string
+                if (key.includes('HEAL') || key.includes('SHIELD') || key === 'BUFF') {
+                    value = dmg < 10 ? `${(dmg * 100).toFixed(1)}%` : String(Math.round(dmg))
+                } else if (thousands) {
+                    value = dmg >= 1000 ? `${(dmg / 1000).toFixed(1)}K` : String(Math.round(dmg))
+                } else {
+                    value = String(Math.round(dmg))
+                }
+                actions[key] = value
+            } else {
+                actions[key] = null
+            }
+        })
+
+        const buffStat = config.simulation.buffStat
+        let benchmarkDisplayName = ''
+        let benchmarkDisplayType: 'flat' | 'percent' | 'dmg' = 'dmg'
+
+        if (buffStat != null) {
+            benchmarkDisplayName = `${getAKeyName(buffStat).toUpperCase()} Buff`
+            benchmarkDisplayType = isFlatStat(buffStat) ? 'flat' : 'percent'
+        } else {
+            if (config.configType === 'dps') benchmarkDisplayName = 'Combo DMG'
+            else if (config.configType === 'heal') benchmarkDisplayName = 'Healing'
+            else if (config.configType === 'shield') benchmarkDisplayName = 'Shield'
+            else benchmarkDisplayName = 'Combo DMG'
+            benchmarkDisplayType = 'dmg'
+        }
+
+        const benchmarkDisplay = {
+            value: orchestrator.originalSimResult.simScore,
+            type: benchmarkDisplayType,
+            name: benchmarkDisplayName
+        }
+
         const result = {
             uid: enkaData.detailInfo?.uid ?? null,
+            hasBenchmark: true,
             configType: orchestrator.configType,
             character,
             lightCone,
@@ -313,6 +413,8 @@ export async function calculateCharacterStats(enkaData: any, slot: number) {
             baseStats:   baseStatsList,
             combatStats: combatStatsList,
             relics,
+            actions,
+            benchmarkDisplay,
         }
 
         simResultCache.set(simKey, { data: result, timestamp: Date.now() })
