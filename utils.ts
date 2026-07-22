@@ -1,6 +1,7 @@
 import { processEnkaData, APIResponse, UnconvertedCharacter, UnconvertedRelic } from './hsr-optimizer/src/lib/tabs/tabShowcase/dataProcessors'
 import { CharacterConverter } from './hsr-optimizer/src/lib/importer/characterConverter'
 import { prepareOrchestrator, executeOrchestrator } from './hsr-optimizer/src/lib/simulations/orchestrator/runDpsScoreBenchmarkOrchestrator'
+import { calculateCustomTraces } from './hsr-optimizer/src/lib/optimization/calculateTraces'
 import { getScoringMetadata } from './hsr-optimizer/src/lib/stores/scoring/scoringStore'
 import { getGameMetadata } from './hsr-optimizer/src/lib/state/gameMetadata'
 import { getElementalDmgFromContainer, formatSimScore } from './hsr-optimizer/src/lib/scoring/simScoringUtils'
@@ -75,7 +76,42 @@ function buildBaseStats(baseStats: any, elementDmgKey?: string | null) {
         be:        statEntry('Break Effect',            baseStats.BE.get()),
         err:       statEntry('Energy Regeneration Rate',baseStats.ERR.get()),
         ohb:       statEntry('Outgoing Healing Boost',  baseStats.OHB.get()),
+        elation:   statEntry('Elation',                 baseStats.ELATION?.get() ?? 0),
         ...(elementDmgKey ? { dmgBoost: statEntry(elementDmgKey, baseStats.ELEMENTAL_DMG?.get() || 0) } : {}),
+    }
+}
+
+function buildBaseStatsFromMeta(charId: CharacterId, lcId: string | null, lcSuperimpose: number) {
+    const meta     = getGameMetadata()
+    const charMeta = meta.characters[charId]
+    const lcMeta   = lcId ? meta.lightCones[lcId] : null
+
+    const charStats  = charMeta?.stats ?? {}
+    const traceStats = calculateCustomTraces(charMeta)
+    const lcStats    = lcMeta?.stats ?? {}
+    const lcImpose   = (lcMeta && charMeta?.path === lcMeta?.path)
+        ? (lcMeta?.superimpositions?.[lcSuperimpose] ?? {})
+        : {}
+
+    const sum = (key: string) =>
+        (charStats[key] ?? 0) + (traceStats[key] ?? 0) + (lcStats[key] ?? 0) + (lcImpose[key] ?? 0)
+
+    return {
+        hp:        statEntry('HP',                      sum('HP')),
+        atk:       statEntry('ATK',                     sum('ATK')),
+        def:       statEntry('DEF',                     sum('DEF')),
+        spd:       statEntry('SPD',                     sum('SPD')),
+        critRate:  statEntry('CRIT Rate',               sum('CRIT Rate')),
+        critDmg:   statEntry('CRIT DMG',                sum('CRIT DMG')),
+        hpPercent: statEntry('HP%',                     sum('HP%')),
+        atkPercent:statEntry('ATK%',                    sum('ATK%')),
+        defPercent:statEntry('DEF%',                    sum('DEF%')),
+        ehr:       statEntry('Effect Hit Rate',         sum('Effect Hit Rate')),
+        res:       statEntry('Effect RES',              sum('Effect RES')),
+        be:        statEntry('Break Effect',            sum('Break Effect')),
+        err:       statEntry('Energy Regeneration Rate',sum('Energy Regeneration Rate')),
+        ohb:       statEntry('Outgoing Healing Boost',  sum('Outgoing Healing Boost')),
+        elation:   statEntry('Elation',                 sum('Elation')),
     }
 }
 
@@ -243,19 +279,11 @@ export async function calculateCharacterStats(enkaData: APIResponse, slot: numbe
         })
 
         if (!hasConfig) {
-            // No scoring config — compute base stats only, skip simulation
-            const fallbackConfig = { configType: 'none', simulation: { teammates: [], substats: [], parts: {}, relicSets: [], ornamentSets: [], comboTurnAbilities: [] } }
-            let baseStatsList: Record<string, ReturnType<typeof statEntry>> | null = null
-            try {
-                const fbOrchestrator = prepareOrchestrator(
-                    targetCharacter, 
-                    fallbackConfig as unknown as ScoringConfig, 
-                    targetCharacter.equipped as unknown as PreviewRelics, 
-                    {}
-                )
-                const fbBase = fbOrchestrator.originalSimResult.x.c
-                baseStatsList = buildBaseStats(fbBase)
-            } catch (_) {}
+            const baseStatsList = buildBaseStatsFromMeta(
+                targetCharacter.id as CharacterId,
+                targetCharacter.form.lightCone as string | null,
+                targetCharacter.form.lightConeSuperimposition ?? 1,
+            )
 
             const fallbackActions: Record<string, null> = {
                 BASIC: null, SKILL: null, ULT: null, FUA: null, DOT: null, BREAK: null,
