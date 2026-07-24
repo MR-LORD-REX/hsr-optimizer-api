@@ -13,6 +13,7 @@ import { ScoringConfig, SimulationMetadata } from './hsr-optimizer/src/types/met
 import { LightConeId } from './hsr-optimizer/src/types/lightCone'
 import { Relic, PreviewRelics } from './hsr-optimizer/src/types/relic'
 import { getSimScoreGrade } from './hsr-optimizer/src/lib/scoring/dpsScore'
+import { BenchmarkSimulationOrchestrator } from './hsr-optimizer/src/lib/simulations/orchestrator/benchmarkSimulationOrchestrator'
 import fs from 'fs'
 
 const GH_RAW = 'https://github.com/fribbels/hsr-optimizer/raw/main/public/assets'
@@ -62,7 +63,15 @@ function statEntry(key: string, value: number, isDelta: boolean = false) {
 
 
 
-function buildBaseStats(baseStats: any, elementDmgKey?: string | null) {
+interface BasicStat { get: () => number }
+type BaseStats = Record<string, BasicStat> & {
+    HP: BasicStat, ATK: BasicStat, DEF: BasicStat, SPD: BasicStat,
+    CR: BasicStat, CD: BasicStat, HP_P: BasicStat, ATK_P: BasicStat, DEF_P: BasicStat,
+    EHR: BasicStat, RES: BasicStat, BE: BasicStat, ERR: BasicStat, OHB: BasicStat,
+    ELATION?: BasicStat, ELEMENTAL_DMG?: BasicStat
+}
+
+function buildBaseStats(baseStats: BaseStats, elementDmgKey?: string | null) {
     return {
         hp:        statEntry('HP',       baseStats.HP.get()),
         atk:       statEntry('ATK',      baseStats.ATK.get()),
@@ -117,12 +126,70 @@ function buildBaseStatsFromMeta(charId: CharacterId, lcId: string | null, lcSupe
     }
 }
 
-interface CacheEntry { data: any; timestamp: number }
+export interface CharacterStatsResult {
+    uid: string | null
+    hasBenchmark: boolean
+    configType: string | null
+    character: {
+        id: string
+        name: string
+        eidolon: number
+        level: number
+        rarity: number
+        element: { name: string, icon: string }
+        path: { name: string, icon: string }
+        icon: string
+        splashArt: string
+        portrait: string
+    }
+    lightCone: {
+        id: string
+        name: string
+        rarity: number
+        icon: string
+        art: string
+        superimpose: number
+    } | null
+    benchmark: { percent: number | null, rank: string | null }
+    teammates: {
+        characterId: string
+        icon: string
+        eidolon: number
+        lightConeId: string | null
+        lightConeIcon: string | null
+        superimposition: number
+    }[]
+    scores: {
+        originalSimScore: number | null
+        benchmarkSimScore: number | null
+        perfectionSimScore: number | null
+        benchmarkBaselineScore: number | null
+    }
+    baseStats: Record<string, { name: string, icon: string, value: number, isPercent: boolean, isDelta: boolean }>
+    combatStats: Record<string, { name: string, icon: string, value: number, isPercent: boolean, isDelta: boolean } | null>
+    benchmarkStats: Record<string, { name: string, icon: string, value: number, isPercent: boolean, isDelta: boolean } | null>
+    relics: {
+        part: string
+        set: string
+        icon: string
+        charIcon: string
+        lvl: number
+        isMaxed: boolean
+        grade: number
+        mainStat: { name: string, icon: string, value: number, isPercent: boolean, isDelta: boolean }
+        substats: { name: string, icon: string, value: number, isPercent: boolean, isDelta: boolean, rolledTimes: number }[]
+        score: { value: number, rank: string }
+    }[]
+    actions: { actionType: string, actionName: string, damage: number, buffStat?: string }[]
+    benchmarkDisplay: { value: number | null, type: 'flat' | 'percent' | 'dmg' | null, name: string | null }
+}
+
+interface CacheEntry<T> { data: T; timestamp: number }
 
 const CACHE_TTL = 5 * 60 * 1000
-const enkaCache      = new Map<string, CacheEntry>()
-const simResultCache = new Map<string, CacheEntry>()
-const inFlightSims   = new Map<string, Promise<any>>()
+const enkaCache      = new Map<string, CacheEntry<APIResponse>>()
+const simResultCache = new Map<string, CacheEntry<CharacterStatsResult>>()
+const inFlightSims   = new Map<string, Promise<CharacterStatsResult>>()
 
 const MAX_CONCURRENT_SIMS = 6
 let activeSims = 0
@@ -140,14 +207,14 @@ function releaseSemaphore() {
     if (simQueue.length > 0) simQueue.shift()!()
 }
 
-function relicHash(equipped: any): string {
+function relicHash(equipped: Record<string, Relic>): string {
     const keys = Object.keys(equipped ?? {}).sort()
     let h = ''
     for (const k of keys) {
         const r = equipped[k]
         if (!r) continue
         h += `${k}:${r.set ?? ''}:${r.enhance ?? 0}:${r.main?.stat ?? ''}:`
-        const subs = [...(r.substats ?? [])].sort((a: any, b: any) => a.stat.localeCompare(b.stat))
+        const subs = [...(r.substats ?? [])].sort((a: { stat: string }, b: { stat: string }) => a.stat.localeCompare(b.stat))
         for (const s of subs) h += `${s.stat}=${Math.round(s.value * 10000)},`
     }
     return h
@@ -202,7 +269,7 @@ export async function fetchEnkaData(uid: string) {
 }
 
 
-async function runSimulation(orchestrator: any) {
+async function runSimulation(orchestrator: BenchmarkSimulationOrchestrator) {
     await acquireSemaphore()
     try {
         globalThis.SEQUENTIAL_BENCHMARKS = true
@@ -229,7 +296,7 @@ export async function calculateCharacterStats(
     slot: number,
     performBenchmark: boolean = true,
     customTeammates?: SimulationTeammate[],
-) {
+): Promise<CharacterStatsResult> {
     const rawCharacters = processEnkaData(JSON.parse(JSON.stringify(enkaData)))
 
     const validCharacters = rawCharacters.filter((c: UnconvertedCharacter) => {
@@ -345,13 +412,7 @@ export async function calculateCharacterStats(
                 targetCharacter.form.lightConeSuperimposition ?? 1,
             )
 
-            const fallbackActions: Record<string, null> = {
-                BASIC: null, SKILL: null, ULT: null, FUA: null, DOT: null, BREAK: null,
-                MEMO_SKILL: null, MEMO_TALENT: null, ELATION_SKILL: null, UNIQUE: null,
-                BASIC_HEAL: null, SKILL_HEAL: null, ULT_HEAL: null, FUA_HEAL: null, TALENT_HEAL: null,
-                BASIC_SHIELD: null, SKILL_SHIELD: null, ULT_SHIELD: null, FUA_SHIELD: null, TALENT_SHIELD: null,
-                BUFF: null
-            }
+            const fallbackActions: { actionType: string, actionName: string, damage: number, buffStat?: string }[] = []
 
             const fallbackCombatStats = {
                 hp: null, atk: null, def: null, spd: null,
@@ -452,35 +513,7 @@ export async function calculateCharacterStats(
             ...(elementDmgKey ? { dmgBoost: statEntry(elementDmgKey, combatDmgPct, checkDelta(combatDmgPct, baseStats.ELEMENTAL_DMG?.get() ?? 0)) } : {}),
         }
 
-        const configEntry = SCORING_CONFIG_REGISTRY[config!.configType as keyof typeof SCORING_CONFIG_REGISTRY]
-        const thousands = configEntry?.thousands ?? false
-        
-        const actionDamage = orchestrator.originalSimResult.actionDamage ?? {}
-        const actionKeys = [
-            'BASIC', 'SKILL', 'ULT', 'FUA', 'DOT', 'BREAK',
-            'MEMO_SKILL', 'MEMO_TALENT', 'ELATION_SKILL', 'UNIQUE',
-            'BASIC_HEAL', 'SKILL_HEAL', 'ULT_HEAL', 'FUA_HEAL', 'TALENT_HEAL',
-            'BASIC_SHIELD', 'SKILL_SHIELD', 'ULT_SHIELD', 'FUA_SHIELD', 'TALENT_SHIELD',
-            'BUFF'
-        ] as const
-
-        const actions = {} as Record<string, string | null>
-        actionKeys.forEach(key => {
-            const dmg = actionDamage[key as keyof typeof actionDamage]
-            if (dmg != null && dmg > 0) {
-                let value: string
-                if (key.includes('HEAL') || key.includes('SHIELD') || key === 'BUFF') {
-                    value = dmg < 10 ? `${(dmg * 100).toFixed(1)}%` : String(Math.round(dmg))
-                } else if (thousands) {
-                    value = dmg >= 1000 ? `${(dmg / 1000).toFixed(1)}K` : String(Math.round(dmg))
-                } else {
-                    value = String(Math.round(dmg))
-                }
-                actions[key] = value
-            } else {
-                actions[key] = null
-            }
-        })
+        const actions = orchestrator.originalSimResult.rotationDamage ?? []
 
         const buffStat = config.simulation.buffStat
         let benchmarkDisplayName = ''
