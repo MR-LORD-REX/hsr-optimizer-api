@@ -9,7 +9,8 @@ import { listConfigs, SCORING_CONFIG_REGISTRY } from './hsr-optimizer/src/lib/sc
 import { ScoringCache } from './hsr-optimizer/src/lib/relics/scoring/relicScorer'
 import { getAKeyName, isFlatStat } from './hsr-optimizer/src/lib/optimization/engine/config/keys'
 import { Character, CharacterId } from './hsr-optimizer/src/types/character'
-import { ScoringConfig, SimulationTeammate } from './hsr-optimizer/src/types/metadata'
+import { ScoringConfig, SimulationMetadata } from './hsr-optimizer/src/types/metadata'
+import { LightConeId } from './hsr-optimizer/src/types/lightCone'
 import { Relic, PreviewRelics } from './hsr-optimizer/src/types/relic'
 import { getSimScoreGrade } from './hsr-optimizer/src/lib/scoring/dpsScore'
 import fs from 'fs'
@@ -152,6 +153,42 @@ function relicHash(equipped: any): string {
     return h
 }
 
+export type CustomTeammateInput = {
+    characterId: string,
+    lightCone: string,
+    characterEidolon?: number,
+    lightConeSuperimposition?: number,
+    teamRelicSet?: string,
+    teamOrnamentSet?: string,
+}
+
+type SimulationTeammate = SimulationMetadata['teammates'][number]
+
+function normalizeCustomTeammates(input: CustomTeammateInput[]): SimulationTeammate[] {
+    if (!Array.isArray(input) || input.length !== 3) {
+        throw new Error('teammates must be an array of exactly 3 entries')
+    }
+
+    return input.map((t, i) => {
+        if (!t?.characterId) throw new Error(`teammates[${i}].characterId is required`)
+        if (!t?.lightCone) throw new Error(`teammates[${i}].lightCone is required`)
+        return {
+            characterId: t.characterId as CharacterId,
+            lightCone: t.lightCone as LightConeId,
+            characterEidolon: t.characterEidolon ?? 0,
+            lightConeSuperimposition: t.lightConeSuperimposition ?? 1,
+            teamRelicSet: t.teamRelicSet,
+            teamOrnamentSet: t.teamOrnamentSet,
+        }
+    })
+}
+
+function teammateHash(teammates: SimulationTeammate[]): string {
+    return teammates.map((t) =>
+        `${t.characterId}:${t.lightCone}:${t.characterEidolon}:${t.lightConeSuperimposition}:${t.teamRelicSet ?? ''}:${t.teamOrnamentSet ?? ''}`
+    ).join('|')
+}
+
 export async function fetchEnkaData(uid: string) {
     const now = Date.now()
     const cached = enkaCache.get(uid)
@@ -177,7 +214,22 @@ async function runSimulation(orchestrator: any) {
 }
 
 
-export async function calculateCharacterStats(enkaData: APIResponse, slot: number, performBenchmark: boolean = true) {
+export async function calculateCustomCharacterStats(
+    enkaData: APIResponse,
+    slot: number,
+    teammates: CustomTeammateInput[],
+    performBenchmark: boolean = true,
+) {
+    const normalizedTeammates = normalizeCustomTeammates(teammates)
+    return calculateCharacterStats(enkaData, slot, performBenchmark, normalizedTeammates)
+}
+
+export async function calculateCharacterStats(
+    enkaData: APIResponse,
+    slot: number,
+    performBenchmark: boolean = true,
+    customTeammates?: SimulationTeammate[],
+) {
     const rawCharacters = processEnkaData(JSON.parse(JSON.stringify(enkaData)))
 
     const validCharacters = rawCharacters.filter((c: UnconvertedCharacter) => {
@@ -193,9 +245,14 @@ export async function calculateCharacterStats(enkaData: APIResponse, slot: numbe
     const scoringMetadata = getScoringMetadata(targetCharacter.id as CharacterId)
     const configs = listConfigs(scoringMetadata)
     const hasConfig = configs.length > 0
-    const config = hasConfig ? configs[0] : null
-        
-    const simKeyBase = `sim_${targetCharacter.id}_${relicHash(targetCharacter.equipped)}`
+    const baseConfig = hasConfig ? configs[0] : null
+    const config = baseConfig && customTeammates
+        ? { ...baseConfig, simulation: { ...baseConfig.simulation, teammates: customTeammates } }
+        : baseConfig
+
+    const simKeyBase = customTeammates
+        ? `sim_custom_${targetCharacter.id}_${relicHash(targetCharacter.equipped)}_${teammateHash(customTeammates)}`
+        : `sim_${targetCharacter.id}_${relicHash(targetCharacter.equipped)}`
     const simKey = performBenchmark ? simKeyBase : `${simKeyBase}_nobenchmark`
     const cached = simResultCache.get(simKey)
     if (cached && Date.now() - cached.timestamp < CACHE_TTL) {
