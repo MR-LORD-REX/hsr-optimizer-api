@@ -21,25 +21,15 @@ src/worker/*
 !src/deploy/
 src/deploy/*
 !src/deploy/engine_revision.mjs
+!src/deploy/engine_pin.mjs
+!src/deploy/engine-pin.json
 !hsr-optimizer/
 !hsr-optimizer/**
 hsr-optimizer/node_modules/
-hsr-optimizer/.git/**
-!hsr-optimizer/.git/HEAD
-!hsr-optimizer/.git/packed-refs
-!hsr-optimizer/.git/refs/
-!hsr-optimizer/.git/refs/**
-# Standard submodule checkout: .git is a small gitdir file whose target lives here.
-!.git/
-.git/*
-!.git/modules/
-.git/modules/*
-!.git/modules/hsr-optimizer/
-.git/modules/hsr-optimizer/*
-!.git/modules/hsr-optimizer/HEAD
-!.git/modules/hsr-optimizer/packed-refs
-!.git/modules/hsr-optimizer/refs/
-!.git/modules/hsr-optimizer/refs/**
+# Render may strip checkout metadata before Docker sees the context. The checked
+# pin record supplies the revision and verifies the bundled source instead.
+**/.git
+**/.git/**
 **/node_modules/
 **/__pycache__/
 **/*.pyc

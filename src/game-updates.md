@@ -1,6 +1,6 @@
 # Major game-update checklist
 
-The daily workflow updates the Fribbels submodule pointer. It does not prove adapter compatibility. Rebuild and verify the new revision before deploying; the bundled engine revision is fixed at build time.
+The daily workflow updates the Fribbels submodule pointer and its checked-in revision/source-digest record together. It does not prove adapter compatibility. Rebuild and verify the new revision before deploying; the bundled engine revision is fixed at build time. For a manual submodule update, run `node src/deploy/engine_pin.mjs` and commit `src/deploy/engine-pin.json` with the pointer. Render builds use that record when Git metadata is absent and reject stale source content.
 
 ## What usually updates automatically
 
@@ -36,6 +36,7 @@ From the repository root with the project interpreter installed:
 
 ```powershell
 git submodule update --init --recursive
+node src/deploy/engine_pin.mjs
 npm --prefix hsr-optimizer ci --include=dev
 npm --prefix src ci
 npm --prefix src run build

@@ -29,14 +29,22 @@ jobs:
       run: |
         git -C hsr-optimizer fetch origin main
         git -C hsr-optimizer checkout --detach origin/main
-        
+
+    - name: Set up Node for source pin generation
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+
+    - name: Record the checked-out optimizer revision and source digest
+      run: node src/deploy/engine_pin.mjs
+
     - name: Commit and push changes
       run: |
         git config user.name "github-actions[bot]"
         git config user.email "github-actions[bot]@users.noreply.github.com"
         
-        git add hsr-optimizer
-        if ! git diff --cached --quiet -- hsr-optimizer; then
+        git add hsr-optimizer src/deploy/engine-pin.json
+        if ! git diff --cached --quiet -- hsr-optimizer src/deploy/engine-pin.json; then
           git commit -m "chore: auto-update hsr-optimizer submodule"
           git push origin HEAD:main
         else

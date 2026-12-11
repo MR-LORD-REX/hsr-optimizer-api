@@ -32,7 +32,7 @@ docker build -t hsr-optimizer-api .
 docker run --rm -p 8080:8080 -e HSR_API_KEY=your-secret hsr-optimizer-api
 ```
 
-The image binds to `0.0.0.0:$PORT` (default `8080`). For a source archive without Git metadata, supply `--build-arg HSR_ENGINE_REVISION=<exact-submodule-commit>`; the submodule source must match that revision.
+The image binds to `0.0.0.0:$PORT` (default `8080`). The checked-in [optimizer pin](src/deploy/engine-pin.json) records the exact revision and verifies source content, so builds work without Git metadata. After manually changing the submodule, run `node src/deploy/engine_pin.mjs` and commit its updated record with the pointer.
 
 ## Render example
 
@@ -44,7 +44,7 @@ Push your commits to GitHub, then create a Render **Blueprint** from [render.yam
 - Start with `WEB_CONCURRENCY=1`, `HSR_NODE_WORKERS=1`, `HSR_NODE_HEAP_MB=256`, `HSR_CACHE_ENTRIES=64` and `HSR_MAX_PENDING=2`.
 - Set a private `HSR_API_KEY`; set `HSR_CORS_ORIGINS` to your webapp origin when needed. Send the key as `X-API-Key`, or enter it through Swagger's **Authorize** button.
 
-Render reads root `.gitmodules` and clones the optimizer submodule. The image uses Render's `PORT` automatically. Prefer manual deploys while testing game updates; the daily workflow commits new submodule pointers. After deployment, check `/health/ready` and `/docs`, then submit the `body` field from one [sample request](src/http/req/benchmark_default_enka.json), using its query values.
+Render reads root `.gitmodules` and clones the optimizer source, but may remove its Git metadata. No `HSR_ENGINE_REVISION` environment variable is needed: the image uses the checked-in pin and Render's `PORT` automatically. Prefer manual deploys while testing game updates; the daily workflow commits the submodule pointer and matching pin together. After deployment, check `/health/ready` and `/docs`, then submit the `body` field from one [sample request](src/http/req/benchmark_default_enka.json), using its query values.
 
 Worker count multiplies: two Uvicorn workers × two Node workers means four Node processes. A 256 MB heap cap does not bound total service RAM; measure memory/latency before scaling. See [environment settings](src/.env.example) and [Render's Docker docs](https://render.com/docs/docker).
 

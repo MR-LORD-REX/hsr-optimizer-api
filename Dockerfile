@@ -4,7 +4,7 @@ ARG PYTHON_IMAGE=python:3.12-slim-bookworm
 
 FROM ${NODE_IMAGE} AS node-builder
 WORKDIR /build
-# .dockerignore permits source and only the submodule's HEAD/ref metadata.
+# The checked source pin works even when Render removes all Git metadata.
 COPY . .
 RUN npm --prefix hsr-optimizer ci --include=dev --no-audit --no-fund
 RUN npm --prefix src ci --no-audit --no-fund

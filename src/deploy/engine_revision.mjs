@@ -2,6 +2,7 @@
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { computeSourceDigest, ENGINE_PIN_PATH, validateEnginePin } from './engine_pin.mjs'
 
 const validRevision = /^[0-9a-f]{40}$/i
 
@@ -56,10 +57,20 @@ export function resolveEngineRevision(root, override = process.env.HSR_ENGINE_RE
     actual = readRevision(directory)
     if (actual) break
   }
+  const recordPath = resolve(root, ENGINE_PIN_PATH)
+  let recorded
+  if (existsSync(recordPath)) {
+    const record = validateEnginePin(JSON.parse(readFileSync(recordPath, 'utf8')))
+    if (computeSourceDigest(root, record.sourceFiles) !== record.sourceDigest) throw new Error('Engine pin source digest does not match the supplied optimizer build inputs; regenerate the pin from a clean checkout.')
+    if (actual && actual !== record.revision) throw new Error('Engine pin revision disagrees with the supplied submodule checkout.')
+    if (normalized && normalized.toLowerCase() !== record.revision) throw new Error('HSR_ENGINE_REVISION disagrees with the checked-in engine pin.')
+    recorded = record.revision
+  }
   if (actual && normalized && actual !== normalized.toLowerCase()) throw new Error('HSR_ENGINE_REVISION disagrees with the supplied submodule checkout.')
+  if (recorded) return recorded
   if (actual) return actual
   if (normalized) return normalized.toLowerCase()
-  throw new Error('Submodule revision metadata is missing. Clone with submodules or supply the exact HSR_ENGINE_REVISION build argument for an archive.');
+  throw new Error('Optimizer revision metadata and checked-in engine pin are missing. Generate src/deploy/engine-pin.json from a clean checkout, or supply the exact HSR_ENGINE_REVISION build argument for an unrecorded archive.');
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
