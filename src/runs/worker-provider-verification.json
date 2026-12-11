@@ -1,0 +1,93 @@
+{
+  "checkedClientDate": "2026-12-11",
+  "workerArtifact": "src/worker/dist/main.mjs",
+  "nodeHeapLimitMb": 256,
+  "successfulProviderRuns": 16,
+  "matchedModePairs": 8,
+  "controls": "Independent real optimizer simulation with raw-Enka native controls",
+  "relicGradePolicy": "Worker uses verified=false for caller-submitted JSON; research official-source controls use verified=true. Numeric scores match.",
+  "rows": [
+    {
+      "characterId": "1510",
+      "mode": "dps",
+      "providerResultsNumericallyMatchIndependentControls": true,
+      "sourceConfigurationHashesEqual": true,
+      "enkaInputHash": "7f25fc2bcf6e4294a0fe9d98a783d27481a63d56db84ad13cfed7cb8582969d9",
+      "hoyolabInputHash": "e84f628ff9f66a99061f678b1f1f4ebd992916eb9cf2811e1f273843ab1ddc63",
+      "configurationHash": "57f72d67f8dbc3f81b38efa492b342badff2a0e93b018c1dba76a3bcc59db17e",
+      "affinitiveEidolonIds": []
+    },
+    {
+      "characterId": "1502",
+      "mode": "dps",
+      "providerResultsNumericallyMatchIndependentControls": true,
+      "sourceConfigurationHashesEqual": true,
+      "enkaInputHash": "6d4f15047cc3706339b028b6ecb7762951063922713014b0d1f642562a7e906f",
+      "hoyolabInputHash": "3fa401cebfaddb3ac6172c647c5afcb1a01118a99fea63873e5bec2eb3977470",
+      "configurationHash": "b169cf37056a4de6aad31bf2fb7c8174bc8fe2c393c47b079202bb3ff35b43ef",
+      "affinitiveEidolonIds": []
+    },
+    {
+      "characterId": "1506",
+      "mode": "dps",
+      "providerResultsNumericallyMatchIndependentControls": true,
+      "sourceConfigurationHashesEqual": true,
+      "enkaInputHash": "3b25dc5c99991c4f989424b0b5d0ce919d49586270d4ac63766d058bc13e7943",
+      "hoyolabInputHash": "a6020531fcccafdfd0ec9fd3e9b9b7e21c90a182d8506fc93beb588eb11945e0",
+      "configurationHash": "ee5b828082578a221b22c4c81481c900b39a6afe93d5c032cd5658aabbb08c86",
+      "affinitiveEidolonIds": []
+    },
+    {
+      "characterId": "1005b1",
+      "mode": "dps",
+      "providerResultsNumericallyMatchIndependentControls": true,
+      "sourceConfigurationHashesEqual": true,
+      "enkaInputHash": "060d78b18be94abf59cb94d1ca8a287734017822afbeb3e264dd6394d9cf5cee",
+      "hoyolabInputHash": "716fd5d9cfb9bf88a61a8b8b215d2a02a927336492b2f5460fe67a704869da86",
+      "configurationHash": "48017277026020bffb764d3a79c04f605c8ddcfc2e21807f20775c7cbedf7a27",
+      "affinitiveEidolonIds": []
+    },
+    {
+      "characterId": "1307b1",
+      "mode": "dps",
+      "providerResultsNumericallyMatchIndependentControls": true,
+      "sourceConfigurationHashesEqual": true,
+      "enkaInputHash": "ff0216e429b9383657e899ecedf615ce4ac98a5d1326cc627b1378ae79b52f7a",
+      "hoyolabInputHash": "c3f645191c817affdbef9954ee3ea4df7b56137498aabadbf0181896d7d49324",
+      "configurationHash": "ce7e9dc906b99848821b8680d433ed59ebfd70df23ff69e05f08459de8c7ae0f",
+      "affinitiveEidolonIds": []
+    },
+    {
+      "characterId": "1410",
+      "mode": "dps",
+      "providerResultsNumericallyMatchIndependentControls": true,
+      "sourceConfigurationHashesEqual": true,
+      "enkaInputHash": "6f6e56214f125ecb620f7c9f165bd40db5eb415b88b22188928812807ee3b150",
+      "hoyolabInputHash": "0647584bedc9606e4b7f15ff91d9772af25b467565b10d0b73c69de55d6f4a13",
+      "configurationHash": "ca46bdac0bf5d7f94781344bc292bc157b04422bf04a20078b04fa436732c150",
+      "affinitiveEidolonIds": []
+    },
+    {
+      "characterId": "1308",
+      "mode": "dps",
+      "providerResultsNumericallyMatchIndependentControls": true,
+      "sourceConfigurationHashesEqual": true,
+      "enkaInputHash": "a6d7f87a86e98d336440bd8a5721c1c8aba3a7f8349ac29603f862a86f5cb52a",
+      "hoyolabInputHash": "b2907e37339199490570b59f1430d21fdf896aa05be7de2ec5000bdc7b2375cb",
+      "configurationHash": "1fecf42deb0d267a34889c6ecd7fa8a84f64d5e33509cb35ec72012440e43211",
+      "affinitiveEidolonIds": [
+        "130801"
+      ]
+    },
+    {
+      "characterId": "1415",
+      "mode": "dps",
+      "providerResultsNumericallyMatchIndependentControls": true,
+      "sourceConfigurationHashesEqual": true,
+      "enkaInputHash": "3bd6f597492633d62fd2d4b723bb124a27ddb7398303088e3dd9d3ddc3eb1853",
+      "hoyolabInputHash": "52b6a9fbe379d3dc302f566a013824db81a25f93a18d55c956e813408af35640",
+      "configurationHash": "9b76fcd418f4cc2d4ac37f6a3910825490689ba43690045c6b6beb08552da884",
+      "affinitiveEidolonIds": []
+    }
+  ]
+}

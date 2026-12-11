@@ -1,0 +1,10 @@
+{
+  "status": 422,
+  "body": {
+    "detail": {
+      "code": "UNKNOWN_QUERY_PARAMETER",
+      "path": "query.customTeamStats",
+      "message": "Query parameter is not supported by this endpoint."
+    }
+  }
+}

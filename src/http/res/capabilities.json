@@ -1,0 +1,35 @@
+{
+  "status": 200,
+  "body": {
+    "schemaVersion": 1,
+    "engineRevision": "098033cd2f4337ee40b3df0c2905d58074560187",
+    "dataVersion": "4.8v5",
+    "assumptionsVersion": "fribbels-max-v1",
+    "sourceSchemas": {
+      "enka": [
+        1
+      ],
+      "hoyolab": [
+        1
+      ]
+    },
+    "scoringModes": [
+      "dps",
+      "buffer",
+      "heal",
+      "shield"
+    ],
+    "teamModes": [
+      "default",
+      "configured"
+    ],
+    "normalizationPolicies": [
+      "fribbels_max"
+    ],
+    "maxTeammates": 3,
+    "customMainSupported": true,
+    "customTeammateStatsSupported": false,
+    "mainCharacterLevelPolicy": "max",
+    "mainCharacterTracePolicy": "max"
+  }
+}

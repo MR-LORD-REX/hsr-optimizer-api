@@ -1,0 +1,10 @@
+{
+  "status": 422,
+  "body": {
+    "detail": {
+      "code": "MISSING_TEAM",
+      "path": "team",
+      "message": "team=true requires exactly three teammates."
+    }
+  }
+}

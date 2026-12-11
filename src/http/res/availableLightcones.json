@@ -1,0 +1,2098 @@
+{
+  "status": 200,
+  "body": {
+    "engineRevision": "098033cd2f4337ee40b3df0c2905d58074560187",
+    "dataVersion": "4.8v5",
+    "includeBeta": true,
+    "lightCones": [
+      {
+        "id": "20000",
+        "name": "Arrows",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/20000.webp",
+        "rarity": 3,
+        "path": {
+          "id": "Hunt",
+          "name": "Hunt",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Hunt.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "20001",
+        "name": "Cornucopia",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/20001.webp",
+        "rarity": 3,
+        "path": {
+          "id": "Abundance",
+          "name": "Abundance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Abundance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "20002",
+        "name": "Collapsing Sky",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/20002.webp",
+        "rarity": 3,
+        "path": {
+          "id": "Destruction",
+          "name": "Destruction",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Destruction.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "20003",
+        "name": "Amber",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/20003.webp",
+        "rarity": 3,
+        "path": {
+          "id": "Preservation",
+          "name": "Preservation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Preservation.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "20004",
+        "name": "Void",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/20004.webp",
+        "rarity": 3,
+        "path": {
+          "id": "Nihility",
+          "name": "Nihility",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Nihility.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "20005",
+        "name": "Chorus",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/20005.webp",
+        "rarity": 3,
+        "path": {
+          "id": "Harmony",
+          "name": "Harmony",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Harmony.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "20006",
+        "name": "Data Bank",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/20006.webp",
+        "rarity": 3,
+        "path": {
+          "id": "Erudition",
+          "name": "Erudition",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Erudition.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "20007",
+        "name": "Darting Arrow",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/20007.webp",
+        "rarity": 3,
+        "path": {
+          "id": "Hunt",
+          "name": "Hunt",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Hunt.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "20008",
+        "name": "Fine Fruit",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/20008.webp",
+        "rarity": 3,
+        "path": {
+          "id": "Abundance",
+          "name": "Abundance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Abundance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "20009",
+        "name": "Shattered Home",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/20009.webp",
+        "rarity": 3,
+        "path": {
+          "id": "Destruction",
+          "name": "Destruction",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Destruction.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "20010",
+        "name": "Defense",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/20010.webp",
+        "rarity": 3,
+        "path": {
+          "id": "Preservation",
+          "name": "Preservation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Preservation.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "20011",
+        "name": "Loop",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/20011.webp",
+        "rarity": 3,
+        "path": {
+          "id": "Nihility",
+          "name": "Nihility",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Nihility.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "20012",
+        "name": "Meshing Cogs",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/20012.webp",
+        "rarity": 3,
+        "path": {
+          "id": "Harmony",
+          "name": "Harmony",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Harmony.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "20013",
+        "name": "Passkey",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/20013.webp",
+        "rarity": 3,
+        "path": {
+          "id": "Erudition",
+          "name": "Erudition",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Erudition.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "20014",
+        "name": "Adversarial",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/20014.webp",
+        "rarity": 3,
+        "path": {
+          "id": "Hunt",
+          "name": "Hunt",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Hunt.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "20015",
+        "name": "Multiplication",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/20015.webp",
+        "rarity": 3,
+        "path": {
+          "id": "Abundance",
+          "name": "Abundance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Abundance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "20016",
+        "name": "Mutual Demise",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/20016.webp",
+        "rarity": 3,
+        "path": {
+          "id": "Destruction",
+          "name": "Destruction",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Destruction.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "20017",
+        "name": "Pioneering",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/20017.webp",
+        "rarity": 3,
+        "path": {
+          "id": "Preservation",
+          "name": "Preservation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Preservation.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "20018",
+        "name": "Hidden Shadow",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/20018.webp",
+        "rarity": 3,
+        "path": {
+          "id": "Nihility",
+          "name": "Nihility",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Nihility.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "20019",
+        "name": "Mediation",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/20019.webp",
+        "rarity": 3,
+        "path": {
+          "id": "Harmony",
+          "name": "Harmony",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Harmony.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "20020",
+        "name": "Sagacity",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/20020.webp",
+        "rarity": 3,
+        "path": {
+          "id": "Erudition",
+          "name": "Erudition",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Erudition.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "20021",
+        "name": "Shadowburn",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/20021.webp",
+        "rarity": 3,
+        "path": {
+          "id": "Remembrance",
+          "name": "Remembrance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Remembrance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "20022",
+        "name": "Reminiscence",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/20022.webp",
+        "rarity": 3,
+        "path": {
+          "id": "Remembrance",
+          "name": "Remembrance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Remembrance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "20023",
+        "name": "Sneering",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/20023.webp",
+        "rarity": 3,
+        "path": {
+          "id": "Elation",
+          "name": "Elation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Elation.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "20024",
+        "name": "Lingering Tear",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/20024.webp",
+        "rarity": 3,
+        "path": {
+          "id": "Elation",
+          "name": "Elation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Elation.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21000",
+        "name": "Post-Op Conversation",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21000.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Abundance",
+          "name": "Abundance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Abundance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21001",
+        "name": "Good Night and Sleep Well",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21001.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Nihility",
+          "name": "Nihility",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Nihility.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21002",
+        "name": "Day One of My New Life",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21002.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Preservation",
+          "name": "Preservation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Preservation.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21003",
+        "name": "Only Silence Remains",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21003.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Hunt",
+          "name": "Hunt",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Hunt.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21004",
+        "name": "Memories of the Past",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21004.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Harmony",
+          "name": "Harmony",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Harmony.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21005",
+        "name": "The Moles Welcome You",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21005.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Destruction",
+          "name": "Destruction",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Destruction.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21006",
+        "name": "The Birth of the Self",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21006.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Erudition",
+          "name": "Erudition",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Erudition.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21007",
+        "name": "Shared Feeling",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21007.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Abundance",
+          "name": "Abundance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Abundance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21008",
+        "name": "Eyes of the Prey",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21008.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Nihility",
+          "name": "Nihility",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Nihility.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21009",
+        "name": "Landau's Choice",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21009.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Preservation",
+          "name": "Preservation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Preservation.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21010",
+        "name": "Swordplay",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21010.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Hunt",
+          "name": "Hunt",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Hunt.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21011",
+        "name": "Planetary Rendezvous",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21011.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Harmony",
+          "name": "Harmony",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Harmony.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21012",
+        "name": "A Secret Vow",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21012.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Destruction",
+          "name": "Destruction",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Destruction.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21013",
+        "name": "Make the World Clamor",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21013.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Erudition",
+          "name": "Erudition",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Erudition.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21014",
+        "name": "Perfect Timing",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21014.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Abundance",
+          "name": "Abundance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Abundance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21015",
+        "name": "Resolution Shines As Pearls of Sweat",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21015.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Nihility",
+          "name": "Nihility",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Nihility.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21016",
+        "name": "Trend of the Universal Market",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21016.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Preservation",
+          "name": "Preservation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Preservation.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21017",
+        "name": "Subscribe for More!",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21017.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Hunt",
+          "name": "Hunt",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Hunt.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21018",
+        "name": "Dance! Dance! Dance!",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21018.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Harmony",
+          "name": "Harmony",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Harmony.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21019",
+        "name": "Under the Blue Sky",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21019.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Destruction",
+          "name": "Destruction",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Destruction.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21020",
+        "name": "Geniuses' Repose",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21020.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Erudition",
+          "name": "Erudition",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Erudition.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21021",
+        "name": "Quid Pro Quo",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21021.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Abundance",
+          "name": "Abundance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Abundance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21022",
+        "name": "Fermata",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21022.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Nihility",
+          "name": "Nihility",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Nihility.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21023",
+        "name": "We Are Wildfire",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21023.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Preservation",
+          "name": "Preservation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Preservation.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21024",
+        "name": "River Flows in Spring",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21024.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Hunt",
+          "name": "Hunt",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Hunt.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21025",
+        "name": "Past and Future",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21025.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Harmony",
+          "name": "Harmony",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Harmony.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21026",
+        "name": "Woof! Walk Time!",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21026.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Destruction",
+          "name": "Destruction",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Destruction.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21027",
+        "name": "The Seriousness of Breakfast",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21027.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Erudition",
+          "name": "Erudition",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Erudition.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21028",
+        "name": "Warmth Shortens Cold Nights",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21028.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Abundance",
+          "name": "Abundance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Abundance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21029",
+        "name": "We Will Meet Again",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21029.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Nihility",
+          "name": "Nihility",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Nihility.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21030",
+        "name": "This Is Me!",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21030.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Preservation",
+          "name": "Preservation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Preservation.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21031",
+        "name": "Return to Darkness",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21031.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Hunt",
+          "name": "Hunt",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Hunt.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21032",
+        "name": "Carve the Moon, Weave the Clouds",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21032.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Harmony",
+          "name": "Harmony",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Harmony.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21033",
+        "name": "Nowhere to Run",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21033.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Destruction",
+          "name": "Destruction",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Destruction.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21034",
+        "name": "Today Is Another Peaceful Day",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21034.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Erudition",
+          "name": "Erudition",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Erudition.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21035",
+        "name": "What Is Real?",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21035.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Abundance",
+          "name": "Abundance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Abundance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21036",
+        "name": "Dreamville Adventure",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21036.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Harmony",
+          "name": "Harmony",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Harmony.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21037",
+        "name": "Final Victor",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21037.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Hunt",
+          "name": "Hunt",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Hunt.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21038",
+        "name": "Flames Afar",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21038.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Destruction",
+          "name": "Destruction",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Destruction.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21039",
+        "name": "Destiny's Threads Forewoven",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21039.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Preservation",
+          "name": "Preservation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Preservation.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21040",
+        "name": "The Day The Cosmos Fell",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21040.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Erudition",
+          "name": "Erudition",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Erudition.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21041",
+        "name": "It's Showtime",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21041.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Nihility",
+          "name": "Nihility",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Nihility.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21042",
+        "name": "Indelible Promise",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21042.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Destruction",
+          "name": "Destruction",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Destruction.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21043",
+        "name": "Concert for Two",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21043.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Preservation",
+          "name": "Preservation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Preservation.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21044",
+        "name": "Boundless Choreo",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21044.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Nihility",
+          "name": "Nihility",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Nihility.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21045",
+        "name": "After the Charmony Fall",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21045.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Erudition",
+          "name": "Erudition",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Erudition.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21046",
+        "name": "Poised to Bloom",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21046.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Harmony",
+          "name": "Harmony",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Harmony.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21047",
+        "name": "Shadowed by Night",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21047.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Hunt",
+          "name": "Hunt",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Hunt.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21048",
+        "name": "Dream's Montage",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21048.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Abundance",
+          "name": "Abundance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Abundance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21050",
+        "name": "Victory In a Blink",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21050.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Remembrance",
+          "name": "Remembrance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Remembrance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21051",
+        "name": "Geniuses' Greetings",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21051.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Remembrance",
+          "name": "Remembrance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Remembrance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21052",
+        "name": "Sweat Now, Cry Less",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21052.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Remembrance",
+          "name": "Remembrance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Remembrance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21053",
+        "name": "Journey, Forever Peaceful",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21053.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Preservation",
+          "name": "Preservation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Preservation.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21054",
+        "name": "The Story's Next Page",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21054.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Remembrance",
+          "name": "Remembrance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Remembrance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21055",
+        "name": "Unto Tomorrow's Morrow",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21055.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Abundance",
+          "name": "Abundance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Abundance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21056",
+        "name": "In Pursuit of the Wind",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21056.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Harmony",
+          "name": "Harmony",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Harmony.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21057",
+        "name": "The Flower Remembers",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21057.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Remembrance",
+          "name": "Remembrance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Remembrance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21058",
+        "name": "A Trail of Bygone Blood",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21058.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Destruction",
+          "name": "Destruction",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Destruction.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21060",
+        "name": "A Dream Scented in Wheat",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21060.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Erudition",
+          "name": "Erudition",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Erudition.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21061",
+        "name": "Holiday Thermae Escapade",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21061.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Nihility",
+          "name": "Nihility",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Nihility.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21062",
+        "name": "See You at the End",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21062.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Hunt",
+          "name": "Hunt",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Hunt.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21064",
+        "name": "Mushy Shroomy's Adventures",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21064.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Elation",
+          "name": "Elation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Elation.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21065",
+        "name": "Today's Good Luck",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21065.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Elation",
+          "name": "Elation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Elation.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "21066",
+        "name": "A Little Getaway",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21066.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Elation",
+          "name": "Elation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Elation.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "22000",
+        "name": "Before the Tutorial Mission Starts",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/22000.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Nihility",
+          "name": "Nihility",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Nihility.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "22001",
+        "name": "Hey, Over Here",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/22001.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Abundance",
+          "name": "Abundance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Abundance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "22002",
+        "name": "For Tomorrow's Journey",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/22002.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Harmony",
+          "name": "Harmony",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Harmony.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "22003",
+        "name": "Ninja Record: Sound Hunt",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/22003.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Destruction",
+          "name": "Destruction",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Destruction.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "22004",
+        "name": "The Great Cosmic Enterprise",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/22004.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Erudition",
+          "name": "Erudition",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Erudition.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "22005",
+        "name": "The Forever Victual",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/22005.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Harmony",
+          "name": "Harmony",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Harmony.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "22006",
+        "name": "Fly Into a Pink Tomorrow",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/22006.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Remembrance",
+          "name": "Remembrance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Remembrance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "22007",
+        "name": "Tomorrow, Together",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/22007.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Elation",
+          "name": "Elation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Elation.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "22008",
+        "name": "Race to the Horizon",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/22008.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Hunt",
+          "name": "Hunt",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Hunt.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "22009",
+        "name": "See You at the World's End!",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/22009.webp",
+        "rarity": 4,
+        "path": {
+          "id": "Elation",
+          "name": "Elation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Elation.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23000",
+        "name": "Night on the Milky Way",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23000.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Erudition",
+          "name": "Erudition",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Erudition.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23001",
+        "name": "In the Night",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23001.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Hunt",
+          "name": "Hunt",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Hunt.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23002",
+        "name": "Something Irreplaceable",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23002.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Destruction",
+          "name": "Destruction",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Destruction.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23003",
+        "name": "But the Battle Isn't Over",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23003.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Harmony",
+          "name": "Harmony",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Harmony.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23004",
+        "name": "In the Name of the World",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23004.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Nihility",
+          "name": "Nihility",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Nihility.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23005",
+        "name": "Moment of Victory",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23005.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Preservation",
+          "name": "Preservation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Preservation.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23006",
+        "name": "Patience Is All You Need",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23006.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Nihility",
+          "name": "Nihility",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Nihility.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23007",
+        "name": "Incessant Rain",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23007.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Nihility",
+          "name": "Nihility",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Nihility.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23008",
+        "name": "Echoes of the Coffin",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23008.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Abundance",
+          "name": "Abundance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Abundance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23009",
+        "name": "The Unreachable Side",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23009.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Destruction",
+          "name": "Destruction",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Destruction.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23010",
+        "name": "Before Dawn",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23010.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Erudition",
+          "name": "Erudition",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Erudition.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23011",
+        "name": "She Already Shut Her Eyes",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23011.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Preservation",
+          "name": "Preservation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Preservation.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23012",
+        "name": "Sleep Like the Dead",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23012.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Hunt",
+          "name": "Hunt",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Hunt.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23013",
+        "name": "Time Waits for No One",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23013.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Abundance",
+          "name": "Abundance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Abundance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23014",
+        "name": "I Shall Be My Own Sword",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23014.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Destruction",
+          "name": "Destruction",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Destruction.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23015",
+        "name": "Brighter Than the Sun",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23015.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Destruction",
+          "name": "Destruction",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Destruction.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23016",
+        "name": "Worrisome, Blissful",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23016.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Hunt",
+          "name": "Hunt",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Hunt.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23017",
+        "name": "Night of Fright",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23017.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Abundance",
+          "name": "Abundance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Abundance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23018",
+        "name": "An Instant Before A Gaze",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23018.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Erudition",
+          "name": "Erudition",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Erudition.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23019",
+        "name": "Past Self in Mirror",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23019.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Harmony",
+          "name": "Harmony",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Harmony.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23020",
+        "name": "Baptism of Pure Thought",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23020.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Hunt",
+          "name": "Hunt",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Hunt.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23021",
+        "name": "Earthly Escapade",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23021.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Harmony",
+          "name": "Harmony",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Harmony.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23022",
+        "name": "Reforged Remembrance",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23022.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Nihility",
+          "name": "Nihility",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Nihility.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23023",
+        "name": "Inherently Unjust Destiny",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23023.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Preservation",
+          "name": "Preservation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Preservation.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23024",
+        "name": "Along the Passing Shore",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23024.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Nihility",
+          "name": "Nihility",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Nihility.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23025",
+        "name": "Whereabouts Should Dreams Rest",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23025.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Destruction",
+          "name": "Destruction",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Destruction.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23026",
+        "name": "Flowing Nightglow",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23026.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Harmony",
+          "name": "Harmony",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Harmony.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23027",
+        "name": "Sailing Towards a Second Life",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23027.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Hunt",
+          "name": "Hunt",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Hunt.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23028",
+        "name": "Yet Hope Is Priceless",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23028.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Erudition",
+          "name": "Erudition",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Erudition.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23029",
+        "name": "Those Many Springs",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23029.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Nihility",
+          "name": "Nihility",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Nihility.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23030",
+        "name": "Dance at Sunset",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23030.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Destruction",
+          "name": "Destruction",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Destruction.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23031",
+        "name": "I Venture Forth to Hunt",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23031.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Hunt",
+          "name": "Hunt",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Hunt.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23032",
+        "name": "Scent Alone Stays True",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23032.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Abundance",
+          "name": "Abundance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Abundance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23033",
+        "name": "Ninjutsu Inscription: Dazzling Evilbreaker",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23033.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Erudition",
+          "name": "Erudition",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Erudition.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23034",
+        "name": "A Grounded Ascent",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23034.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Harmony",
+          "name": "Harmony",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Harmony.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23035",
+        "name": "Long Road Leads Home",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23035.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Nihility",
+          "name": "Nihility",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Nihility.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23036",
+        "name": "Time Woven Into Gold",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23036.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Remembrance",
+          "name": "Remembrance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Remembrance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23037",
+        "name": "Into the Unreachable Veil",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23037.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Erudition",
+          "name": "Erudition",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Erudition.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23038",
+        "name": "If Time Were a Flower",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23038.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Harmony",
+          "name": "Harmony",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Harmony.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23039",
+        "name": "Flame of Blood, Blaze My Path",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23039.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Destruction",
+          "name": "Destruction",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Destruction.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23040",
+        "name": "Make Farewells More Beautiful",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23040.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Remembrance",
+          "name": "Remembrance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Remembrance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23041",
+        "name": "Life Should Be Cast to Flames",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23041.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Erudition",
+          "name": "Erudition",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Erudition.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23042",
+        "name": "Long May Rainbows Adorn the Sky",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23042.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Remembrance",
+          "name": "Remembrance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Remembrance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23043",
+        "name": "Lies Dance on the Breeze",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23043.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Nihility",
+          "name": "Nihility",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Nihility.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23044",
+        "name": "Thus Burns the Dawn",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23044.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Destruction",
+          "name": "Destruction",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Destruction.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23045",
+        "name": "A Thankless Coronation",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23045.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Destruction",
+          "name": "Destruction",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Destruction.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23046",
+        "name": "The Hell Where Ideals Burn",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23046.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Hunt",
+          "name": "Hunt",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Hunt.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23047",
+        "name": "Why Does the Ocean Sing",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23047.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Nihility",
+          "name": "Nihility",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Nihility.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23048",
+        "name": "Epoch Etched in Golden Blood",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23048.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Harmony",
+          "name": "Harmony",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Harmony.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23049",
+        "name": "To Evernight's Stars",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23049.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Remembrance",
+          "name": "Remembrance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Remembrance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23050",
+        "name": "Never Forget Her Flame",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23050.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Nihility",
+          "name": "Nihility",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Nihility.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23051",
+        "name": "Though Worlds Apart",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23051.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Preservation",
+          "name": "Preservation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Preservation.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23052",
+        "name": "This Love, Forever",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23052.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Remembrance",
+          "name": "Remembrance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Remembrance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23053",
+        "name": "Dazzled by a Flowery World",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23053.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Elation",
+          "name": "Elation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Elation.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23054",
+        "name": "When She Decided to See",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23054.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Elation",
+          "name": "Elation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Elation.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23055",
+        "name": "Colors for Tomorrow",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23055.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Elation",
+          "name": "Elation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Elation.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23056",
+        "name": "The Finale of a Lie",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23056.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Hunt",
+          "name": "Hunt",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Hunt.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23057",
+        "name": "Welcome to the Cosmic City",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23057.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Elation",
+          "name": "Elation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Elation.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23058",
+        "name": "Until the Flowers Bloom Again",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23058.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Elation",
+          "name": "Elation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Elation.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23059",
+        "name": "Reforged in Hellfire",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23059.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Nihility",
+          "name": "Nihility",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Nihility.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23060",
+        "name": "A Star That Lights the Night",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23060.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Erudition",
+          "name": "Erudition",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Erudition.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23061",
+        "name": "Flickering Stars",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23061.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Erudition",
+          "name": "Erudition",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Erudition.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23062",
+        "name": "I Am As You Behold",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23062.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Destruction",
+          "name": "Destruction",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Destruction.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23063",
+        "name": "Rise and Sing",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23063.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Remembrance",
+          "name": "Remembrance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Remembrance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23064",
+        "name": "Summer Rides the Surf",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23064.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Elation",
+          "name": "Elation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Elation.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23065",
+        "name": "Upon the First Echo of \"Aha\"",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23065.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Elation",
+          "name": "Elation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Elation.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "23066",
+        "name": "No Shifts on Rainy Days",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23066.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Destruction",
+          "name": "Destruction",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Destruction.webp"
+        },
+        "unreleased": true
+      },
+      {
+        "id": "23067",
+        "name": "Shine Bright Like Her",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23067.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Harmony",
+          "name": "Harmony",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Harmony.webp"
+        },
+        "unreleased": true
+      },
+      {
+        "id": "24000",
+        "name": "On the Fall of an Aeon",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/24000.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Destruction",
+          "name": "Destruction",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Destruction.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "24001",
+        "name": "Cruising in the Stellar Sea",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/24001.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Hunt",
+          "name": "Hunt",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Hunt.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "24002",
+        "name": "Texture of Memories",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/24002.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Preservation",
+          "name": "Preservation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Preservation.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "24003",
+        "name": "Solitary Healing",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/24003.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Nihility",
+          "name": "Nihility",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Nihility.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "24004",
+        "name": "Eternal Calculus",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/24004.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Erudition",
+          "name": "Erudition",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Erudition.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "24005",
+        "name": "Memory's Curtain Never Falls",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/24005.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Remembrance",
+          "name": "Remembrance",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Remembrance.webp"
+        },
+        "unreleased": false
+      },
+      {
+        "id": "24006",
+        "name": "Elation Brimming With Blessings",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/24006.webp",
+        "rarity": 5,
+        "path": {
+          "id": "Elation",
+          "name": "Elation",
+          "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Elation.webp"
+        },
+        "unreleased": false
+      }
+    ]
+  }
+}

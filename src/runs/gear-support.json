@@ -1,0 +1,3162 @@
+{
+  "checkedOn": "2026-12-11",
+  "optimizerCommit": "098033cd2f4337ee40b3df0c2905d58074560187",
+  "characterId": "1506",
+  "hypotheses": {
+    "matchingRelicAndPlanarSetsRequired": false,
+    "sixSlotsNeededForNativeCalculation": false,
+    "benchmarkPreservesInputMainStatNumericValues": false,
+    "incompleteNativeBenchmarkMayNormalizeMissingMains": true,
+    "currentApiSixFiveStarPlus15GuardIsServicePolicy": true
+  },
+  "sourceReferences": [
+    "hsr-optimizer/src/lib/scoring/dpsScore.ts:calculateSetNames/calculateRelicSets/calculateOrnamentSets",
+    "hsr-optimizer/src/lib/simulations/statSimulationUtils.ts:convertRelicsToSimulation",
+    "hsr-optimizer/src/lib/simulations/statSimulation.ts:generateSimRelics",
+    "hsr-optimizer/src/lib/scoring/dpsScore.ts:getSimScoreGrade"
+  ],
+  "caveats": [
+    "Synthetic probe combinations are controlled research inputs, not the owner actual gear.",
+    "Missing head/hands are reconstructed with 705.6 HP/352.8 ATK; lower-grade/level mains normalize to five-star maximum values.",
+    "Native finite calculation does not mean faithful simulation of incomplete or unfinished gear. The service may restrict supported inputs."
+  ],
+  "rows": [
+    {
+      "name": "actual_showcase_control",
+      "explanation": "Unmodified actual captured Enka build.",
+      "inputRelicCount": 6,
+      "inputSlots": [
+        {
+          "slot": 1,
+          "part": "Head",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Ever-Glorious Magical Girl",
+          "main": {
+            "stat": "HP",
+            "value": 705.6
+          },
+          "substats": [
+            {
+              "stat": "DEF",
+              "value": 50.80506,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 3
+              }
+            },
+            {
+              "stat": "DEF%",
+              "value": 5.4,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 1,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 9.2,
+              "addedRolls": 3,
+              "rolls": {
+                "high": 0,
+                "mid": 4,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT DMG",
+              "value": 6.48,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 1,
+                "mid": 0,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "part": "Hands",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Ever-Glorious Magical Girl",
+          "main": {
+            "stat": "ATK",
+            "value": 352.8
+          },
+          "substats": [
+            {
+              "stat": "DEF%",
+              "value": 9.18,
+              "addedRolls": 1,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 1
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 9.5,
+              "addedRolls": 3,
+              "rolls": {
+                "high": 1,
+                "mid": 3,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 6.156,
+              "addedRolls": 1,
+              "rolls": {
+                "high": 1,
+                "mid": 1,
+                "low": 0
+              }
+            },
+            {
+              "stat": "Effect Hit Rate",
+              "value": 4.32,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 1,
+                "mid": 0,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "part": "Body",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Ever-Glorious Magical Girl",
+          "main": {
+            "stat": "CRIT Rate",
+            "value": 32.4
+          },
+          "substats": [
+            {
+              "stat": "DEF",
+              "value": 19.0519,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 0
+              }
+            },
+            {
+              "stat": "ATK%",
+              "value": 3.888,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 0
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 7.2,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 1,
+                "mid": 2,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT DMG",
+              "value": 17.496,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 3,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 4,
+          "part": "Feet",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Ever-Glorious Magical Girl",
+          "main": {
+            "stat": "SPD",
+            "value": 25.032
+          },
+          "substats": [
+            {
+              "stat": "DEF",
+              "value": 21.16877,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 1,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 8.748,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 3,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT DMG",
+              "value": 19.44,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 3,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "Effect RES",
+              "value": 8.208,
+              "addedRolls": 1,
+              "rolls": {
+                "high": 1,
+                "mid": 1,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 5,
+          "part": "PlanarSphere",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Punklorde Stage Zero",
+          "main": {
+            "stat": "DEF%",
+            "value": 54
+          },
+          "substats": [
+            {
+              "stat": "ATK",
+              "value": 19.0519,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 0
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 6.6,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 2,
+                "low": 1
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 8.424,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 2,
+                "low": 1
+              }
+            },
+            {
+              "stat": "Effect Hit Rate",
+              "value": 3.888,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 6,
+          "part": "LinkRope",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Punklorde Stage Zero",
+          "main": {
+            "stat": "ATK%",
+            "value": 43.2
+          },
+          "substats": [
+            {
+              "stat": "HP%",
+              "value": 7.776,
+              "addedRolls": 1,
+              "rolls": {
+                "high": 0,
+                "mid": 2,
+                "low": 0
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 8.6,
+              "addedRolls": 3,
+              "rolls": {
+                "high": 0,
+                "mid": 2,
+                "low": 2
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 5.832,
+              "addedRolls": 1,
+              "rolls": {
+                "high": 0,
+                "mid": 2,
+                "low": 0
+              }
+            },
+            {
+              "stat": "Effect Hit Rate",
+              "value": 3.888,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 0
+              }
+            }
+          ]
+        }
+      ],
+      "activeSetNames": {
+        "relicSetNames": [
+          "Ever-Glorious Magical Girl",
+          "Ever-Glorious Magical Girl"
+        ],
+        "ornamentSetName": "Punklorde Stage Zero"
+      },
+      "originalSimulationRequest": {
+        "name": "",
+        "simRelicSet1": "Ever-Glorious Magical Girl",
+        "simRelicSet2": "Ever-Glorious Magical Girl",
+        "simOrnamentSet": "Punklorde Stage Zero",
+        "simBody": "CRIT Rate",
+        "simFeet": "SPD",
+        "simPlanarSphere": "DEF%",
+        "simLinkRope": "ATK%",
+        "stats": {
+          "HP": null,
+          "ATK": 1.125,
+          "DEF": 5.375,
+          "HP%": 2.25,
+          "ATK%": 1.125,
+          "DEF%": 3.375,
+          "CRIT Rate": 11.25,
+          "CRIT DMG": 8.375,
+          "SPD": 17.8696,
+          "Effect Hit Rate": 3.5,
+          "Effect RES": 2.375,
+          "Break Effect": null
+        }
+      },
+      "nativeBenchmarkCompleted": true,
+      "comboDamage": 6228088.2176870955,
+      "benchmarkPercent": 134.97811658838003,
+      "gradeUsingActualRelicCount": "WTF",
+      "referenceValues": {
+        "actual": 6228088.2176870955,
+        "baseline": 3320604.207064053,
+        "benchmark": 5427559.625362485,
+        "perfection": 7716215.134591795
+      },
+      "basicHP": 3089.66552734375,
+      "basicATK": 1643.2216796875
+    },
+    {
+      "name": "six_slots_no_matching_set_bonuses",
+      "explanation": "Six valid five-star templates: four different relic sets plus two different planar sets. Same actual source main/sub affixes.",
+      "inputRelicCount": 6,
+      "inputSlots": [
+        {
+          "slot": 1,
+          "part": "Head",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Passerby of Wandering Cloud",
+          "main": {
+            "stat": "HP",
+            "value": 705.6
+          },
+          "substats": [
+            {
+              "stat": "DEF",
+              "value": 50.80506,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 3
+              }
+            },
+            {
+              "stat": "DEF%",
+              "value": 5.4,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 1,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 9.2,
+              "addedRolls": 3,
+              "rolls": {
+                "high": 0,
+                "mid": 4,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT DMG",
+              "value": 6.48,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 1,
+                "mid": 0,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "part": "Hands",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Musketeer of Wild Wheat",
+          "main": {
+            "stat": "ATK",
+            "value": 352.8
+          },
+          "substats": [
+            {
+              "stat": "DEF%",
+              "value": 9.18,
+              "addedRolls": 1,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 1
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 9.5,
+              "addedRolls": 3,
+              "rolls": {
+                "high": 1,
+                "mid": 3,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 6.156,
+              "addedRolls": 1,
+              "rolls": {
+                "high": 1,
+                "mid": 1,
+                "low": 0
+              }
+            },
+            {
+              "stat": "Effect Hit Rate",
+              "value": 4.32,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 1,
+                "mid": 0,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "part": "Body",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Knight of Purity Palace",
+          "main": {
+            "stat": "CRIT Rate",
+            "value": 32.4
+          },
+          "substats": [
+            {
+              "stat": "DEF",
+              "value": 19.0519,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 0
+              }
+            },
+            {
+              "stat": "ATK%",
+              "value": 3.888,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 0
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 7.2,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 1,
+                "mid": 2,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT DMG",
+              "value": 17.496,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 3,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 4,
+          "part": "Feet",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Hunter of Glacial Forest",
+          "main": {
+            "stat": "SPD",
+            "value": 25.032
+          },
+          "substats": [
+            {
+              "stat": "DEF",
+              "value": 21.16877,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 1,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 8.748,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 3,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT DMG",
+              "value": 19.44,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 3,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "Effect RES",
+              "value": 8.208,
+              "addedRolls": 1,
+              "rolls": {
+                "high": 1,
+                "mid": 1,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 5,
+          "part": "PlanarSphere",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Space Sealing Station",
+          "main": {
+            "stat": "DEF%",
+            "value": 54
+          },
+          "substats": [
+            {
+              "stat": "ATK",
+              "value": 19.0519,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 0
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 6.6,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 2,
+                "low": 1
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 8.424,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 2,
+                "low": 1
+              }
+            },
+            {
+              "stat": "Effect Hit Rate",
+              "value": 3.888,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 6,
+          "part": "LinkRope",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Fleet of the Ageless",
+          "main": {
+            "stat": "ATK%",
+            "value": 43.2
+          },
+          "substats": [
+            {
+              "stat": "HP%",
+              "value": 7.776,
+              "addedRolls": 1,
+              "rolls": {
+                "high": 0,
+                "mid": 2,
+                "low": 0
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 8.6,
+              "addedRolls": 3,
+              "rolls": {
+                "high": 0,
+                "mid": 2,
+                "low": 2
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 5.832,
+              "addedRolls": 1,
+              "rolls": {
+                "high": 0,
+                "mid": 2,
+                "low": 0
+              }
+            },
+            {
+              "stat": "Effect Hit Rate",
+              "value": 3.888,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 0
+              }
+            }
+          ]
+        }
+      ],
+      "activeSetNames": {
+        "relicSetNames": []
+      },
+      "originalSimulationRequest": {
+        "name": "",
+        "simBody": "CRIT Rate",
+        "simFeet": "SPD",
+        "simPlanarSphere": "DEF%",
+        "simLinkRope": "ATK%",
+        "stats": {
+          "HP": null,
+          "ATK": 1.125,
+          "DEF": 5.375,
+          "HP%": 2.25,
+          "ATK%": 1.125,
+          "DEF%": 3.375,
+          "CRIT Rate": 11.25,
+          "CRIT DMG": 8.375,
+          "SPD": 17.8696,
+          "Effect Hit Rate": 3.5,
+          "Effect RES": 2.375,
+          "Break Effect": null
+        }
+      },
+      "nativeBenchmarkCompleted": true,
+      "comboDamage": 4606264.5357777355,
+      "benchmarkPercent": 61.019816439779085,
+      "gradeUsingActualRelicCount": "C",
+      "referenceValues": {
+        "actual": 4606264.5357777355,
+        "baseline": 3320604.207064053,
+        "benchmark": 5427559.625362485,
+        "perfection": 7716215.134591795
+      },
+      "basicHP": 3089.66552734375,
+      "basicATK": 1643.2216796875
+    },
+    {
+      "name": "two_plus_two_relics_mismatched_planars",
+      "explanation": "Two distinct two-piece relic bonuses, no matching planar bonus.",
+      "inputRelicCount": 6,
+      "inputSlots": [
+        {
+          "slot": 1,
+          "part": "Head",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Passerby of Wandering Cloud",
+          "main": {
+            "stat": "HP",
+            "value": 705.6
+          },
+          "substats": [
+            {
+              "stat": "DEF",
+              "value": 50.80506,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 3
+              }
+            },
+            {
+              "stat": "DEF%",
+              "value": 5.4,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 1,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 9.2,
+              "addedRolls": 3,
+              "rolls": {
+                "high": 0,
+                "mid": 4,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT DMG",
+              "value": 6.48,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 1,
+                "mid": 0,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "part": "Hands",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Passerby of Wandering Cloud",
+          "main": {
+            "stat": "ATK",
+            "value": 352.8
+          },
+          "substats": [
+            {
+              "stat": "DEF%",
+              "value": 9.18,
+              "addedRolls": 1,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 1
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 9.5,
+              "addedRolls": 3,
+              "rolls": {
+                "high": 1,
+                "mid": 3,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 6.156,
+              "addedRolls": 1,
+              "rolls": {
+                "high": 1,
+                "mid": 1,
+                "low": 0
+              }
+            },
+            {
+              "stat": "Effect Hit Rate",
+              "value": 4.32,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 1,
+                "mid": 0,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "part": "Body",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Musketeer of Wild Wheat",
+          "main": {
+            "stat": "CRIT Rate",
+            "value": 32.4
+          },
+          "substats": [
+            {
+              "stat": "DEF",
+              "value": 19.0519,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 0
+              }
+            },
+            {
+              "stat": "ATK%",
+              "value": 3.888,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 0
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 7.2,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 1,
+                "mid": 2,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT DMG",
+              "value": 17.496,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 3,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 4,
+          "part": "Feet",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Musketeer of Wild Wheat",
+          "main": {
+            "stat": "SPD",
+            "value": 25.032
+          },
+          "substats": [
+            {
+              "stat": "DEF",
+              "value": 21.16877,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 1,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 8.748,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 3,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT DMG",
+              "value": 19.44,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 3,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "Effect RES",
+              "value": 8.208,
+              "addedRolls": 1,
+              "rolls": {
+                "high": 1,
+                "mid": 1,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 5,
+          "part": "PlanarSphere",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Space Sealing Station",
+          "main": {
+            "stat": "DEF%",
+            "value": 54
+          },
+          "substats": [
+            {
+              "stat": "ATK",
+              "value": 19.0519,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 0
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 6.6,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 2,
+                "low": 1
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 8.424,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 2,
+                "low": 1
+              }
+            },
+            {
+              "stat": "Effect Hit Rate",
+              "value": 3.888,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 6,
+          "part": "LinkRope",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Fleet of the Ageless",
+          "main": {
+            "stat": "ATK%",
+            "value": 43.2
+          },
+          "substats": [
+            {
+              "stat": "HP%",
+              "value": 7.776,
+              "addedRolls": 1,
+              "rolls": {
+                "high": 0,
+                "mid": 2,
+                "low": 0
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 8.6,
+              "addedRolls": 3,
+              "rolls": {
+                "high": 0,
+                "mid": 2,
+                "low": 2
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 5.832,
+              "addedRolls": 1,
+              "rolls": {
+                "high": 0,
+                "mid": 2,
+                "low": 0
+              }
+            },
+            {
+              "stat": "Effect Hit Rate",
+              "value": 3.888,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 0
+              }
+            }
+          ]
+        }
+      ],
+      "activeSetNames": {
+        "relicSetNames": [
+          "Musketeer of Wild Wheat",
+          "Passerby of Wandering Cloud"
+        ]
+      },
+      "originalSimulationRequest": {
+        "name": "",
+        "simRelicSet1": "Musketeer of Wild Wheat",
+        "simRelicSet2": "Passerby of Wandering Cloud",
+        "simBody": "CRIT Rate",
+        "simFeet": "SPD",
+        "simPlanarSphere": "DEF%",
+        "simLinkRope": "ATK%",
+        "stats": {
+          "HP": null,
+          "ATK": 1.125,
+          "DEF": 5.375,
+          "HP%": 2.25,
+          "ATK%": 1.125,
+          "DEF%": 3.375,
+          "CRIT Rate": 11.25,
+          "CRIT DMG": 8.375,
+          "SPD": 17.8696,
+          "Effect Hit Rate": 3.5,
+          "Effect RES": 2.375,
+          "Break Effect": null
+        }
+      },
+      "nativeBenchmarkCompleted": true,
+      "comboDamage": 4606264.5357777355,
+      "benchmarkPercent": 61.019816439779085,
+      "gradeUsingActualRelicCount": "C",
+      "referenceValues": {
+        "actual": 4606264.5357777355,
+        "baseline": 3320604.207064053,
+        "benchmark": 5427559.625362485,
+        "perfection": 7716215.134591795
+      },
+      "basicHP": 3089.66552734375,
+      "basicATK": 1746.94482421875
+    },
+    {
+      "name": "missing_head",
+      "explanation": "Controlled missing-slot case; native benchmarking can normalize missing mains and does not imply exact in-game fidelity.",
+      "inputRelicCount": 5,
+      "inputSlots": [
+        {
+          "slot": 2,
+          "part": "Hands",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Ever-Glorious Magical Girl",
+          "main": {
+            "stat": "ATK",
+            "value": 352.8
+          },
+          "substats": [
+            {
+              "stat": "DEF%",
+              "value": 9.18,
+              "addedRolls": 1,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 1
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 9.5,
+              "addedRolls": 3,
+              "rolls": {
+                "high": 1,
+                "mid": 3,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 6.156,
+              "addedRolls": 1,
+              "rolls": {
+                "high": 1,
+                "mid": 1,
+                "low": 0
+              }
+            },
+            {
+              "stat": "Effect Hit Rate",
+              "value": 4.32,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 1,
+                "mid": 0,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "part": "Body",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Ever-Glorious Magical Girl",
+          "main": {
+            "stat": "CRIT Rate",
+            "value": 32.4
+          },
+          "substats": [
+            {
+              "stat": "DEF",
+              "value": 19.0519,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 0
+              }
+            },
+            {
+              "stat": "ATK%",
+              "value": 3.888,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 0
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 7.2,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 1,
+                "mid": 2,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT DMG",
+              "value": 17.496,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 3,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 4,
+          "part": "Feet",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Ever-Glorious Magical Girl",
+          "main": {
+            "stat": "SPD",
+            "value": 25.032
+          },
+          "substats": [
+            {
+              "stat": "DEF",
+              "value": 21.16877,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 1,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 8.748,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 3,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT DMG",
+              "value": 19.44,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 3,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "Effect RES",
+              "value": 8.208,
+              "addedRolls": 1,
+              "rolls": {
+                "high": 1,
+                "mid": 1,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 5,
+          "part": "PlanarSphere",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Punklorde Stage Zero",
+          "main": {
+            "stat": "DEF%",
+            "value": 54
+          },
+          "substats": [
+            {
+              "stat": "ATK",
+              "value": 19.0519,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 0
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 6.6,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 2,
+                "low": 1
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 8.424,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 2,
+                "low": 1
+              }
+            },
+            {
+              "stat": "Effect Hit Rate",
+              "value": 3.888,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 6,
+          "part": "LinkRope",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Punklorde Stage Zero",
+          "main": {
+            "stat": "ATK%",
+            "value": 43.2
+          },
+          "substats": [
+            {
+              "stat": "HP%",
+              "value": 7.776,
+              "addedRolls": 1,
+              "rolls": {
+                "high": 0,
+                "mid": 2,
+                "low": 0
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 8.6,
+              "addedRolls": 3,
+              "rolls": {
+                "high": 0,
+                "mid": 2,
+                "low": 2
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 5.832,
+              "addedRolls": 1,
+              "rolls": {
+                "high": 0,
+                "mid": 2,
+                "low": 0
+              }
+            },
+            {
+              "stat": "Effect Hit Rate",
+              "value": 3.888,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 0
+              }
+            }
+          ]
+        }
+      ],
+      "activeSetNames": {
+        "relicSetNames": [
+          "Ever-Glorious Magical Girl"
+        ],
+        "ornamentSetName": "Punklorde Stage Zero"
+      },
+      "originalSimulationRequest": {
+        "name": "",
+        "simRelicSet1": "Ever-Glorious Magical Girl",
+        "simOrnamentSet": "Punklorde Stage Zero",
+        "simBody": "CRIT Rate",
+        "simFeet": "SPD",
+        "simPlanarSphere": "DEF%",
+        "simLinkRope": "ATK%",
+        "stats": {
+          "HP": null,
+          "ATK": 1.125,
+          "DEF": 2.375,
+          "HP%": 2.25,
+          "ATK%": 1.125,
+          "DEF%": 2.125,
+          "CRIT Rate": 11.25,
+          "CRIT DMG": 7.125,
+          "SPD": 13.8696,
+          "Effect Hit Rate": 3.5,
+          "Effect RES": 2.375,
+          "Break Effect": null
+        }
+      },
+      "nativeBenchmarkCompleted": true,
+      "comboDamage": 4989593.586532835,
+      "benchmarkPercent": 76.95405364826826,
+      "gradeUsingActualRelicCount": "?",
+      "referenceValues": {
+        "actual": 4989593.586532835,
+        "baseline": 3320604.207064053,
+        "benchmark": 5489417.025030972,
+        "perfection": 7540195.667464033
+      },
+      "basicHP": 3089.66552734375,
+      "basicATK": 1643.2216796875
+    },
+    {
+      "name": "missing_hands",
+      "explanation": "Controlled missing-slot case; native benchmarking can normalize missing mains and does not imply exact in-game fidelity.",
+      "inputRelicCount": 5,
+      "inputSlots": [
+        {
+          "slot": 1,
+          "part": "Head",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Ever-Glorious Magical Girl",
+          "main": {
+            "stat": "HP",
+            "value": 705.6
+          },
+          "substats": [
+            {
+              "stat": "DEF",
+              "value": 50.80506,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 3
+              }
+            },
+            {
+              "stat": "DEF%",
+              "value": 5.4,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 1,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 9.2,
+              "addedRolls": 3,
+              "rolls": {
+                "high": 0,
+                "mid": 4,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT DMG",
+              "value": 6.48,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 1,
+                "mid": 0,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "part": "Body",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Ever-Glorious Magical Girl",
+          "main": {
+            "stat": "CRIT Rate",
+            "value": 32.4
+          },
+          "substats": [
+            {
+              "stat": "DEF",
+              "value": 19.0519,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 0
+              }
+            },
+            {
+              "stat": "ATK%",
+              "value": 3.888,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 0
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 7.2,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 1,
+                "mid": 2,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT DMG",
+              "value": 17.496,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 3,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 4,
+          "part": "Feet",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Ever-Glorious Magical Girl",
+          "main": {
+            "stat": "SPD",
+            "value": 25.032
+          },
+          "substats": [
+            {
+              "stat": "DEF",
+              "value": 21.16877,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 1,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 8.748,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 3,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT DMG",
+              "value": 19.44,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 3,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "Effect RES",
+              "value": 8.208,
+              "addedRolls": 1,
+              "rolls": {
+                "high": 1,
+                "mid": 1,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 5,
+          "part": "PlanarSphere",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Punklorde Stage Zero",
+          "main": {
+            "stat": "DEF%",
+            "value": 54
+          },
+          "substats": [
+            {
+              "stat": "ATK",
+              "value": 19.0519,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 0
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 6.6,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 2,
+                "low": 1
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 8.424,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 2,
+                "low": 1
+              }
+            },
+            {
+              "stat": "Effect Hit Rate",
+              "value": 3.888,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 6,
+          "part": "LinkRope",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Punklorde Stage Zero",
+          "main": {
+            "stat": "ATK%",
+            "value": 43.2
+          },
+          "substats": [
+            {
+              "stat": "HP%",
+              "value": 7.776,
+              "addedRolls": 1,
+              "rolls": {
+                "high": 0,
+                "mid": 2,
+                "low": 0
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 8.6,
+              "addedRolls": 3,
+              "rolls": {
+                "high": 0,
+                "mid": 2,
+                "low": 2
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 5.832,
+              "addedRolls": 1,
+              "rolls": {
+                "high": 0,
+                "mid": 2,
+                "low": 0
+              }
+            },
+            {
+              "stat": "Effect Hit Rate",
+              "value": 3.888,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 0
+              }
+            }
+          ]
+        }
+      ],
+      "activeSetNames": {
+        "relicSetNames": [
+          "Ever-Glorious Magical Girl"
+        ],
+        "ornamentSetName": "Punklorde Stage Zero"
+      },
+      "originalSimulationRequest": {
+        "name": "",
+        "simRelicSet1": "Ever-Glorious Magical Girl",
+        "simOrnamentSet": "Punklorde Stage Zero",
+        "simBody": "CRIT Rate",
+        "simFeet": "SPD",
+        "simPlanarSphere": "DEF%",
+        "simLinkRope": "ATK%",
+        "stats": {
+          "HP": null,
+          "ATK": 1.125,
+          "DEF": 5.375,
+          "HP%": 2.25,
+          "ATK%": 1.125,
+          "DEF%": 1.25,
+          "CRIT Rate": 8.875,
+          "CRIT DMG": 8.375,
+          "SPD": 13.7391,
+          "Effect Hit Rate": 2.25,
+          "Effect RES": 2.375,
+          "Break Effect": null
+        }
+      },
+      "nativeBenchmarkCompleted": true,
+      "comboDamage": 4906899.534533684,
+      "benchmarkPercent": 73.14118186357135,
+      "gradeUsingActualRelicCount": "?",
+      "referenceValues": {
+        "actual": 4906899.534533684,
+        "baseline": 3320604.207064053,
+        "benchmark": 5489417.025030972,
+        "perfection": 7540195.667464033
+      },
+      "basicHP": 3089.66552734375,
+      "basicATK": 1643.2216796875
+    },
+    {
+      "name": "missing_planars",
+      "explanation": "Controlled missing-slot case; native benchmarking can normalize missing mains and does not imply exact in-game fidelity.",
+      "inputRelicCount": 4,
+      "inputSlots": [
+        {
+          "slot": 1,
+          "part": "Head",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Ever-Glorious Magical Girl",
+          "main": {
+            "stat": "HP",
+            "value": 705.6
+          },
+          "substats": [
+            {
+              "stat": "DEF",
+              "value": 50.80506,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 3
+              }
+            },
+            {
+              "stat": "DEF%",
+              "value": 5.4,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 1,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 9.2,
+              "addedRolls": 3,
+              "rolls": {
+                "high": 0,
+                "mid": 4,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT DMG",
+              "value": 6.48,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 1,
+                "mid": 0,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "part": "Hands",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Ever-Glorious Magical Girl",
+          "main": {
+            "stat": "ATK",
+            "value": 352.8
+          },
+          "substats": [
+            {
+              "stat": "DEF%",
+              "value": 9.18,
+              "addedRolls": 1,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 1
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 9.5,
+              "addedRolls": 3,
+              "rolls": {
+                "high": 1,
+                "mid": 3,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 6.156,
+              "addedRolls": 1,
+              "rolls": {
+                "high": 1,
+                "mid": 1,
+                "low": 0
+              }
+            },
+            {
+              "stat": "Effect Hit Rate",
+              "value": 4.32,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 1,
+                "mid": 0,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "part": "Body",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Ever-Glorious Magical Girl",
+          "main": {
+            "stat": "CRIT Rate",
+            "value": 32.4
+          },
+          "substats": [
+            {
+              "stat": "DEF",
+              "value": 19.0519,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 0
+              }
+            },
+            {
+              "stat": "ATK%",
+              "value": 3.888,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 1,
+                "low": 0
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 7.2,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 1,
+                "mid": 2,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT DMG",
+              "value": 17.496,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 3,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 4,
+          "part": "Feet",
+          "grade": 5,
+          "enhance": 15,
+          "set": "Ever-Glorious Magical Girl",
+          "main": {
+            "stat": "SPD",
+            "value": 25.032
+          },
+          "substats": [
+            {
+              "stat": "DEF",
+              "value": 21.16877,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 1,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 8.748,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 3,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT DMG",
+              "value": 19.44,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 3,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "Effect RES",
+              "value": 8.208,
+              "addedRolls": 1,
+              "rolls": {
+                "high": 1,
+                "mid": 1,
+                "low": 0
+              }
+            }
+          ]
+        }
+      ],
+      "activeSetNames": {
+        "relicSetNames": [
+          "Ever-Glorious Magical Girl",
+          "Ever-Glorious Magical Girl"
+        ]
+      },
+      "originalSimulationRequest": {
+        "name": "",
+        "simRelicSet1": "Ever-Glorious Magical Girl",
+        "simRelicSet2": "Ever-Glorious Magical Girl",
+        "simBody": "CRIT Rate",
+        "simFeet": "SPD",
+        "simPlanarSphere": null,
+        "simLinkRope": null,
+        "stats": {
+          "HP": null,
+          "ATK": null,
+          "DEF": 5.375,
+          "HP%": null,
+          "ATK%": 1.125,
+          "DEF%": 3.375,
+          "CRIT Rate": 5.75,
+          "CRIT DMG": 8.375,
+          "SPD": 11.2609,
+          "Effect Hit Rate": 1.25,
+          "Effect RES": 2.375,
+          "Break Effect": null
+        }
+      },
+      "nativeBenchmarkCompleted": true,
+      "comboDamage": 4577475.545441803,
+      "benchmarkPercent": 58.28827792183643,
+      "gradeUsingActualRelicCount": "?",
+      "referenceValues": {
+        "actual": 4577475.545441803,
+        "baseline": 3320604.207064053,
+        "benchmark": 5476906.2684548395,
+        "perfection": 7495272.887824024
+      },
+      "basicHP": 2917.656005859375,
+      "basicATK": 1250.766357421875
+    },
+    {
+      "name": "zero_relics",
+      "explanation": "Controlled missing-slot case; native benchmarking can normalize missing mains and does not imply exact in-game fidelity.",
+      "inputRelicCount": 0,
+      "inputSlots": [],
+      "activeSetNames": {
+        "relicSetNames": []
+      },
+      "originalSimulationRequest": {
+        "name": "",
+        "simBody": null,
+        "simFeet": null,
+        "simPlanarSphere": null,
+        "simLinkRope": null,
+        "stats": {
+          "HP": null,
+          "ATK": null,
+          "DEF": null,
+          "HP%": null,
+          "ATK%": null,
+          "DEF%": null,
+          "CRIT Rate": null,
+          "CRIT DMG": null,
+          "SPD": null,
+          "Effect Hit Rate": null,
+          "Effect RES": null,
+          "Break Effect": null
+        }
+      },
+      "nativeBenchmarkCompleted": true,
+      "comboDamage": 1407403.1060861128,
+      "benchmarkPercent": -191.20325171243368,
+      "gradeUsingActualRelicCount": "?",
+      "referenceValues": {
+        "actual": 0,
+        "baseline": 2408311.9027294195,
+        "benchmark": 3667867.8366167145,
+        "perfection": 4739979.774022707
+      },
+      "basicHP": 2917.656005859375,
+      "basicATK": 1217.1600341796875
+    },
+    {
+      "name": "five_star_zero_level",
+      "explanation": "Synthetic affix inputs with stated contribution counts and lowest aggregate tiers; native converter resolves proper grade/enhancement-dependent input mains.",
+      "inputRelicCount": 6,
+      "inputSlots": [
+        {
+          "slot": 1,
+          "part": "Head",
+          "grade": 5,
+          "enhance": 0,
+          "set": "Ever-Glorious Magical Girl",
+          "main": {
+            "stat": "HP",
+            "value": 112.896
+          },
+          "substats": [
+            {
+              "stat": "DEF",
+              "value": 16.93502,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            },
+            {
+              "stat": "DEF%",
+              "value": 4.32,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 2,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            },
+            {
+              "stat": "CRIT DMG",
+              "value": 5.184,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "part": "Hands",
+          "grade": 5,
+          "enhance": 0,
+          "set": "Ever-Glorious Magical Girl",
+          "main": {
+            "stat": "ATK",
+            "value": 56.448
+          },
+          "substats": [
+            {
+              "stat": "DEF%",
+              "value": 4.32,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 2,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 2.592,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            },
+            {
+              "stat": "Effect Hit Rate",
+              "value": 3.456,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "part": "Body",
+          "grade": 5,
+          "enhance": 0,
+          "set": "Ever-Glorious Magical Girl",
+          "main": {
+            "stat": "CRIT Rate",
+            "value": 5.184
+          },
+          "substats": [
+            {
+              "stat": "DEF",
+              "value": 16.93502,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            },
+            {
+              "stat": "ATK%",
+              "value": 3.456,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 2,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            },
+            {
+              "stat": "CRIT DMG",
+              "value": 5.184,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            }
+          ]
+        },
+        {
+          "slot": 4,
+          "part": "Feet",
+          "grade": 5,
+          "enhance": 0,
+          "set": "Ever-Glorious Magical Girl",
+          "main": {
+            "stat": "SPD",
+            "value": 4.032
+          },
+          "substats": [
+            {
+              "stat": "DEF",
+              "value": 16.93502,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 2.592,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            },
+            {
+              "stat": "CRIT DMG",
+              "value": 5.184,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            },
+            {
+              "stat": "Effect RES",
+              "value": 3.456,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            }
+          ]
+        },
+        {
+          "slot": 5,
+          "part": "PlanarSphere",
+          "grade": 5,
+          "enhance": 0,
+          "set": "Punklorde Stage Zero",
+          "main": {
+            "stat": "DEF%",
+            "value": 8.64
+          },
+          "substats": [
+            {
+              "stat": "ATK",
+              "value": 16.93502,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 2,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 2.592,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            },
+            {
+              "stat": "Effect Hit Rate",
+              "value": 3.456,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            }
+          ]
+        },
+        {
+          "slot": 6,
+          "part": "LinkRope",
+          "grade": 5,
+          "enhance": 0,
+          "set": "Punklorde Stage Zero",
+          "main": {
+            "stat": "ATK%",
+            "value": 6.912
+          },
+          "substats": [
+            {
+              "stat": "HP%",
+              "value": 3.456,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 2,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 2.592,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            },
+            {
+              "stat": "Effect Hit Rate",
+              "value": 3.456,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            }
+          ]
+        }
+      ],
+      "activeSetNames": {
+        "relicSetNames": [
+          "Ever-Glorious Magical Girl",
+          "Ever-Glorious Magical Girl"
+        ],
+        "ornamentSetName": "Punklorde Stage Zero"
+      },
+      "originalSimulationRequest": {
+        "name": "",
+        "simRelicSet1": "Ever-Glorious Magical Girl",
+        "simRelicSet2": "Ever-Glorious Magical Girl",
+        "simOrnamentSet": "Punklorde Stage Zero",
+        "simBody": "CRIT Rate",
+        "simFeet": "SPD",
+        "simPlanarSphere": "DEF%",
+        "simLinkRope": "ATK%",
+        "stats": {
+          "HP": null,
+          "ATK": 1,
+          "DEF": 3,
+          "HP%": 1,
+          "ATK%": 1,
+          "DEF%": 2,
+          "CRIT Rate": 4,
+          "CRIT DMG": 3,
+          "SPD": 4.3478,
+          "Effect Hit Rate": 3,
+          "Effect RES": 1,
+          "Break Effect": null
+        }
+      },
+      "nativeBenchmarkCompleted": true,
+      "comboDamage": 4092451.4644670133,
+      "benchmarkPercent": 39.94446197416107,
+      "gradeUsingActualRelicCount": "?",
+      "referenceValues": {
+        "actual": 4092451.4644670133,
+        "baseline": 3320604.207064053,
+        "benchmark": 5252905.255209967,
+        "perfection": 6998829.386079337
+      },
+      "basicHP": 2994.104736328125,
+      "basicATK": 1637.370849609375
+    },
+    {
+      "name": "five_star_level_12",
+      "explanation": "Synthetic affix inputs with stated contribution counts and lowest aggregate tiers; native converter resolves proper grade/enhancement-dependent input mains.",
+      "inputRelicCount": 6,
+      "inputSlots": [
+        {
+          "slot": 1,
+          "part": "Head",
+          "grade": 5,
+          "enhance": 12,
+          "set": "Ever-Glorious Magical Girl",
+          "main": {
+            "stat": "HP",
+            "value": 587.0592
+          },
+          "substats": [
+            {
+              "stat": "DEF",
+              "value": 50.80506,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 3
+              }
+            },
+            {
+              "stat": "DEF%",
+              "value": 12.96,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 3
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 2,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            },
+            {
+              "stat": "CRIT DMG",
+              "value": 5.184,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "part": "Hands",
+          "grade": 5,
+          "enhance": 12,
+          "set": "Ever-Glorious Magical Girl",
+          "main": {
+            "stat": "ATK",
+            "value": 293.5296
+          },
+          "substats": [
+            {
+              "stat": "DEF%",
+              "value": 12.96,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 3
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 6,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 3
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 2.592,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            },
+            {
+              "stat": "Effect Hit Rate",
+              "value": 3.456,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "part": "Body",
+          "grade": 5,
+          "enhance": 12,
+          "set": "Ever-Glorious Magical Girl",
+          "main": {
+            "stat": "CRIT Rate",
+            "value": 26.9568
+          },
+          "substats": [
+            {
+              "stat": "DEF",
+              "value": 50.80506,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 3
+              }
+            },
+            {
+              "stat": "ATK%",
+              "value": 10.368,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 3
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 2,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            },
+            {
+              "stat": "CRIT DMG",
+              "value": 5.184,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            }
+          ]
+        },
+        {
+          "slot": 4,
+          "part": "Feet",
+          "grade": 5,
+          "enhance": 12,
+          "set": "Ever-Glorious Magical Girl",
+          "main": {
+            "stat": "SPD",
+            "value": 20.832
+          },
+          "substats": [
+            {
+              "stat": "DEF",
+              "value": 50.80506,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 3
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 7.776,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 3
+              }
+            },
+            {
+              "stat": "CRIT DMG",
+              "value": 5.184,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            },
+            {
+              "stat": "Effect RES",
+              "value": 3.456,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            }
+          ]
+        },
+        {
+          "slot": 5,
+          "part": "PlanarSphere",
+          "grade": 5,
+          "enhance": 12,
+          "set": "Punklorde Stage Zero",
+          "main": {
+            "stat": "DEF%",
+            "value": 44.928
+          },
+          "substats": [
+            {
+              "stat": "ATK",
+              "value": 50.80506,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 3
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 6,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 3
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 2.592,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            },
+            {
+              "stat": "Effect Hit Rate",
+              "value": 3.456,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            }
+          ]
+        },
+        {
+          "slot": 6,
+          "part": "LinkRope",
+          "grade": 5,
+          "enhance": 12,
+          "set": "Punklorde Stage Zero",
+          "main": {
+            "stat": "ATK%",
+            "value": 35.9424
+          },
+          "substats": [
+            {
+              "stat": "HP%",
+              "value": 10.368,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 3
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 6,
+              "addedRolls": 2,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 3
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 2.592,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            },
+            {
+              "stat": "Effect Hit Rate",
+              "value": 3.456,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 1
+              }
+            }
+          ]
+        }
+      ],
+      "activeSetNames": {
+        "relicSetNames": [
+          "Ever-Glorious Magical Girl",
+          "Ever-Glorious Magical Girl"
+        ],
+        "ornamentSetName": "Punklorde Stage Zero"
+      },
+      "originalSimulationRequest": {
+        "name": "",
+        "simRelicSet1": "Ever-Glorious Magical Girl",
+        "simRelicSet2": "Ever-Glorious Magical Girl",
+        "simOrnamentSet": "Punklorde Stage Zero",
+        "simBody": "CRIT Rate",
+        "simFeet": "SPD",
+        "simPlanarSphere": "DEF%",
+        "simLinkRope": "ATK%",
+        "stats": {
+          "HP": null,
+          "ATK": 3,
+          "DEF": 9,
+          "HP%": 3,
+          "ATK%": 3,
+          "DEF%": 6,
+          "CRIT Rate": 6,
+          "CRIT DMG": 3,
+          "SPD": 9.5652,
+          "Effect Hit Rate": 3,
+          "Effect RES": 1,
+          "Break Effect": null
+        }
+      },
+      "nativeBenchmarkCompleted": true,
+      "comboDamage": 4657766.270621791,
+      "benchmarkPercent": 62.58037876627891,
+      "gradeUsingActualRelicCount": "C",
+      "referenceValues": {
+        "actual": 4657766.270621791,
+        "baseline": 3320604.207064053,
+        "benchmark": 5457315.56918553,
+        "perfection": 7360556.346243365
+      },
+      "basicHP": 3147.001953125,
+      "basicATK": 1730.9853515625
+    },
+    {
+      "name": "four_star_max_level_12",
+      "explanation": "Synthetic affix inputs with stated contribution counts and lowest aggregate tiers; native converter resolves proper grade/enhancement-dependent input mains.",
+      "inputRelicCount": 6,
+      "inputSlots": [
+        {
+          "slot": 1,
+          "part": "Head",
+          "grade": 4,
+          "enhance": 12,
+          "set": "Ever-Glorious Magical Girl",
+          "main": {
+            "stat": "HP",
+            "value": 469.64736
+          },
+          "substats": [
+            {
+              "stat": "DEF",
+              "value": 27.09603,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "DEF%",
+              "value": 6.912,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 3.2,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT DMG",
+              "value": 4.1472,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "part": "Hands",
+          "grade": 4,
+          "enhance": 12,
+          "set": "Ever-Glorious Magical Girl",
+          "main": {
+            "stat": "ATK",
+            "value": 234.82368
+          },
+          "substats": [
+            {
+              "stat": "DEF%",
+              "value": 6.912,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 3.2,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 4.1472,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "Effect Hit Rate",
+              "value": 2.7648,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "part": "Body",
+          "grade": 4,
+          "enhance": 12,
+          "set": "Ever-Glorious Magical Girl",
+          "main": {
+            "stat": "CRIT Rate",
+            "value": 21.5652
+          },
+          "substats": [
+            {
+              "stat": "DEF",
+              "value": 27.09603,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "ATK%",
+              "value": 5.5296,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 3.2,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT DMG",
+              "value": 4.1472,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 4,
+          "part": "Feet",
+          "grade": 4,
+          "enhance": 12,
+          "set": "Ever-Glorious Magical Girl",
+          "main": {
+            "stat": "SPD",
+            "value": 16.4256
+          },
+          "substats": [
+            {
+              "stat": "DEF",
+              "value": 27.09603,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 4.1472,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT DMG",
+              "value": 8.2944,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "Effect RES",
+              "value": 2.7648,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 5,
+          "part": "PlanarSphere",
+          "grade": 4,
+          "enhance": 12,
+          "set": "Punklorde Stage Zero",
+          "main": {
+            "stat": "DEF%",
+            "value": 35.9424
+          },
+          "substats": [
+            {
+              "stat": "ATK",
+              "value": 27.09603,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 3.2,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 4.1472,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "Effect Hit Rate",
+              "value": 2.7648,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 0
+              }
+            }
+          ]
+        },
+        {
+          "slot": 6,
+          "part": "LinkRope",
+          "grade": 4,
+          "enhance": 12,
+          "set": "Punklorde Stage Zero",
+          "main": {
+            "stat": "ATK%",
+            "value": 28.7544
+          },
+          "substats": [
+            {
+              "stat": "HP%",
+              "value": 5.5296,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "SPD",
+              "value": 3.2,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "CRIT Rate",
+              "value": 4.1472,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 0
+              }
+            },
+            {
+              "stat": "Effect Hit Rate",
+              "value": 2.7648,
+              "addedRolls": 0,
+              "rolls": {
+                "high": 0,
+                "mid": 0,
+                "low": 0
+              }
+            }
+          ]
+        }
+      ],
+      "activeSetNames": {
+        "relicSetNames": [
+          "Ever-Glorious Magical Girl",
+          "Ever-Glorious Magical Girl"
+        ],
+        "ornamentSetName": "Punklorde Stage Zero"
+      },
+      "originalSimulationRequest": {
+        "name": "",
+        "simRelicSet1": "Ever-Glorious Magical Girl",
+        "simRelicSet2": "Ever-Glorious Magical Girl",
+        "simOrnamentSet": "Punklorde Stage Zero",
+        "simBody": "CRIT Rate",
+        "simFeet": "SPD",
+        "simPlanarSphere": "DEF%",
+        "simLinkRope": "ATK%",
+        "stats": {
+          "HP": null,
+          "ATK": 1.6,
+          "DEF": 4.8,
+          "HP%": 1.6,
+          "ATK%": 1.6,
+          "DEF%": 3.2,
+          "CRIT Rate": 6.4,
+          "CRIT DMG": 3.2,
+          "SPD": 6.9565,
+          "Effect Hit Rate": 2.4,
+          "Effect RES": 0.8,
+          "Break Effect": null
+        }
+      },
+      "nativeBenchmarkCompleted": true,
+      "comboDamage": 4476321.127838574,
+      "benchmarkPercent": 55.28556066437669,
+      "gradeUsingActualRelicCount": "D+",
+      "referenceValues": {
+        "actual": 4476321.127838574,
+        "baseline": 3320604.207064053,
+        "benchmark": 5411054.058500956,
+        "perfection": 7191177.594322264
+      },
+      "basicHP": 3039.982666015625,
+      "basicATK": 1665.4586181640625
+    }
+  ],
+  "normalizedMainControl": {
+    "sourceCase": "five_star_zero_level",
+    "changes": "Changed only numerical input main values/grade/enhance while preserving main types, substat totals and set identities.",
+    "inputHeadMainValue": 112.896,
+    "perturbedHeadMainValue": 705.6,
+    "originalComboDamage": 4092451.4644670133,
+    "perturbedComboDamage": 4092451.4644670133,
+    "originalBasicHP": 2994.104736328125,
+    "perturbedBasicHP": 2994.104736328125
+  }
+}

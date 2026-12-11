@@ -1,0 +1,537 @@
+{
+  "status": 200,
+  "body": {
+    "schemaVersion": 1,
+    "requestId": "156ba486663d43caa7ef384f08a26a51",
+    "engineRevision": "098033cd2f4337ee40b3df0c2905d58074560187",
+    "dataVersion": "4.8v5",
+    "assumptionsVersion": "fribbels-max-v1",
+    "inputHash": "848022e285aac49ce47e42e769b54cec7253715bda730f5c848ff88e0a44fe16",
+    "configurationHash": "ee5b828082578a221b22c4c81481c900b39a6afe93d5c032cd5658aabbb08c86",
+    "valuePrecision": "display",
+    "sourceProvider": "hoyolab",
+    "characterId": "1506",
+    "mainCharacterUsed": {
+      "eidolon": 0,
+      "lightConeId": "23057",
+      "superimposition": 1,
+      "characterId": "1506",
+      "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/avatar/1506.webp",
+      "lightConeIcon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23057.webp"
+    },
+    "mainCharacterChanges": {
+      "applied": false,
+      "original": {
+        "eidolon": 0,
+        "lightConeId": "23057",
+        "superimposition": 1
+      },
+      "effective": {
+        "eidolon": 0,
+        "lightConeId": "23057",
+        "superimposition": 1
+      },
+      "changedFields": [],
+      "affinitiveEidolonIds": [],
+      "supportedAffinitiveEidolonIds": []
+    },
+    "teamMode": "default",
+    "normalizationPolicy": "fribbels_max",
+    "assumptions": [
+      "Character and light cone levels are normalized to 80; all traces are maximized by Fribbels.",
+      "combatStats and deltaStats describe the main character at the final default-action snapshot; primaryActionStats describe the identified primary action and source entity.",
+      "Teammates use engine preset stats, conditionals and supported set effects.",
+      "The benchmark uses the same effective eidolon, light cone, superimposition, affinity and team as the original simulation.",
+      "Scores describe the preset rotation and configuration; timing, action advance, energy and stacking frequency are not simulated."
+    ],
+    "warnings": [
+      {
+        "code": "DISPLAY_PRECISION",
+        "message": "HoYoLAB supplies rounded relic values; small numerical and threshold differences are expected."
+      }
+    ],
+    "benchmark": {
+      "mode": "dps",
+      "metric": "comboDamage",
+      "unit": "damage",
+      "actualValue": 6127828.900218998,
+      "rawOutputValue": 6127828.900218998,
+      "baselineValue": 3320604.207064053,
+      "benchmarkValue": 5436341.0847877925,
+      "perfectionValue": 7714600.555381377,
+      "scorePercent": 130.35158305524538,
+      "grade": "WTF",
+      "eligibility": "eligible",
+      "breakpointStatus": {
+        "hardPassed": true,
+        "failures": []
+      },
+      "effectiveSpeedTarget": 202.83200073242188,
+      "rawScorePercent": 130.35158305524538,
+      "unavailableReason": null
+    },
+    "teamUsed": [
+      {
+        "characterId": "1511",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/avatar/1511.webp",
+        "eidolon": 0,
+        "lightConeId": "23065",
+        "lightConeIcon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23065.webp",
+        "superimposition": 1,
+        "setEffects": [],
+        "selectedRelicsSet": null,
+        "selectedPlanarSet": null,
+        "buffsSource": "preset"
+      },
+      {
+        "characterId": "1502",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/avatar/1502.webp",
+        "eidolon": 0,
+        "lightConeId": "21064",
+        "lightConeIcon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21064.webp",
+        "superimposition": 5,
+        "setEffects": [],
+        "selectedRelicsSet": null,
+        "selectedPlanarSet": null,
+        "buffsSource": "preset"
+      },
+      {
+        "characterId": "1503",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/avatar/1503.webp",
+        "eidolon": 0,
+        "lightConeId": "23055",
+        "lightConeIcon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23055.webp",
+        "superimposition": 1,
+        "setEffects": [],
+        "selectedRelicsSet": null,
+        "selectedPlanarSet": null,
+        "buffsSource": "preset"
+      }
+    ],
+    "primaryActionId": "BASIC",
+    "primaryEntityId": "SilverWolfLv999",
+    "combatStats": {
+      "MaxHP": {
+        "type": "MaxHP",
+        "base_value": 2212.056,
+        "added_value": 875.928375,
+        "value": 3087.984375,
+        "name": "HP",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconMaxHP.webp",
+        "is_percentage": false,
+        "formatted_value": "3087"
+      },
+      "Attack": {
+        "type": "Attack",
+        "base_value": 864.3599999999999,
+        "added_value": 778.0485693359376,
+        "value": 1642.4085693359375,
+        "name": "ATK",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconAttack.webp",
+        "is_percentage": false,
+        "formatted_value": "1642"
+      },
+      "Defence": {
+        "type": "Defence",
+        "base_value": 1184.085,
+        "added_value": 901.0976171875,
+        "value": 2085.1826171875,
+        "name": "DEF",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconDefence.webp",
+        "is_percentage": false,
+        "formatted_value": "2085"
+      },
+      "Speed": {
+        "type": "Speed",
+        "base_value": 110.0,
+        "added_value": 92.83195495605469,
+        "value": 202.8319549560547,
+        "name": "SPD",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconSpeed.webp",
+        "is_percentage": false,
+        "formatted_value": "202.83"
+      },
+      "CriticalChance": {
+        "type": "CriticalChance",
+        "base_value": null,
+        "added_value": null,
+        "value": 1.0029999513626098,
+        "name": "CRIT Rate",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconCriticalChance.webp",
+        "is_percentage": true,
+        "formatted_value": "100.2%"
+      },
+      "CriticalDamage": {
+        "type": "CriticalDamage",
+        "base_value": null,
+        "added_value": null,
+        "value": 2.8680000076293948,
+        "name": "CRIT DMG",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconCriticalDamage.webp",
+        "is_percentage": true,
+        "formatted_value": "286.8%"
+      },
+      "BreakDamageAddedRatio": {
+        "type": "BreakDamageAddedRatio",
+        "base_value": null,
+        "added_value": null,
+        "value": 0.0,
+        "name": "Break Effect",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconBreakUp.webp",
+        "is_percentage": true,
+        "formatted_value": "0.0%"
+      },
+      "HealRatio": {
+        "type": "HealRatio",
+        "base_value": null,
+        "added_value": null,
+        "value": 0.0,
+        "name": "Outgoing Healing Boost",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconHealRatio.webp",
+        "is_percentage": true,
+        "formatted_value": "0.0%"
+      },
+      "SPRatio": {
+        "type": "SPRatio",
+        "base_value": null,
+        "added_value": null,
+        "value": 1.0,
+        "name": "Energy Regeneration Rate",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconEnergyRecovery.webp",
+        "is_percentage": true,
+        "formatted_value": "100.0%"
+      },
+      "StatusProbability": {
+        "type": "StatusProbability",
+        "base_value": null,
+        "added_value": null,
+        "value": 0.11900000274181366,
+        "name": "Effect Hit Rate",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconStatusProbability.webp",
+        "is_percentage": true,
+        "formatted_value": "11.9%"
+      },
+      "StatusResistance": {
+        "type": "StatusResistance",
+        "base_value": null,
+        "added_value": null,
+        "value": 0.5820000022649765,
+        "name": "Effect RES",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconStatusResistance.webp",
+        "is_percentage": true,
+        "formatted_value": "58.2%"
+      },
+      "PhysicalAddedRatio": {
+        "type": "PhysicalAddedRatio",
+        "base_value": null,
+        "added_value": null,
+        "value": 0.0,
+        "name": "Physical DMG Boost",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconPhysicalAddedRatio.webp",
+        "is_percentage": true,
+        "formatted_value": "0.0%"
+      },
+      "FireAddedRatio": {
+        "type": "FireAddedRatio",
+        "base_value": null,
+        "added_value": null,
+        "value": 0.0,
+        "name": "Fire DMG Boost",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconFireAddedRatio.webp",
+        "is_percentage": true,
+        "formatted_value": "0.0%"
+      },
+      "IceAddedRatio": {
+        "type": "IceAddedRatio",
+        "base_value": null,
+        "added_value": null,
+        "value": 0.0,
+        "name": "Ice DMG Boost",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconIceAddedRatio.webp",
+        "is_percentage": true,
+        "formatted_value": "0.0%"
+      },
+      "ThunderAddedRatio": {
+        "type": "ThunderAddedRatio",
+        "base_value": null,
+        "added_value": null,
+        "value": 0.0,
+        "name": "Lightning DMG Boost",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconThunderAddedRatio.webp",
+        "is_percentage": true,
+        "formatted_value": "0.0%"
+      },
+      "WindAddedRatio": {
+        "type": "WindAddedRatio",
+        "base_value": null,
+        "added_value": null,
+        "value": 0.0,
+        "name": "Wind DMG Boost",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconWindAddedRatio.webp",
+        "is_percentage": true,
+        "formatted_value": "0.0%"
+      },
+      "QuantumAddedRatio": {
+        "type": "QuantumAddedRatio",
+        "base_value": null,
+        "added_value": null,
+        "value": 0.0,
+        "name": "Quantum DMG Boost",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconQuantumAddedRatio.webp",
+        "is_percentage": true,
+        "formatted_value": "0.0%"
+      },
+      "ImaginaryAddedRatio": {
+        "type": "ImaginaryAddedRatio",
+        "base_value": null,
+        "added_value": null,
+        "value": 0.0,
+        "name": "Imaginary DMG Boost",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconImaginaryAddedRatio.webp",
+        "is_percentage": true,
+        "formatted_value": "0.0%"
+      },
+      "ElationDamageAddedRatio": {
+        "type": "ElationDamageAddedRatio",
+        "base_value": null,
+        "added_value": null,
+        "value": 1.919999992251396,
+        "name": "Elation",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconElation.webp",
+        "is_percentage": true,
+        "formatted_value": "191.9%"
+      }
+    },
+    "deltaStats": {
+      "CriticalChance": {
+        "type": "CriticalChance",
+        "base_value": null,
+        "added_value": null,
+        "value": 1.0029999513626098,
+        "name": "CRIT Rate",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconCriticalChance.webp",
+        "is_percentage": true,
+        "formatted_value": "100.2%",
+        "delta_value": 0.1519999999999999
+      },
+      "CriticalDamage": {
+        "type": "CriticalDamage",
+        "base_value": null,
+        "added_value": null,
+        "value": 2.8680000076293948,
+        "name": "CRIT DMG",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconCriticalDamage.webp",
+        "is_percentage": true,
+        "formatted_value": "286.8%",
+        "delta_value": 1.7760000000000002
+      },
+      "StatusResistance": {
+        "type": "StatusResistance",
+        "base_value": null,
+        "added_value": null,
+        "value": 0.5820000022649765,
+        "name": "Effect RES",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconStatusResistance.webp",
+        "is_percentage": true,
+        "formatted_value": "58.2%",
+        "delta_value": 0.5
+      },
+      "ElationDamageAddedRatio": {
+        "type": "ElationDamageAddedRatio",
+        "base_value": null,
+        "added_value": null,
+        "value": 1.919999992251396,
+        "name": "Elation",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconElation.webp",
+        "is_percentage": true,
+        "formatted_value": "191.9%",
+        "delta_value": 1.7399999999999998
+      }
+    },
+    "primaryActionStats": {
+      "CriticalChance": {
+        "type": "CriticalChance",
+        "base_value": null,
+        "added_value": null,
+        "value": 1.0029999513626098,
+        "name": "CRIT Rate",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconCriticalChance.webp",
+        "is_percentage": true,
+        "formatted_value": "100.2%"
+      },
+      "CriticalDamage": {
+        "type": "CriticalDamage",
+        "base_value": null,
+        "added_value": null,
+        "value": 2.8680000076293948,
+        "name": "CRIT DMG",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconCriticalDamage.webp",
+        "is_percentage": true,
+        "formatted_value": "286.8%"
+      },
+      "ImaginaryAddedRatio": {
+        "type": "ImaginaryAddedRatio",
+        "base_value": null,
+        "added_value": null,
+        "value": 0.0,
+        "name": "Imaginary DMG Boost",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconImaginaryAddedRatio.webp",
+        "is_percentage": true,
+        "formatted_value": "0.0%"
+      }
+    },
+    "relicScores": [
+      {
+        "type": 1,
+        "slot": "head",
+        "itemId": "61291",
+        "setId": "129",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/a1c3d89dfa29f0e3c90eb675b96535fc.png",
+        "scorePercent": 55.6,
+        "grade": "S+",
+        "mainStatCorrect": true
+      },
+      {
+        "type": 2,
+        "slot": "hands",
+        "itemId": "61292",
+        "setId": "129",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/60963338a921e42e5862d56eb8d7be26.png",
+        "scorePercent": 66.8,
+        "grade": "SS+",
+        "mainStatCorrect": true
+      },
+      {
+        "type": 3,
+        "slot": "body",
+        "itemId": "61293",
+        "setId": "129",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/d0834248425423f2a5e021370df8f73a.png",
+        "scorePercent": 76.8,
+        "grade": "SSS+",
+        "mainStatCorrect": true
+      },
+      {
+        "type": 4,
+        "slot": "feet",
+        "itemId": "61294",
+        "setId": "129",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/737e0e7c4623d6b5a3ada5698be8aa0f.png",
+        "scorePercent": 81.1,
+        "grade": "WTF",
+        "mainStatCorrect": true
+      },
+      {
+        "type": 5,
+        "slot": "planarSphere",
+        "itemId": "63255",
+        "setId": "325",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/7d7389ce77e78ab74724795710a443bb.png",
+        "scorePercent": 61.2,
+        "grade": "SS",
+        "mainStatCorrect": true
+      },
+      {
+        "type": 6,
+        "slot": "linkRope",
+        "itemId": "63256",
+        "setId": "325",
+        "icon": "https://act-webstatic.hoyoverse.com/darkmatter/hkrpg/prod_gf_cn/item_icon_ubd4re/2a4fc99ac782256e6d5b6d1e503dfab0.png",
+        "scorePercent": 60.8,
+        "grade": "SS",
+        "mainStatCorrect": true
+      }
+    ],
+    "comboDamage": 6127828.900218998,
+    "damageDistribution": [
+      {
+        "actionIndex": 0,
+        "actionId": "END_BASIC",
+        "actionType": "BASIC",
+        "outputCategory": "damage",
+        "value": 921995.8327897659,
+        "sharePercent": 15.046044003559164
+      },
+      {
+        "actionIndex": 1,
+        "actionId": "WHOLE_UNIQUE",
+        "actionType": "UNIQUE",
+        "outputCategory": "damage",
+        "value": 213829.45747992076,
+        "sharePercent": 3.4894815270099806
+      },
+      {
+        "actionIndex": 2,
+        "actionId": "WHOLE_UNIQUE",
+        "actionType": "UNIQUE",
+        "outputCategory": "damage",
+        "value": 213829.45747992076,
+        "sharePercent": 3.4894815270099806
+      },
+      {
+        "actionIndex": 3,
+        "actionId": "WHOLE_ELATION_SKILL",
+        "actionType": "ELATION_SKILL",
+        "outputCategory": "damage",
+        "value": 1039432.3284850874,
+        "sharePercent": 16.96248941363131
+      },
+      {
+        "actionIndex": 4,
+        "actionId": "WHOLE_BASIC",
+        "actionType": "BASIC",
+        "outputCategory": "damage",
+        "value": 921995.8327897659,
+        "sharePercent": 15.046044003559164
+      },
+      {
+        "actionIndex": 5,
+        "actionId": "WHOLE_UNIQUE",
+        "actionType": "UNIQUE",
+        "outputCategory": "damage",
+        "value": 213829.45747992076,
+        "sharePercent": 3.4894815270099806
+      },
+      {
+        "actionIndex": 6,
+        "actionId": "WHOLE_UNIQUE",
+        "actionType": "UNIQUE",
+        "outputCategory": "damage",
+        "value": 213829.45747992076,
+        "sharePercent": 3.4894815270099806
+      },
+      {
+        "actionIndex": 7,
+        "actionId": "WHOLE_BASIC",
+        "actionType": "BASIC",
+        "outputCategory": "damage",
+        "value": 921995.8327897659,
+        "sharePercent": 15.046044003559164
+      },
+      {
+        "actionIndex": 8,
+        "actionId": "WHOLE_UNIQUE",
+        "actionType": "UNIQUE",
+        "outputCategory": "damage",
+        "value": 213829.45747992076,
+        "sharePercent": 3.4894815270099806
+      },
+      {
+        "actionIndex": 9,
+        "actionId": "WHOLE_UNIQUE",
+        "actionType": "UNIQUE",
+        "outputCategory": "damage",
+        "value": 213829.45747992076,
+        "sharePercent": 3.4894815270099806
+      },
+      {
+        "actionIndex": 10,
+        "actionId": "WHOLE_ELATION_SKILL",
+        "actionType": "ELATION_SKILL",
+        "outputCategory": "damage",
+        "value": 1039432.3284850874,
+        "sharePercent": 16.96248941363131
+      }
+    ]
+  }
+}

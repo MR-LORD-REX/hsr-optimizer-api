@@ -1,0 +1,132 @@
+{
+  "sourceCapture": "../runs/showcase-pairs.sanitized.json",
+  "accountIdentityRedacted": true,
+  "method": "Actual requests through FastAPI, its subprocess pool and the bundled Fribbels worker; no synthetic benchmark responses.",
+  "samples": [
+    {
+      "name": "getDefaultTeam",
+      "status": 200,
+      "elapsedSeconds": 0.007
+    },
+    {
+      "name": "getDefaultTeam_archer",
+      "status": 200,
+      "elapsedSeconds": 0.004
+    },
+    {
+      "name": "availableLightcones",
+      "status": 200,
+      "elapsedSeconds": 0.01
+    },
+    {
+      "name": "availableCharacters",
+      "status": 200,
+      "elapsedSeconds": 0.018
+    },
+    {
+      "name": "availableCharacters_released",
+      "status": 200,
+      "elapsedSeconds": 0.014
+    },
+    {
+      "name": "availableLightcones_released",
+      "status": 200,
+      "elapsedSeconds": 0.009
+    },
+    {
+      "name": "availablePaths",
+      "status": 200,
+      "elapsedSeconds": 0.003
+    },
+    {
+      "name": "availableElements",
+      "status": 200,
+      "elapsedSeconds": 0.003
+    },
+    {
+      "name": "availableSets",
+      "status": 200,
+      "elapsedSeconds": 0.005
+    },
+    {
+      "name": "availableStats",
+      "status": 200,
+      "elapsedSeconds": 0.003
+    },
+    {
+      "name": "capabilities",
+      "status": 200,
+      "elapsedSeconds": 0.003
+    },
+    {
+      "name": "health_live",
+      "status": 200,
+      "elapsedSeconds": 0.002
+    },
+    {
+      "name": "health_ready",
+      "status": 200,
+      "elapsedSeconds": 0.002
+    },
+    {
+      "name": "benchmark_default_enka",
+      "status": 200,
+      "elapsedSeconds": 0.232
+    },
+    {
+      "name": "benchmark_default_hoyolab",
+      "status": 200,
+      "elapsedSeconds": 0.145
+    },
+    {
+      "name": "benchmark_configured_team",
+      "status": 200,
+      "elapsedSeconds": 0.144
+    },
+    {
+      "name": "benchmark_custom_main",
+      "status": 200,
+      "elapsedSeconds": 0.139
+    },
+    {
+      "name": "benchmark_custom_main_and_team",
+      "status": 200,
+      "elapsedSeconds": 0.132
+    },
+    {
+      "name": "benchmark_unequipped_main",
+      "status": 200,
+      "elapsedSeconds": 0.139
+    },
+    {
+      "name": "benchmark_affinity_custom_e3",
+      "status": 200,
+      "elapsedSeconds": 0.875
+    },
+    {
+      "name": "benchmark_affinity_custom_e5",
+      "status": 200,
+      "elapsedSeconds": 0.841
+    },
+    {
+      "name": "error_missing_custom_main",
+      "status": 422,
+      "elapsedSeconds": 0.01
+    },
+    {
+      "name": "error_missing_team",
+      "status": 422,
+      "elapsedSeconds": 0.009
+    },
+    {
+      "name": "error_unsupported_query",
+      "status": 422,
+      "elapsedSeconds": 0.006
+    },
+    {
+      "name": "error_unknown_character",
+      "status": 404,
+      "elapsedSeconds": 0.004
+    }
+  ]
+}

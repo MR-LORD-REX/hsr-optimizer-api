@@ -1,0 +1,53 @@
+{
+  "status": 200,
+  "body": {
+    "dataVersion": "4.8v5",
+    "paths": [
+      {
+        "id": "Abundance",
+        "name": "Abundance",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Abundance.webp"
+      },
+      {
+        "id": "Destruction",
+        "name": "Destruction",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Destruction.webp"
+      },
+      {
+        "id": "Erudition",
+        "name": "Erudition",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Erudition.webp"
+      },
+      {
+        "id": "Harmony",
+        "name": "Harmony",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Harmony.webp"
+      },
+      {
+        "id": "Hunt",
+        "name": "Hunt",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Hunt.webp"
+      },
+      {
+        "id": "Nihility",
+        "name": "Nihility",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Nihility.webp"
+      },
+      {
+        "id": "Preservation",
+        "name": "Preservation",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Preservation.webp"
+      },
+      {
+        "id": "Remembrance",
+        "name": "Remembrance",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Remembrance.webp"
+      },
+      {
+        "id": "Elation",
+        "name": "Elation",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/path/Elation.webp"
+      }
+    ]
+  }
+}

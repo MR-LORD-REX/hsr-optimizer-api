@@ -1,0 +1,657 @@
+{
+  "status": 200,
+  "body": {
+    "engineRevision": "098033cd2f4337ee40b3df0c2905d58074560187",
+    "dataVersion": "4.8v5",
+    "category": "all",
+    "sets": [
+      {
+        "id": "101",
+        "name": "Passerby of Wandering Cloud",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/101.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "102",
+        "name": "Musketeer of Wild Wheat",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/102.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "103",
+        "name": "Knight of Purity Palace",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/103.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "104",
+        "name": "Hunter of Glacial Forest",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/104.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "105",
+        "name": "Champion of Streetwise Boxing",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/105.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "106",
+        "name": "Guard of Wuthering Snow",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/106.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "107",
+        "name": "Firesmith of Lava-Forging",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/107.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "108",
+        "name": "Genius of Brilliant Stars",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/108.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "109",
+        "name": "Band of Sizzling Thunder",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/109.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "110",
+        "name": "Eagle of Twilight Line",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/110.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "111",
+        "name": "Thief of Shooting Meteor",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/111.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "112",
+        "name": "Wastelander of Banditry Desert",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/112.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "113",
+        "name": "Longevous Disciple",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/113.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "114",
+        "name": "Messenger Traversing Hackerspace",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/114.webp",
+        "teammateSelectable": true,
+        "teammateOptions": [
+          {
+            "selectorId": "Messenger Traversing Hackerspace",
+            "state": null,
+            "label": "Messenger Traversing Hackerspace",
+            "assumedPieces": 4,
+            "nonstackable": true
+          }
+        ]
+      },
+      {
+        "id": "115",
+        "name": "The Ashblazing Grand Duke",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/115.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "116",
+        "name": "Prisoner in Deep Confinement",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/116.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "117",
+        "name": "Pioneer Diver of Dead Waters",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/117.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "118",
+        "name": "Watchmaker, Master of Dream Machinations",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/118.webp",
+        "teammateSelectable": true,
+        "teammateOptions": [
+          {
+            "selectorId": "Watchmaker, Master of Dream Machinations",
+            "state": null,
+            "label": "Watchmaker, Master of Dream Machinations",
+            "assumedPieces": 4,
+            "nonstackable": true
+          }
+        ]
+      },
+      {
+        "id": "119",
+        "name": "Iron Cavalry Against the Scourge",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/119.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "120",
+        "name": "The Wind-Soaring Valorous",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/120.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "121",
+        "name": "Sacerdos' Relived Ordeal",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/121.webp",
+        "teammateSelectable": true,
+        "teammateOptions": [
+          {
+            "selectorId": "Sacerdos' Relived Ordeal 1x",
+            "state": "oneStack",
+            "label": "Sacerdos' Relived Ordeal (1 stacks)",
+            "assumedPieces": 4,
+            "nonstackable": false
+          },
+          {
+            "selectorId": "Sacerdos' Relived Ordeal 2x",
+            "state": "twoStacks",
+            "label": "Sacerdos' Relived Ordeal (2 stacks)",
+            "assumedPieces": 4,
+            "nonstackable": false
+          }
+        ]
+      },
+      {
+        "id": "122",
+        "name": "Scholar Lost in Erudition",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/122.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "123",
+        "name": "Hero of Triumphant Song",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/123.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "124",
+        "name": "Poet of Mourning Collapse",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/124.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "125",
+        "name": "Warrior Goddess of Sun and Thunder",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/125.webp",
+        "teammateSelectable": true,
+        "teammateOptions": [
+          {
+            "selectorId": "Warrior Goddess of Sun and Thunder",
+            "state": null,
+            "label": "Warrior Goddess of Sun and Thunder",
+            "assumedPieces": 4,
+            "nonstackable": true
+          }
+        ]
+      },
+      {
+        "id": "126",
+        "name": "Wavestrider Captain",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/126.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "127",
+        "name": "World-Remaking Deliverer",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/127.webp",
+        "teammateSelectable": true,
+        "teammateOptions": [
+          {
+            "selectorId": "World-Remaking Deliverer",
+            "state": null,
+            "label": "World-Remaking Deliverer",
+            "assumedPieces": 4,
+            "nonstackable": false
+          }
+        ]
+      },
+      {
+        "id": "128",
+        "name": "Self-Enshrouded Recluse",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/128.webp",
+        "teammateSelectable": true,
+        "teammateOptions": [
+          {
+            "selectorId": "Self-Enshrouded Recluse",
+            "state": null,
+            "label": "Self-Enshrouded Recluse",
+            "assumedPieces": 4,
+            "nonstackable": false
+          }
+        ]
+      },
+      {
+        "id": "129",
+        "name": "Ever-Glorious Magical Girl",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/129.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "130",
+        "name": "Diviner of Distant Reach",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/130.webp",
+        "teammateSelectable": true,
+        "teammateOptions": [
+          {
+            "selectorId": "Diviner of Distant Reach",
+            "state": null,
+            "label": "Diviner of Distant Reach",
+            "assumedPieces": 4,
+            "nonstackable": true
+          }
+        ]
+      },
+      {
+        "id": "131",
+        "name": "As Navigator Isee Sees It",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/131.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "132",
+        "name": "Divine-Querying Master Smith",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/132.webp",
+        "teammateSelectable": true,
+        "teammateOptions": [
+          {
+            "selectorId": "Divine-Querying Master Smith",
+            "state": null,
+            "label": "Divine-Querying Master Smith",
+            "assumedPieces": 4,
+            "nonstackable": true
+          }
+        ]
+      },
+      {
+        "id": "133",
+        "name": "Dreamlit Actor",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/133.webp",
+        "teammateSelectable": true,
+        "teammateOptions": [
+          {
+            "selectorId": "Dreamlit Actor",
+            "state": null,
+            "label": "Dreamlit Actor",
+            "assumedPieces": 4,
+            "nonstackable": false
+          }
+        ]
+      },
+      {
+        "id": "134",
+        "name": "The Edacious Heretic",
+        "category": "relic",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/134.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "301",
+        "name": "Space Sealing Station",
+        "category": "ornament",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/301.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "302",
+        "name": "Fleet of the Ageless",
+        "category": "ornament",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/302.webp",
+        "teammateSelectable": true,
+        "teammateOptions": [
+          {
+            "selectorId": "Fleet of the Ageless",
+            "state": null,
+            "label": "Fleet of the Ageless",
+            "assumedPieces": 2,
+            "nonstackable": false
+          }
+        ]
+      },
+      {
+        "id": "304",
+        "name": "Belobog of the Architects",
+        "category": "ornament",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/304.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "303",
+        "name": "Pan-Cosmic Commercial Enterprise",
+        "category": "ornament",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/303.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "306",
+        "name": "Inert Salsotto",
+        "category": "ornament",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/306.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "305",
+        "name": "Celestial Differentiator",
+        "category": "ornament",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/305.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "308",
+        "name": "Sprightly Vonwacq",
+        "category": "ornament",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/308.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "307",
+        "name": "Talia: Kingdom of Banditry",
+        "category": "ornament",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/307.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "310",
+        "name": "Broken Keel",
+        "category": "ornament",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/310.webp",
+        "teammateSelectable": true,
+        "teammateOptions": [
+          {
+            "selectorId": "Broken Keel",
+            "state": null,
+            "label": "Broken Keel",
+            "assumedPieces": 2,
+            "nonstackable": false
+          }
+        ]
+      },
+      {
+        "id": "309",
+        "name": "Rutilant Arena",
+        "category": "ornament",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/309.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "312",
+        "name": "Penacony, Land of the Dreams",
+        "category": "ornament",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/312.webp",
+        "teammateSelectable": true,
+        "teammateOptions": [
+          {
+            "selectorId": "Penacony, Land of the Dreams",
+            "state": null,
+            "label": "Penacony, Land of the Dreams",
+            "assumedPieces": 2,
+            "nonstackable": false
+          }
+        ]
+      },
+      {
+        "id": "311",
+        "name": "Firmament Frontline: Glamoth",
+        "category": "ornament",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/311.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "314",
+        "name": "Izumo Gensei and Takama Divine Realm",
+        "category": "ornament",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/314.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "313",
+        "name": "Sigonia, the Unclaimed Desolation",
+        "category": "ornament",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/313.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "316",
+        "name": "Forge of the Kalpagni Lantern",
+        "category": "ornament",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/316.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "315",
+        "name": "Duran, Dynasty of Running Wolves",
+        "category": "ornament",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/315.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "318",
+        "name": "The Wondrous BananAmusement Park",
+        "category": "ornament",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/318.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "317",
+        "name": "Lushaka, the Sunken Seas",
+        "category": "ornament",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/317.webp",
+        "teammateSelectable": true,
+        "teammateOptions": [
+          {
+            "selectorId": "Lushaka, the Sunken Seas",
+            "state": null,
+            "label": "Lushaka, the Sunken Seas",
+            "assumedPieces": 2,
+            "nonstackable": false
+          }
+        ]
+      },
+      {
+        "id": "320",
+        "name": "Giant Tree of Rapt Brooding",
+        "category": "ornament",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/320.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "319",
+        "name": "Bone Collection's Serene Demesne",
+        "category": "ornament",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/319.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "322",
+        "name": "Revelry by the Sea",
+        "category": "ornament",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/322.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "321",
+        "name": "Arcadia of Woven Dreams",
+        "category": "ornament",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/321.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "324",
+        "name": "Tengoku@Livestream",
+        "category": "ornament",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/324.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "323",
+        "name": "Amphoreus, The Eternal Land",
+        "category": "ornament",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/323.webp",
+        "teammateSelectable": true,
+        "teammateOptions": [
+          {
+            "selectorId": "Amphoreus, The Eternal Land",
+            "state": null,
+            "label": "Amphoreus, The Eternal Land",
+            "assumedPieces": 2,
+            "nonstackable": true
+          }
+        ]
+      },
+      {
+        "id": "326",
+        "name": "City of Converging Stars",
+        "category": "ornament",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/326.webp",
+        "teammateSelectable": true,
+        "teammateOptions": [
+          {
+            "selectorId": "City of Converging Stars",
+            "state": null,
+            "label": "City of Converging Stars",
+            "assumedPieces": 2,
+            "nonstackable": true
+          }
+        ]
+      },
+      {
+        "id": "325",
+        "name": "Punklorde Stage Zero",
+        "category": "ornament",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/325.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "327",
+        "name": "Fallen Star Anchorage",
+        "category": "ornament",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/327.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "328",
+        "name": "Cosmic Life Sciences Institute",
+        "category": "ornament",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/328.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "329",
+        "name": "God's Moment of Joy",
+        "category": "ornament",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/329_0.webp",
+        "teammateSelectable": false,
+        "teammateOptions": []
+      },
+      {
+        "id": "330",
+        "name": "Subspace ASC Center",
+        "category": "ornament",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/relic/330_0.webp",
+        "teammateSelectable": true,
+        "teammateOptions": [
+          {
+            "selectorId": "Subspace ASC Center",
+            "state": null,
+            "label": "Subspace ASC Center",
+            "assumedPieces": 2,
+            "nonstackable": true
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "status": 200,
+  "body": {
+    "dataVersion": "4.8v5",
+    "stats": [
+      {
+        "id": "MaxHP",
+        "name": "HP",
+        "unit": "flat",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconMaxHP.webp"
+      },
+      {
+        "id": "Attack",
+        "name": "ATK",
+        "unit": "flat",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconAttack.webp"
+      },
+      {
+        "id": "Defence",
+        "name": "DEF",
+        "unit": "flat",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconDefence.webp"
+      },
+      {
+        "id": "Speed",
+        "name": "SPD",
+        "unit": "flat",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconSpeed.webp"
+      },
+      {
+        "id": "CriticalChance",
+        "name": "CRIT Rate",
+        "unit": "ratio",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconCriticalChance.webp"
+      },
+      {
+        "id": "CriticalDamage",
+        "name": "CRIT DMG",
+        "unit": "ratio",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconCriticalDamage.webp"
+      },
+      {
+        "id": "BreakDamageAddedRatio",
+        "name": "Break Effect",
+        "unit": "ratio",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconBreakUp.webp"
+      },
+      {
+        "id": "HealRatio",
+        "name": "Outgoing Healing Boost",
+        "unit": "ratio",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconHealRatio.webp"
+      },
+      {
+        "id": "SPRatio",
+        "name": "Energy Regeneration Rate",
+        "unit": "ratio",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconEnergyRecovery.webp"
+      },
+      {
+        "id": "StatusProbability",
+        "name": "Effect Hit Rate",
+        "unit": "ratio",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconStatusProbability.webp"
+      },
+      {
+        "id": "StatusResistance",
+        "name": "Effect RES",
+        "unit": "ratio",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconStatusResistance.webp"
+      },
+      {
+        "id": "PhysicalAddedRatio",
+        "name": "Physical DMG Boost",
+        "unit": "ratio",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconPhysicalAddedRatio.webp"
+      },
+      {
+        "id": "FireAddedRatio",
+        "name": "Fire DMG Boost",
+        "unit": "ratio",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconFireAddedRatio.webp"
+      },
+      {
+        "id": "IceAddedRatio",
+        "name": "Ice DMG Boost",
+        "unit": "ratio",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconIceAddedRatio.webp"
+      },
+      {
+        "id": "ThunderAddedRatio",
+        "name": "Lightning DMG Boost",
+        "unit": "ratio",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconThunderAddedRatio.webp"
+      },
+      {
+        "id": "WindAddedRatio",
+        "name": "Wind DMG Boost",
+        "unit": "ratio",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconWindAddedRatio.webp"
+      },
+      {
+        "id": "QuantumAddedRatio",
+        "name": "Quantum DMG Boost",
+        "unit": "ratio",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconQuantumAddedRatio.webp"
+      },
+      {
+        "id": "ImaginaryAddedRatio",
+        "name": "Imaginary DMG Boost",
+        "unit": "ratio",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconImaginaryAddedRatio.webp"
+      },
+      {
+        "id": "ElationDamageAddedRatio",
+        "name": "Elation",
+        "unit": "ratio",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/property/IconElation.webp"
+      }
+    ]
+  }
+}

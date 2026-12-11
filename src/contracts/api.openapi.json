@@ -1,0 +1,4577 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "HSR Optimizer API",
+    "description": "Benchmark an independently fetched hoyo-py build using Fribbels. Teammates use preset buffs and selected sets. Character and light-cone levels and traces follow Fribbels max-level normalization.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/benchmark": {
+      "post": {
+        "tags": [
+          "benchmark"
+        ],
+        "summary": "Benchmark",
+        "description": "A full mainCharacter snapshot is always required. customMain=true requires body.customMain overrides; team=true requires three configured teammates with explicit set selections.",
+        "operationId": "benchmark_api_benchmark_post",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "team",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Team"
+            }
+          },
+          {
+            "name": "customMain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Custommain"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BenchmarkRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BenchmarkResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Gateway Timeout"
+          }
+        }
+      }
+    },
+    "/api/getDefaultTeam": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "Default Team",
+        "operationId": "default_team_api_getDefaultTeam_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "charId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "title": "Charid"
+            }
+          },
+          {
+            "name": "scoringMode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "auto",
+                "dps",
+                "buffer",
+                "heal",
+                "shield"
+              ],
+              "type": "string",
+              "default": "auto",
+              "title": "Scoringmode"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DefaultTeamResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Gateway Timeout"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/availableCharacters": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "Characters",
+        "operationId": "characters_api_availableCharacters_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "includeBeta",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Includebeta"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CharacterCatalogResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Gateway Timeout"
+          }
+        }
+      }
+    },
+    "/api/availableLightcones": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "Lightcones",
+        "operationId": "lightcones_api_availableLightcones_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "includeBeta",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Includebeta"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LightConeCatalogResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Gateway Timeout"
+          }
+        }
+      }
+    },
+    "/api/availablePaths": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "Paths",
+        "operationId": "paths_api_availablePaths_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PathsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/availableElements": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "Elements",
+        "operationId": "elements_api_availableElements_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ElementsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/availableSets": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "Sets",
+        "operationId": "sets_api_availableSets_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "relic",
+                "ornament"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Category"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Gateway Timeout"
+          }
+        }
+      }
+    },
+    "/api/availableStats": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "summary": "Stats",
+        "operationId": "stats_api_availableStats_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/capabilities": {
+      "get": {
+        "tags": [
+          "metadata"
+        ],
+        "summary": "Capabilities",
+        "operationId": "capabilities_api_capabilities_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CapabilitiesResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/health/live": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Live",
+        "operationId": "live_health_live_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Ready",
+        "operationId": "ready_health_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BenchmarkRequest": {
+        "properties": {
+          "schemaVersion": {
+            "type": "integer",
+            "const": 1,
+            "title": "Schemaversion",
+            "default": 1
+          },
+          "mainCharacter": {
+            "$ref": "#/components/schemas/FetchCharacterEnvelope"
+          },
+          "engineCharacterId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enginecharacterid"
+          },
+          "scoringMode": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "dps",
+              "buffer",
+              "heal",
+              "shield"
+            ],
+            "title": "Scoringmode",
+            "default": "auto"
+          },
+          "team": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ConfiguredTeammate"
+                },
+                "type": "array",
+                "maxItems": 3,
+                "minItems": 3
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Team"
+          },
+          "customMain": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CustomMain"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mainCharacter"
+        ],
+        "title": "BenchmarkRequest"
+      },
+      "BenchmarkResponse": {
+        "properties": {
+          "schemaVersion": {
+            "type": "integer",
+            "const": 1,
+            "title": "Schemaversion",
+            "default": 1
+          },
+          "requestId": {
+            "type": "string",
+            "title": "Requestid"
+          },
+          "engineRevision": {
+            "type": "string",
+            "title": "Enginerevision"
+          },
+          "dataVersion": {
+            "type": "string",
+            "title": "Dataversion"
+          },
+          "assumptionsVersion": {
+            "type": "string",
+            "title": "Assumptionsversion"
+          },
+          "inputHash": {
+            "type": "string",
+            "title": "Inputhash"
+          },
+          "configurationHash": {
+            "type": "string",
+            "title": "Configurationhash"
+          },
+          "valuePrecision": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "exact_affix",
+                  "display",
+                  "mixed"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valueprecision"
+          },
+          "sourceProvider": {
+            "type": "string",
+            "enum": [
+              "enka",
+              "hoyolab"
+            ],
+            "title": "Sourceprovider"
+          },
+          "characterId": {
+            "type": "string",
+            "title": "Characterid"
+          },
+          "mainCharacterUsed": {
+            "$ref": "#/components/schemas/MainCharacterUsed"
+          },
+          "mainCharacterChanges": {
+            "$ref": "#/components/schemas/MainCharacterChanges"
+          },
+          "teamMode": {
+            "type": "string",
+            "enum": [
+              "default",
+              "configured"
+            ],
+            "title": "Teammode"
+          },
+          "normalizationPolicy": {
+            "type": "string",
+            "const": "fribbels_max",
+            "title": "Normalizationpolicy"
+          },
+          "assumptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assumptions"
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/components/schemas/Issue-Output"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "benchmark": {
+            "$ref": "#/components/schemas/BenchmarkValues"
+          },
+          "teamUsed": {
+            "items": {
+              "$ref": "#/components/schemas/EffectiveTeammate"
+            },
+            "type": "array",
+            "title": "Teamused"
+          },
+          "primaryActionId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Primaryactionid"
+          },
+          "primaryEntityId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Primaryentityid"
+          },
+          "combatStats": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StatValue"
+            },
+            "type": "object",
+            "title": "Combatstats"
+          },
+          "deltaStats": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/DeltaStatValue"
+            },
+            "type": "object",
+            "title": "Deltastats"
+          },
+          "primaryActionStats": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StatValue"
+            },
+            "type": "object",
+            "title": "Primaryactionstats",
+            "description": "Native primary action/entity stats kept separate from the main character's combat stats."
+          },
+          "relicScores": {
+            "items": {
+              "$ref": "#/components/schemas/RelicScore"
+            },
+            "type": "array",
+            "title": "Relicscores"
+          },
+          "comboDamage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Combodamage"
+          },
+          "damageDistribution": {
+            "items": {
+              "$ref": "#/components/schemas/DamageStep"
+            },
+            "type": "array",
+            "title": "Damagedistribution"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "requestId",
+          "engineRevision",
+          "dataVersion",
+          "assumptionsVersion",
+          "inputHash",
+          "configurationHash",
+          "sourceProvider",
+          "characterId",
+          "mainCharacterUsed",
+          "mainCharacterChanges",
+          "teamMode",
+          "normalizationPolicy",
+          "assumptions",
+          "warnings",
+          "benchmark",
+          "teamUsed",
+          "primaryActionId",
+          "primaryEntityId",
+          "combatStats",
+          "deltaStats",
+          "relicScores",
+          "comboDamage",
+          "damageDistribution"
+        ],
+        "title": "BenchmarkResponse"
+      },
+      "BenchmarkValues": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "dps",
+              "buffer",
+              "heal",
+              "shield"
+            ],
+            "title": "Mode"
+          },
+          "metric": {
+            "type": "string",
+            "title": "Metric"
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "damage",
+              "healing",
+              "shield",
+              "flat",
+              "ratio"
+            ],
+            "title": "Unit"
+          },
+          "actualValue": {
+            "type": "number",
+            "title": "Actualvalue",
+            "description": "Mode output after the engine scoring function and breakpoint penalties."
+          },
+          "rawOutputValue": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rawoutputvalue",
+            "description": "Optional mode output before scoring penalties; damage can remain positive when actualValue is zero."
+          },
+          "baselineValue": {
+            "type": "number",
+            "title": "Baselinevalue"
+          },
+          "benchmarkValue": {
+            "type": "number",
+            "title": "Benchmarkvalue"
+          },
+          "perfectionValue": {
+            "type": "number",
+            "title": "Perfectionvalue"
+          },
+          "scorePercent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scorepercent"
+          },
+          "grade": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grade"
+          },
+          "eligibility": {
+            "type": "string",
+            "enum": [
+              "eligible",
+              "penalized",
+              "failedBreakpoint",
+              "notScoreable"
+            ],
+            "title": "Eligibility"
+          },
+          "breakpointStatus": {
+            "$ref": "#/components/schemas/BreakpointStatus"
+          },
+          "effectiveSpeedTarget": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Effectivespeedtarget"
+          },
+          "rawScorePercent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rawscorepercent",
+            "description": "Optional raw normalization diagnostic, never the displayed public benchmark score."
+          },
+          "unavailableReason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unavailablereason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode",
+          "metric",
+          "unit",
+          "actualValue",
+          "baselineValue",
+          "benchmarkValue",
+          "perfectionValue",
+          "scorePercent",
+          "grade",
+          "eligibility",
+          "breakpointStatus",
+          "effectiveSpeedTarget"
+        ],
+        "title": "BenchmarkValues"
+      },
+      "BreakpointFailure": {
+        "properties": {
+          "statId": {
+            "type": "string",
+            "title": "Statid"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "hard",
+              "soft"
+            ],
+            "title": "Severity"
+          },
+          "threshold": {
+            "type": "number",
+            "title": "Threshold"
+          },
+          "actualValue": {
+            "type": "number",
+            "title": "Actualvalue"
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "flat",
+              "ratio"
+            ],
+            "title": "Unit"
+          },
+          "penaltyEffect": {
+            "type": "string",
+            "enum": [
+              "zeroOutput",
+              "scaled"
+            ],
+            "title": "Penaltyeffect"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "statId",
+          "severity",
+          "threshold",
+          "actualValue",
+          "unit",
+          "penaltyEffect"
+        ],
+        "title": "BreakpointFailure"
+      },
+      "BreakpointStatus": {
+        "properties": {
+          "hardPassed": {
+            "type": "boolean",
+            "title": "Hardpassed"
+          },
+          "failures": {
+            "items": {
+              "$ref": "#/components/schemas/BreakpointFailure"
+            },
+            "type": "array",
+            "title": "Failures"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "hardPassed",
+          "failures"
+        ],
+        "title": "BreakpointStatus"
+      },
+      "CapabilitiesResponse": {
+        "properties": {
+          "schemaVersion": {
+            "type": "integer",
+            "const": 1,
+            "title": "Schemaversion",
+            "default": 1
+          },
+          "engineRevision": {
+            "type": "string",
+            "title": "Enginerevision"
+          },
+          "dataVersion": {
+            "type": "string",
+            "title": "Dataversion"
+          },
+          "assumptionsVersion": {
+            "type": "string",
+            "title": "Assumptionsversion"
+          },
+          "sourceSchemas": {
+            "additionalProperties": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "propertyNames": {
+              "enum": [
+                "enka",
+                "hoyolab"
+              ]
+            },
+            "type": "object",
+            "title": "Sourceschemas"
+          },
+          "scoringModes": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "dps",
+                "buffer",
+                "heal",
+                "shield"
+              ]
+            },
+            "type": "array",
+            "title": "Scoringmodes"
+          },
+          "teamModes": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "default",
+                "configured"
+              ]
+            },
+            "type": "array",
+            "title": "Teammodes"
+          },
+          "normalizationPolicies": {
+            "items": {
+              "type": "string",
+              "const": "fribbels_max"
+            },
+            "type": "array",
+            "title": "Normalizationpolicies"
+          },
+          "maxTeammates": {
+            "type": "integer",
+            "const": 3,
+            "title": "Maxteammates",
+            "default": 3
+          },
+          "customMainSupported": {
+            "type": "boolean",
+            "const": true,
+            "title": "Custommainsupported",
+            "default": true
+          },
+          "customTeammateStatsSupported": {
+            "type": "boolean",
+            "const": false,
+            "title": "Customteammatestatssupported",
+            "default": false
+          },
+          "mainCharacterLevelPolicy": {
+            "type": "string",
+            "const": "max",
+            "title": "Maincharacterlevelpolicy",
+            "default": "max"
+          },
+          "mainCharacterTracePolicy": {
+            "type": "string",
+            "const": "max",
+            "title": "Maincharactertracepolicy",
+            "default": "max"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "engineRevision",
+          "dataVersion",
+          "assumptionsVersion",
+          "sourceSchemas",
+          "scoringModes",
+          "teamModes",
+          "normalizationPolicies"
+        ],
+        "title": "CapabilitiesResponse"
+      },
+      "CatalogCharacter": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "baseId": {
+            "type": "string",
+            "title": "Baseid"
+          },
+          "variant": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Variant"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "icon": {
+            "type": "string",
+            "title": "Icon"
+          },
+          "rarity": {
+            "type": "integer",
+            "title": "Rarity"
+          },
+          "path": {
+            "$ref": "#/components/schemas/PathEntry"
+          },
+          "element": {
+            "$ref": "#/components/schemas/ElementEntry"
+          },
+          "unreleased": {
+            "type": "boolean",
+            "title": "Unreleased"
+          },
+          "deprecated": {
+            "type": "boolean",
+            "title": "Deprecated"
+          },
+          "supportedBenchmarkModes": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "dps",
+                "buffer",
+                "heal",
+                "shield"
+              ]
+            },
+            "type": "array",
+            "title": "Supportedbenchmarkmodes"
+          },
+          "defaultBenchmarkMode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "dps",
+                  "buffer",
+                  "heal",
+                  "shield"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Defaultbenchmarkmode"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "baseId",
+          "variant",
+          "name",
+          "icon",
+          "rarity",
+          "path",
+          "element",
+          "unreleased",
+          "deprecated",
+          "supportedBenchmarkModes",
+          "defaultBenchmarkMode"
+        ],
+        "title": "CatalogCharacter"
+      },
+      "CatalogLightCone": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "icon": {
+            "type": "string",
+            "title": "Icon"
+          },
+          "rarity": {
+            "type": "integer",
+            "title": "Rarity"
+          },
+          "path": {
+            "$ref": "#/components/schemas/PathEntry"
+          },
+          "unreleased": {
+            "type": "boolean",
+            "title": "Unreleased"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "icon",
+          "rarity",
+          "path",
+          "unreleased"
+        ],
+        "title": "CatalogLightCone"
+      },
+      "CatalogSet": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "relic",
+              "ornament"
+            ],
+            "title": "Category"
+          },
+          "icon": {
+            "type": "string",
+            "title": "Icon"
+          },
+          "teammateSelectable": {
+            "type": "boolean",
+            "title": "Teammateselectable"
+          },
+          "teammateOptions": {
+            "items": {
+              "$ref": "#/components/schemas/SetEffectOption"
+            },
+            "type": "array",
+            "title": "Teammateoptions"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "category",
+          "icon",
+          "teammateSelectable",
+          "teammateOptions"
+        ],
+        "title": "CatalogSet"
+      },
+      "CatalogStat": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "flat",
+              "ratio"
+            ],
+            "title": "Unit"
+          },
+          "icon": {
+            "type": "string",
+            "title": "Icon"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "unit",
+          "icon"
+        ],
+        "title": "CatalogStat"
+      },
+      "Character": {
+        "properties": {
+          "level": {
+            "type": "integer",
+            "title": "Level"
+          },
+          "promotion": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "enum": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Promotion",
+            "default": 0
+          },
+          "ascension_inferred": {
+            "type": "boolean",
+            "title": "Ascension Inferred",
+            "description": "Whether ascension is inferred from levels or base stats.",
+            "default": false
+          },
+          "avatarId": {
+            "type": "integer",
+            "title": "Avatarid"
+          },
+          "skillTreeList": {
+            "items": {
+              "$ref": "#/components/schemas/Trace"
+            },
+            "type": "array",
+            "title": "Skilltreelist"
+          },
+          "equipment": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LightCone"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "relicList": {
+            "items": {
+              "$ref": "#/components/schemas/Relic"
+            },
+            "type": "array",
+            "title": "Reliclist"
+          },
+          "equipped_relic_sets": {
+            "items": {
+              "$ref": "#/components/schemas/EquippedRelicSet"
+            },
+            "type": "array",
+            "title": "Equipped Relic Sets"
+          },
+          "equipped_planar_sets": {
+            "items": {
+              "$ref": "#/components/schemas/EquippedRelicSet"
+            },
+            "type": "array",
+            "title": "Equipped Planar Sets"
+          },
+          "preferred_stats": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PreferredStats"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "eidolons": {
+            "items": {
+              "$ref": "#/components/schemas/Eidolon"
+            },
+            "type": "array",
+            "title": "Eidolons"
+          },
+          "rank": {
+            "type": "integer",
+            "title": "Rank",
+            "default": 0
+          },
+          "exRankList": {
+            "items": {
+              "$ref": "#/components/schemas/Eidolon"
+            },
+            "type": "array",
+            "title": "Exranklist"
+          },
+          "_assist": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assist"
+          },
+          "icon": {
+            "$ref": "#/components/schemas/CharacterIcon",
+            "default": {
+              "character_id": 0,
+              "round": "https://enka.network/ui/hsr/SpriteOutput/AvatarRoundIcon/Avatar/0.png",
+              "gacha": "https://enka.network/ui/hsr/SpriteOutput/AvatarDrawCard/0.png",
+              "card": "https://sr.yatta.moe/hsr/assets/UI//avatar/medium/0.png"
+            }
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "default": ""
+          },
+          "native_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Native Name"
+          },
+          "rarity": {
+            "type": "integer",
+            "enum": [
+              4,
+              5
+            ],
+            "title": "Rarity",
+            "default": 4
+          },
+          "element": {
+            "$ref": "#/components/schemas/Element",
+            "default": "Fire"
+          },
+          "path": {
+            "$ref": "#/components/schemas/Path",
+            "default": "Priest"
+          },
+          "stats": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Stat"
+            },
+            "type": "object",
+            "title": "Stats"
+          },
+          "figure_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Figure Path"
+          },
+          "enhanceId": {
+            "type": "boolean",
+            "title": "Enhanceid",
+            "default": false
+          },
+          "enhancedId": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enhancedid"
+          },
+          "servant_detail": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ServantDetail"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "special_skills": {
+            "items": {
+              "$ref": "#/components/schemas/NativeSkill"
+            },
+            "type": "array",
+            "title": "Special Skills"
+          },
+          "series_skill": {
+            "items": {
+              "$ref": "#/components/schemas/NativeSkill"
+            },
+            "type": "array",
+            "title": "Series Skill"
+          },
+          "extra_eidolons": {
+            "items": {
+              "$ref": "#/components/schemas/NativeSkill"
+            },
+            "type": "array",
+            "title": "Extra Eidolons"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider",
+            "default": "enka"
+          },
+          "icons": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/IconSources"
+            },
+            "type": "object",
+            "title": "Icons"
+          },
+          "missing_fields": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing Fields"
+          },
+          "issues": {
+            "items": {
+              "$ref": "#/components/schemas/Issue-Input"
+            },
+            "type": "array",
+            "title": "Issues"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "level",
+          "avatarId",
+          "skillTreeList"
+        ],
+        "title": "Character",
+        "description": "Detailed HSR character build normalized from HoYoLAB or Enka.\n\nIn best-effort parsing, inspect missing_fields and issues before relying on fields\nthat require metadata enrichment.\n\nAttributes:\n    level: Current character level.\n    ascension: Promotion phase from zero through six, or None if unresolved.\n    ascension_inferred: Whether the phase was inferred from level or native base stats.\n    id: Exact character or character-form identifier.\n    traces: Character trace and skill-tree entries.\n    light_cone: Equipped light cone, or None when the character has no cone.\n    relics: Equipped relics and their reported stats.\n    equipped_relic_sets: Active two/four-piece cavern relic set summaries.\n    equipped_planar_sets: Active matching sphere/rope planar set summaries.\n    eidolons: Standard eidolon entries with unlock state.\n    eidolons_unlocked: Number of standard eidolon ranks unlocked.\n    affinitive_eidolons: Additional eidolon entries supplied by the provider.\n    is_assist: Whether the provider marks this entry as an assist character.\n    icon: CharacterIcon URL builder for the exact character form.\n    name: Localized character name after enrichment.\n    rarity: Character rarity when known.\n    element: Character Element when known.\n    path: Character Path when known.\n    stats: Final stat mapping keyed by StatType or an unknown provider key.\n    enhanced: Whether the provider reports an active enhanced form for this entry.\n    enhancement_id: Current enhanced-form identifier, when reported by the provider.\n    servant_detail: Memosprite or servant details, when returned by HoYoLAB.\n    special_skills: Native special skill entries, when returned.\n    series_skill: Native series skill entries, when returned.\n    extra_eidolons: Native additional eidolon entries, when returned.\n    max_level: Level cap implied by ascension, or None if ascension is unknown.\n    highest_dmg_bonus_stat: Highest returned elemental damage bonus; ties favor the character element.\n    provider: Source used to normalize this build: hoyolab or enka.\n    icons: Image variants indexed by parser-defined labels.\n    missing_fields: Names of data fields or enrichments that could not be resolved.\n    issues: Safe explanations for partial data or enrichment gaps."
+      },
+      "CharacterCatalogResponse": {
+        "properties": {
+          "engineRevision": {
+            "type": "string",
+            "title": "Enginerevision"
+          },
+          "dataVersion": {
+            "type": "string",
+            "title": "Dataversion"
+          },
+          "includeBeta": {
+            "type": "boolean",
+            "title": "Includebeta"
+          },
+          "characters": {
+            "items": {
+              "$ref": "#/components/schemas/CatalogCharacter"
+            },
+            "type": "array",
+            "title": "Characters"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "engineRevision",
+          "dataVersion",
+          "includeBeta",
+          "characters"
+        ],
+        "title": "CharacterCatalogResponse"
+      },
+      "CharacterIcon": {
+        "properties": {
+          "character_id": {
+            "type": "integer",
+            "title": "Character Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "character_id"
+        ],
+        "title": "CharacterIcon",
+        "description": "URL builder for common artwork variants of an HSR character.\n\nAttributes:\n    character_id: Exact character or character-form identifier used in the image URLs.\n    round: Enka round portrait URL.\n    gacha: Enka gacha splash-art URL.\n    card: Project Yatta card portrait URL."
+      },
+      "ConfiguredTeammate": {
+        "properties": {
+          "characterId": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Characterid"
+          },
+          "lightCone": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lightcone"
+          },
+          "characterEidolon": {
+            "type": "integer",
+            "maximum": 6.0,
+            "minimum": 0.0,
+            "title": "Charactereidolon",
+            "default": 0
+          },
+          "lightConeSuperimposition": {
+            "type": "integer",
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Lightconesuperimposition",
+            "default": 1
+          },
+          "relicSetId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relicsetid"
+          },
+          "ornamentSetId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ornamentsetid"
+          },
+          "relicSetState": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "oneStack",
+                  "twoStacks"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relicsetstate"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "characterId",
+          "relicSetId",
+          "ornamentSetId"
+        ],
+        "title": "ConfiguredTeammate",
+        "description": "Preset teammate buffs with explicit equipment set-effect selections.\n\nNull set IDs mean no selected teammate set effect, not an unknown inventory."
+      },
+      "CustomMain": {
+        "properties": {
+          "eidolon": {
+            "type": "integer",
+            "maximum": 6.0,
+            "minimum": 0.0,
+            "title": "Eidolon"
+          },
+          "lightcone": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lightcone"
+          },
+          "superimposition": {
+            "type": "integer",
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Superimposition"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "eidolon",
+          "lightcone",
+          "superimposition"
+        ],
+        "title": "CustomMain",
+        "description": "Overrides applied to the submitted build before every reference simulation.\n\nAll fields are explicit. A null lightcone unequips it; its otherwise unused\nsuperimposition must be one. The provider snapshot remains immutable."
+      },
+      "DamageStep": {
+        "properties": {
+          "actionIndex": {
+            "type": "integer",
+            "title": "Actionindex"
+          },
+          "actionId": {
+            "type": "string",
+            "title": "Actionid"
+          },
+          "actionType": {
+            "type": "string",
+            "title": "Actiontype"
+          },
+          "outputCategory": {
+            "type": "string",
+            "enum": [
+              "damage",
+              "healing",
+              "shield",
+              "buff"
+            ],
+            "title": "Outputcategory"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "sharePercent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sharepercent"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "actionIndex",
+          "actionId",
+          "actionType",
+          "outputCategory",
+          "value",
+          "sharePercent"
+        ],
+        "title": "DamageStep"
+      },
+      "DefaultTeamResponse": {
+        "properties": {
+          "characterId": {
+            "type": "string",
+            "title": "Characterid"
+          },
+          "engineRevision": {
+            "type": "string",
+            "title": "Enginerevision"
+          },
+          "dataVersion": {
+            "type": "string",
+            "title": "Dataversion"
+          },
+          "selectedMode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "dps",
+                  "buffer",
+                  "heal",
+                  "shield"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selectedmode"
+          },
+          "supportedModes": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "dps",
+                "buffer",
+                "heal",
+                "shield"
+              ]
+            },
+            "type": "array",
+            "title": "Supportedmodes"
+          },
+          "available": {
+            "type": "boolean",
+            "title": "Available"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "teammates": {
+            "items": {
+              "$ref": "#/components/schemas/EffectiveTeammate"
+            },
+            "type": "array",
+            "title": "Teammates"
+          },
+          "configuredTeam": {
+            "items": {
+              "$ref": "#/components/schemas/ConfiguredTeammate"
+            },
+            "type": "array",
+            "title": "Configuredteam"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "characterId",
+          "engineRevision",
+          "dataVersion",
+          "selectedMode",
+          "supportedModes",
+          "available",
+          "reason",
+          "teammates",
+          "configuredTeam"
+        ],
+        "title": "DefaultTeamResponse"
+      },
+      "DeltaStatValue": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Type"
+          },
+          "base_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base Value"
+          },
+          "added_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Added Value"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "icon": {
+            "type": "string",
+            "title": "Icon"
+          },
+          "is_percentage": {
+            "type": "boolean",
+            "title": "Is Percentage"
+          },
+          "formatted_value": {
+            "type": "string",
+            "title": "Formatted Value"
+          },
+          "delta_value": {
+            "type": "number",
+            "title": "Delta Value"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "base_value",
+          "added_value",
+          "value",
+          "name",
+          "icon",
+          "is_percentage",
+          "formatted_value",
+          "delta_value"
+        ],
+        "title": "DeltaStatValue",
+        "description": "Changed battle stat plus its signed change from the effective native build.\n\nvalue is the battle total; delta_value is battle minus out-of-combat value.\nThe reference uses effective customMain overrides and Fribbels normalization,\nnot rounded source totals or the pre-override character."
+      },
+      "EffectiveSetEffect": {
+        "properties": {
+          "setId": {
+            "type": "string",
+            "title": "Setid"
+          },
+          "pieces": {
+            "type": "integer",
+            "title": "Pieces"
+          },
+          "icon": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Icon"
+          },
+          "selectorId": {
+            "type": "string",
+            "title": "Selectorid"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "oneStack",
+                  "twoStacks"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "default",
+              "configured"
+            ],
+            "title": "Source"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "setId",
+          "pieces",
+          "selectorId",
+          "source"
+        ],
+        "title": "EffectiveSetEffect"
+      },
+      "EffectiveTeammate": {
+        "properties": {
+          "characterId": {
+            "type": "string",
+            "title": "Characterid"
+          },
+          "icon": {
+            "type": "string",
+            "title": "Icon"
+          },
+          "eidolon": {
+            "type": "integer",
+            "title": "Eidolon"
+          },
+          "lightConeId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lightconeid"
+          },
+          "lightConeIcon": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lightconeicon"
+          },
+          "superimposition": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Superimposition"
+          },
+          "setEffects": {
+            "items": {
+              "$ref": "#/components/schemas/EffectiveSetEffect"
+            },
+            "type": "array",
+            "title": "Seteffects"
+          },
+          "selectedRelicsSet": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SelectedTeammateSet"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "selectedPlanarSet": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SelectedTeammateSet"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "buffsSource": {
+            "type": "string",
+            "const": "preset",
+            "title": "Buffssource",
+            "default": "preset"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "characterId",
+          "icon",
+          "eidolon",
+          "lightConeId",
+          "lightConeIcon",
+          "superimposition",
+          "setEffects",
+          "selectedRelicsSet",
+          "selectedPlanarSet"
+        ],
+        "title": "EffectiveTeammate"
+      },
+      "Eidolon": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "icon": {
+            "type": "string",
+            "title": "Icon"
+          },
+          "unlocked": {
+            "type": "boolean",
+            "title": "Unlocked"
+          },
+          "icon_sources": {
+            "$ref": "#/components/schemas/IconSources"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "default": ""
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "default": ""
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "icon",
+          "unlocked"
+        ],
+        "title": "Eidolon",
+        "description": "One standard or additional eidolon entry for a character.\n\nAttributes:\n    id: Upstream eidolon identifier.\n    icon: Eidolon image URL.\n    unlocked: Whether this eidolon is marked as unlocked.\n    icon_sources: Matching image URLs from HoYoLAB or Enka, when known.\n    name: Localized eidolon name, if metadata provides one.\n    description: Localized eidolon description, if metadata provides one."
+      },
+      "Element": {
+        "type": "string",
+        "enum": [
+          "Ice",
+          "Fire",
+          "Wind",
+          "Thunder",
+          "Physical",
+          "Quantum",
+          "Imaginary"
+        ],
+        "title": "Element",
+        "description": "HSR elements."
+      },
+      "ElementEntry": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "icon": {
+            "type": "string",
+            "title": "Icon"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "icon"
+        ],
+        "title": "ElementEntry"
+      },
+      "ElementsResponse": {
+        "properties": {
+          "dataVersion": {
+            "type": "string",
+            "title": "Dataversion"
+          },
+          "elements": {
+            "items": {
+              "$ref": "#/components/schemas/ElementEntry"
+            },
+            "type": "array",
+            "title": "Elements"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataVersion",
+          "elements"
+        ],
+        "title": "ElementsResponse"
+      },
+      "EquippedRelicSet": {
+        "properties": {
+          "set_id": {
+            "type": "integer",
+            "title": "Set Id"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "relic_count": {
+            "type": "integer",
+            "enum": [
+              2,
+              4
+            ],
+            "title": "Relic Count"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "set_id",
+          "name",
+          "relic_count"
+        ],
+        "title": "EquippedRelicSet",
+        "description": "One equipped set at its active two- or four-piece threshold."
+      },
+      "ErrorDetail": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Path"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorDetail"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "detail": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ErrorDetail"
+              },
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                },
+                "type": "array"
+              }
+            ],
+            "title": "Detail"
+          },
+          "requestId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requestid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "title": "ErrorResponse"
+      },
+      "FetchCharacterEnvelope": {
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/ResponseMeta"
+          },
+          "uid": {
+            "type": "string",
+            "title": "Uid"
+          },
+          "player": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonValue"
+            },
+            "type": "object",
+            "title": "Player"
+          },
+          "character": {
+            "$ref": "#/components/schemas/Character"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "meta",
+          "uid",
+          "player",
+          "character"
+        ],
+        "title": "FetchCharacterEnvelope",
+        "description": "Whole fetch_character().model_dump(mode='json'), for either provider.\n\nPlayer fields are retained for envelope compatibility and never sent to the engine.\nExtra envelope fields permit Enka ttl/region/scope and future non-build metadata."
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "live",
+              "ready",
+              "unavailable"
+            ],
+            "title": "Status"
+          },
+          "readyWorkers": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Readyworkers"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "HealthResponse"
+      },
+      "IconSources": {
+        "properties": {
+          "hoyolab": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hoyolab"
+          },
+          "enka": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enka"
+          },
+          "prefer": {
+            "type": "string",
+            "enum": [
+              "hoyolab",
+              "enka"
+            ],
+            "title": "Prefer",
+            "default": "hoyolab"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "title": "IconSources",
+        "description": "Provider URLs for matching versions of one image.\n\nAttributes:\n    hoyolab: Image URL observed in a HoYoLAB response, if available.\n    enka: Matching image URL from Enka metadata, if available.\n    prefer: Provider to try first when resolving preferred_url.\n    preferred_url: Preferred URL, falling back to the other provider or None."
+      },
+      "Issue-Input": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "endpoint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Endpoint"
+          },
+          "retcode": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retcode"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "Issue",
+        "description": "Safe structured information about partial or unavailable data.\n\nAttributes:\n    code: Stable issue category, usually an SDK error or parser issue name.\n    message: Human-readable explanation with private payloads omitted.\n    endpoint: Provider route associated with the issue, when known.\n    retcode: Provider application-level response code, when supplied."
+      },
+      "Issue-Output": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "Issue"
+      },
+      "JsonValue": {},
+      "Language": {
+        "type": "string",
+        "enum": [
+          "en",
+          "ru",
+          "vi",
+          "th",
+          "pt",
+          "ko",
+          "ja",
+          "id",
+          "fr",
+          "es",
+          "de",
+          "zh-tw",
+          "zh-cn"
+        ],
+        "title": "Language",
+        "description": "Supported languages; values are Enka asset-map keys."
+      },
+      "LightCone": {
+        "properties": {
+          "tid": {
+            "type": "integer",
+            "title": "Tid"
+          },
+          "level": {
+            "type": "integer",
+            "title": "Level"
+          },
+          "promotion": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "enum": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Promotion",
+            "default": 0
+          },
+          "ascension_inferred": {
+            "type": "boolean",
+            "title": "Ascension Inferred",
+            "description": "Whether ascension is inferred from levels or base stats.",
+            "default": false
+          },
+          "rank": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "title": "Rank"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "native_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Native Name"
+          },
+          "props": {
+            "items": {
+              "$ref": "#/components/schemas/Stat"
+            },
+            "type": "array",
+            "title": "Props"
+          },
+          "icon": {
+            "$ref": "#/components/schemas/LightConeIcon",
+            "default": {
+              "light_cone_id": 0,
+              "image": "https://enka.network/ui/hsr/SpriteOutput/LightConeFigures/0.png",
+              "item": "https://sr.yatta.moe/hsr/assets/UI//equipment/medium/0.png"
+            }
+          },
+          "rarity": {
+            "type": "integer",
+            "enum": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "title": "Rarity",
+            "default": 3
+          },
+          "path": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Path"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Path",
+            "default": "None"
+          },
+          "icon_sources": {
+            "$ref": "#/components/schemas/IconSources"
+          },
+          "stats_available": {
+            "type": "boolean",
+            "title": "Stats Available",
+            "default": true
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "tid",
+          "level",
+          "rank",
+          "name",
+          "props"
+        ],
+        "title": "LightCone",
+        "description": "Equipped light cone and its provider or metadata-derived stats.\n\nAttributes:\n    id: Upstream light-cone identifier.\n    level: Current light-cone level.\n    ascension: Promotion phase from zero through six, or None if unresolved.\n    ascension_inferred: Whether the phase was inferred rather than reported by Enka.\n    superimpose: Superimposition rank from one through five.\n    name: Localized light-cone name after enrichment.\n    stats: Light-cone stat entries; native detailed responses may contain calculated base stats.\n    icon: LightConeIcon URL builder for this light cone identifier.\n    rarity: Light-cone rarity when known.\n    path: Light-cone Path; Path.NONE or a raw string can signal unresolved metadata.\n    icon_sources: Matching image URLs from HoYoLAB or Enka, when known.\n    stats_available: Whether the parser resolved the light-cone stat block.\n    max_level: Maximum level implied by the known ascension phase, or None if unresolved."
+      },
+      "LightConeCatalogResponse": {
+        "properties": {
+          "engineRevision": {
+            "type": "string",
+            "title": "Enginerevision"
+          },
+          "dataVersion": {
+            "type": "string",
+            "title": "Dataversion"
+          },
+          "includeBeta": {
+            "type": "boolean",
+            "title": "Includebeta"
+          },
+          "lightCones": {
+            "items": {
+              "$ref": "#/components/schemas/CatalogLightCone"
+            },
+            "type": "array",
+            "title": "Lightcones"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "engineRevision",
+          "dataVersion",
+          "includeBeta",
+          "lightCones"
+        ],
+        "title": "LightConeCatalogResponse"
+      },
+      "LightConeIcon": {
+        "properties": {
+          "light_cone_id": {
+            "type": "integer",
+            "title": "Light Cone Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "light_cone_id"
+        ],
+        "title": "LightConeIcon",
+        "description": "URL builder for common artwork variants of an HSR light cone.\n\nAttributes:\n    light_cone_id: Upstream light-cone identifier used in the image URLs.\n    image: Enka light-cone artwork URL.\n    item: Project Yatta light-cone item icon URL."
+      },
+      "MainCharacterChanges": {
+        "properties": {
+          "applied": {
+            "type": "boolean",
+            "title": "Applied"
+          },
+          "original": {
+            "$ref": "#/components/schemas/MainCharacterConfiguration"
+          },
+          "effective": {
+            "$ref": "#/components/schemas/MainCharacterConfiguration"
+          },
+          "changedFields": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "eidolon",
+                "lightConeId",
+                "superimposition"
+              ]
+            },
+            "type": "array",
+            "title": "Changedfields"
+          },
+          "affinitiveEidolonIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Affinitiveeidolonids"
+          },
+          "supportedAffinitiveEidolonIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Supportedaffinitiveeidolonids"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "applied",
+          "original",
+          "effective",
+          "changedFields",
+          "affinitiveEidolonIds",
+          "supportedAffinitiveEidolonIds"
+        ],
+        "title": "MainCharacterChanges",
+        "description": "Source/effective comparison plus the engine's supported affinity selection."
+      },
+      "MainCharacterConfiguration": {
+        "properties": {
+          "eidolon": {
+            "type": "integer",
+            "maximum": 6.0,
+            "minimum": 0.0,
+            "title": "Eidolon"
+          },
+          "lightConeId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lightconeid"
+          },
+          "superimposition": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 5.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Superimposition"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "eidolon",
+          "lightConeId",
+          "superimposition"
+        ],
+        "title": "MainCharacterConfiguration"
+      },
+      "MainCharacterUsed": {
+        "properties": {
+          "eidolon": {
+            "type": "integer",
+            "maximum": 6.0,
+            "minimum": 0.0,
+            "title": "Eidolon"
+          },
+          "lightConeId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lightconeid"
+          },
+          "superimposition": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 5.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Superimposition"
+          },
+          "characterId": {
+            "type": "string",
+            "title": "Characterid"
+          },
+          "icon": {
+            "type": "string",
+            "title": "Icon"
+          },
+          "lightConeIcon": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lightconeicon"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "eidolon",
+          "lightConeId",
+          "superimposition",
+          "characterId",
+          "icon",
+          "lightConeIcon"
+        ],
+        "title": "MainCharacterUsed"
+      },
+      "NativeProperty": {
+        "properties": {
+          "property_type": {
+            "type": "integer",
+            "title": "Property Type"
+          },
+          "base": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base"
+          },
+          "add": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Add"
+          },
+          "final": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Final"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "property_type"
+        ],
+        "title": "NativeProperty",
+        "description": "Native HoYoLAB servant property with values preserved as displayed text.\n\nAttributes:\n    property_type: Numeric upstream property identifier.\n    base: Provider-formatted base value, if supplied.\n    add: Provider-formatted added value, if supplied.\n    final: Provider-formatted final value, if supplied."
+      },
+      "NativeSkill": {
+        "properties": {
+          "point_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Point Id"
+          },
+          "point_type": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Point Type"
+          },
+          "level": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Level"
+          },
+          "item_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Item Url"
+          },
+          "is_activated": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Activated"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "title": "NativeSkill",
+        "description": "Native HoYoLAB special skill or servant skill entry.\n\nAttributes:\n    point_id: Upstream skill or trace identifier, if supplied.\n    point_type: Raw upstream point type code; it is not mapped to TraceType here.\n    level: Skill level, if returned.\n    item_url: Skill icon URL, if supplied.\n    is_activated: Activation state, if supplied."
+      },
+      "Path": {
+        "type": "string",
+        "enum": [
+          "Knight",
+          "Rogue",
+          "Mage",
+          "Warlock",
+          "Warrior",
+          "Shaman",
+          "Priest",
+          "Memory",
+          "Elation",
+          "None"
+        ],
+        "title": "Path",
+        "description": "HSR paths."
+      },
+      "PathEntry": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "icon": {
+            "type": "string",
+            "title": "Icon"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "icon"
+        ],
+        "title": "PathEntry"
+      },
+      "PathsResponse": {
+        "properties": {
+          "dataVersion": {
+            "type": "string",
+            "title": "Dataversion"
+          },
+          "paths": {
+            "items": {
+              "$ref": "#/components/schemas/PathEntry"
+            },
+            "type": "array",
+            "title": "Paths"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataVersion",
+          "paths"
+        ],
+        "title": "PathsResponse"
+      },
+      "PreferredStats": {
+        "properties": {
+          "recommended": {
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/StatType"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Recommended"
+          },
+          "custom": {
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/StatType"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Custom"
+          },
+          "is_custom_valid": {
+            "type": "boolean",
+            "title": "Is Custom Valid"
+          },
+          "selected": {
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/StatType"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Selected"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "custom",
+              "recommended"
+            ],
+            "title": "Source"
+          },
+          "counts": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Counts"
+          },
+          "total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "recommended",
+          "custom",
+          "is_custom_valid",
+          "selected",
+          "source",
+          "counts",
+          "total"
+        ],
+        "title": "PreferredStats",
+        "description": "Native preferred-substat selection and its reported contribution totals."
+      },
+      "Relic": {
+        "properties": {
+          "tid": {
+            "type": "integer",
+            "title": "Tid"
+          },
+          "level": {
+            "type": "integer",
+            "title": "Level",
+            "default": 0
+          },
+          "type": {
+            "$ref": "#/components/schemas/RelicType"
+          },
+          "mainAffixId": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mainaffixid"
+          },
+          "props": {
+            "items": {
+              "$ref": "#/components/schemas/Stat"
+            },
+            "type": "array",
+            "title": "Props"
+          },
+          "subAffixList": {
+            "items": {
+              "$ref": "#/components/schemas/RelicSubAffix"
+            },
+            "type": "array",
+            "title": "Subaffixlist"
+          },
+          "icon_sources": {
+            "$ref": "#/components/schemas/IconSources"
+          },
+          "icon": {
+            "type": "string",
+            "title": "Icon",
+            "default": ""
+          },
+          "rarity": {
+            "type": "integer",
+            "enum": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "title": "Rarity",
+            "default": 3
+          },
+          "set_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Set Id"
+          },
+          "set_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Set Name"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "default": ""
+          },
+          "stats_derived": {
+            "type": "boolean",
+            "title": "Stats Derived",
+            "default": false
+          },
+          "reported_roll_counts": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Reported Roll Counts"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "tid",
+          "type"
+        ],
+        "title": "Relic",
+        "description": "Equipped HSR relic with provider properties and optional asset enrichment.\n\nAttributes:\n    id: Upstream relic item identifier.\n    level: Current relic level.\n    type: Relic slot, represented by RelicType.\n    main_affix_id: Main affix identifier when supplied.\n    stats: Stat entries, with the main stat first when present.\n    sub_affix_list: Raw sub-affix roll metadata from Enka, when available.\n    icon_sources: Matching relic icon URLs from HoYoLAB or Enka, when known.\n    icon: Preferred or enriched relic icon URL.\n    rarity: Relic rarity when known.\n    set_id: Relic set identifier when resolved; None when unavailable.\n    set_name: Localized set name when resolved; None when unavailable.\n    name: Provider-supplied localized relic item name, when available.\n    stats_derived: Whether missing numeric affixes were reconstructed from metadata.\n    reported_roll_counts: HoYoLAB sub-stat roll counts in provider order; these do not infer roll sizes.\n    main_stat: First stat entry, or None when no stat entries exist.\n    sub_stats: Stat entries after the first item."
+      },
+      "RelicScore": {
+        "properties": {
+          "type": {
+            "type": "integer",
+            "maximum": 6.0,
+            "minimum": 1.0,
+            "title": "Type"
+          },
+          "slot": {
+            "type": "string",
+            "enum": [
+              "head",
+              "hands",
+              "body",
+              "feet",
+              "planarSphere",
+              "linkRope"
+            ],
+            "title": "Slot"
+          },
+          "itemId": {
+            "type": "string",
+            "title": "Itemid"
+          },
+          "setId": {
+            "type": "string",
+            "title": "Setid"
+          },
+          "icon": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Icon"
+          },
+          "scorePercent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scorepercent"
+          },
+          "grade": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grade"
+          },
+          "mainStatCorrect": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mainstatcorrect"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "slot",
+          "itemId",
+          "setId",
+          "icon",
+          "scorePercent",
+          "grade",
+          "mainStatCorrect"
+        ],
+        "title": "RelicScore"
+      },
+      "RelicSubAffix": {
+        "properties": {
+          "affixId": {
+            "type": "integer",
+            "title": "Affixid"
+          },
+          "cnt": {
+            "type": "integer",
+            "title": "Cnt"
+          },
+          "step": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Step"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "affixId",
+          "cnt"
+        ],
+        "title": "RelicSubAffix",
+        "description": "Raw roll metadata for one relic sub-affix.\n\nAttributes:\n    id: Upstream affix identifier.\n    cnt: Number of rolls reported for this affix.\n    step: Upstream affix step value, if supplied."
+      },
+      "RelicType": {
+        "type": "integer",
+        "enum": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          5,
+          6
+        ],
+        "title": "RelicType",
+        "description": "HSR relic types."
+      },
+      "ResponseMeta": {
+        "properties": {
+          "provider": {
+            "type": "string",
+            "enum": [
+              "hoyolab",
+              "enka"
+            ],
+            "title": "Provider"
+          },
+          "language": {
+            "$ref": "#/components/schemas/Language"
+          },
+          "fetched_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fetched At"
+          },
+          "schema_version": {
+            "type": "integer",
+            "title": "Schema Version",
+            "default": 1
+          },
+          "issues": {
+            "items": {
+              "$ref": "#/components/schemas/Issue-Input"
+            },
+            "type": "array",
+            "title": "Issues"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "provider",
+          "language"
+        ],
+        "title": "ResponseMeta",
+        "description": "Provenance attached to normalized responses.\n\nfetched_at marks model construction, including reconstruction from cached\ntransport data. Prefer native observation timestamps for freshness checks.\n\nAttributes:\n    provider: Provider that supplied the response: hoyolab or enka.\n    language: Language used to localize provider-supplied text.\n    fetched_at: UTC time this normalized model was constructed, not an upstream observation time.\n    schema_version: Version of the library's normalized response schema.\n    issues: Known partial-data or enrichment issues attached to the response."
+      },
+      "SelectedTeammateSet": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "icon": {
+            "type": "string",
+            "title": "Icon"
+          },
+          "pieces": {
+            "type": "integer",
+            "enum": [
+              2,
+              4
+            ],
+            "title": "Pieces"
+          },
+          "selectorId": {
+            "type": "string",
+            "title": "Selectorid"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "oneStack",
+                  "twoStacks"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "default",
+              "configured"
+            ],
+            "title": "Source"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "icon",
+          "pieces",
+          "selectorId",
+          "state",
+          "source"
+        ],
+        "title": "SelectedTeammateSet",
+        "description": "The selected modeled set effect, suitable for a teammate card label/icon."
+      },
+      "ServantDetail": {
+        "properties": {
+          "servant_id": {
+            "type": "integer",
+            "title": "Servant Id"
+          },
+          "servant_name": {
+            "type": "string",
+            "title": "Servant Name"
+          },
+          "servant_icon": {
+            "type": "string",
+            "title": "Servant Icon"
+          },
+          "servant_properties": {
+            "items": {
+              "$ref": "#/components/schemas/NativeProperty"
+            },
+            "type": "array",
+            "title": "Servant Properties"
+          },
+          "servant_skills": {
+            "items": {
+              "$ref": "#/components/schemas/NativeSkill"
+            },
+            "type": "array",
+            "title": "Servant Skills"
+          },
+          "is_health_secret": {
+            "type": "boolean",
+            "title": "Is Health Secret",
+            "default": false
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "servant_id",
+          "servant_name",
+          "servant_icon"
+        ],
+        "title": "ServantDetail",
+        "description": "Native HoYoLAB memosprite or servant details.\n\nAttributes:\n    id: Upstream servant identifier.\n    name: Localized servant name.\n    icon: Servant image URL.\n    properties: Native displayed properties, retaining their source text.\n    skills: Native servant skills included in the response.\n    is_health_secret: Health-visibility flag as returned by HoYoLAB."
+      },
+      "SetEffectOption": {
+        "properties": {
+          "selectorId": {
+            "type": "string",
+            "title": "Selectorid"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "oneStack",
+                  "twoStacks"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "assumedPieces": {
+            "type": "integer",
+            "enum": [
+              2,
+              4
+            ],
+            "title": "Assumedpieces"
+          },
+          "nonstackable": {
+            "type": "boolean",
+            "title": "Nonstackable"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "selectorId",
+          "state",
+          "label",
+          "assumedPieces",
+          "nonstackable"
+        ],
+        "title": "SetEffectOption"
+      },
+      "SetsResponse": {
+        "properties": {
+          "engineRevision": {
+            "type": "string",
+            "title": "Enginerevision"
+          },
+          "dataVersion": {
+            "type": "string",
+            "title": "Dataversion"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "all",
+              "relic",
+              "ornament"
+            ],
+            "title": "Category"
+          },
+          "sets": {
+            "items": {
+              "$ref": "#/components/schemas/CatalogSet"
+            },
+            "type": "array",
+            "title": "Sets"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "engineRevision",
+          "dataVersion",
+          "category",
+          "sets"
+        ],
+        "title": "SetsResponse"
+      },
+      "Stat": {
+        "properties": {
+          "type": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StatType"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Type"
+          },
+          "percentage": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Percentage"
+          },
+          "raw_value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw Value"
+          },
+          "native_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Native Name"
+          },
+          "property_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Property Id"
+          },
+          "base_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base Value"
+          },
+          "added_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Added Value"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "roll_count": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Roll Count"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "default": ""
+          },
+          "icon_sources": {
+            "$ref": "#/components/schemas/IconSources"
+          },
+          "icon": {
+            "type": "string",
+            "title": "Icon",
+            "default": ""
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "type",
+          "value"
+        ],
+        "title": "Stat",
+        "description": "Character, light-cone, relic, or trace stat with normalized numeric value.\n\nAttributes:\n    type: Known StatType or the original provider key for an unknown property.\n    percentage: Explicit percentage marker, or None when inferred from the stat type.\n    raw_value: Original localized display text when supplied by HoYoLAB.\n    property_id: Numeric HoYoLAB property identifier, when supplied.\n    base_value: Parsed native base value when the provider exposes it.\n    added_value: Parsed native added value when the provider exposes it.\n    value: Numeric stat value; percentage stats are stored as ratios such as 0.1 for 10 percent.\n    name: Localized stat label, if metadata is available.\n    icon_sources: Matching stat icon URLs from HoYoLAB or Enka, when known.\n    icon: Preferred or enriched stat icon URL.\n    is_percentage: Whether the value represents a percentage, from the explicit marker or type.\n    formatted_value: Display-ready text using the model's percentage and precision rules."
+      },
+      "StatType": {
+        "type": "string",
+        "enum": [
+          "MaxHP",
+          "Attack",
+          "Defence",
+          "Speed",
+          "CriticalChance",
+          "CriticalDamage",
+          "BreakDamageAddedRatio",
+          "BreakDamageAddedRatioBase",
+          "HealRatio",
+          "MaxSP",
+          "SPRatio",
+          "StatusProbability",
+          "StatusResistance",
+          "CriticalChanceBase",
+          "CriticalDamageBase",
+          "HealRatioBase",
+          "SPRatioBase",
+          "StatusProbabilityBase",
+          "StatusResistanceBase",
+          "PhysicalAddedRatio",
+          "PhysicalResistance",
+          "FireAddedRatio",
+          "FireResistance",
+          "IceAddedRatio",
+          "IceResistance",
+          "ThunderAddedRatio",
+          "ThunderResistance",
+          "WindAddedRatio",
+          "WindResistance",
+          "QuantumAddedRatio",
+          "QuantumResistance",
+          "ImaginaryAddedRatio",
+          "ImaginaryResistance",
+          "ElationDamageAddedRatio",
+          "ElationDamageAddedRatioBase",
+          "BaseHP",
+          "HPDelta",
+          "HPAddedRatio",
+          "BaseAttack",
+          "AttackDelta",
+          "AttackAddedRatio",
+          "BaseDefence",
+          "DefenceDelta",
+          "DefenceAddedRatio",
+          "BaseSpeed",
+          "HealTakenRatio",
+          "PhysicalResistanceDelta",
+          "FireResistanceDelta",
+          "IceResistanceDelta",
+          "ThunderResistanceDelta",
+          "WindResistanceDelta",
+          "QuantumResistanceDelta",
+          "ImaginaryResistanceDelta",
+          "SpeedDelta"
+        ],
+        "title": "StatType",
+        "description": "HSR property types."
+      },
+      "StatValue": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Type"
+          },
+          "base_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base Value"
+          },
+          "added_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Added Value"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "icon": {
+            "type": "string",
+            "title": "Icon"
+          },
+          "is_percentage": {
+            "type": "boolean",
+            "title": "Is Percentage"
+          },
+          "formatted_value": {
+            "type": "string",
+            "title": "Formatted Value"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "base_value",
+          "added_value",
+          "value",
+          "name",
+          "icon",
+          "is_percentage",
+          "formatted_value"
+        ],
+        "title": "StatValue",
+        "description": "A battle stat using the same property keys and display shape as hoyo-py.\n\nPercentages remain ratios. base_value is the engine's native base component,\nwhile added_value contains equipment and combat additions. A source/entity\nwhose decomposition is unavailable must use null rather than invent a base."
+      },
+      "StatsResponse": {
+        "properties": {
+          "dataVersion": {
+            "type": "string",
+            "title": "Dataversion"
+          },
+          "stats": {
+            "items": {
+              "$ref": "#/components/schemas/CatalogStat"
+            },
+            "type": "array",
+            "title": "Stats"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataVersion",
+          "stats"
+        ],
+        "title": "StatsResponse"
+      },
+      "Trace": {
+        "properties": {
+          "pointId": {
+            "type": "integer",
+            "title": "Pointid"
+          },
+          "level": {
+            "type": "integer",
+            "title": "Level"
+          },
+          "trained_level": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trained Level"
+          },
+          "eidolon_bonus": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eidolon Bonus"
+          },
+          "boosted": {
+            "type": "boolean",
+            "title": "Boosted",
+            "default": false
+          },
+          "icon_sources": {
+            "$ref": "#/components/schemas/IconSources"
+          },
+          "icon": {
+            "type": "string",
+            "title": "Icon",
+            "default": ""
+          },
+          "max_level": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Level"
+          },
+          "is_activated": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Activated"
+          },
+          "skill_stages": {
+            "items": {
+              "additionalProperties": {
+                "$ref": "#/components/schemas/JsonValue"
+              },
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Skill Stages"
+          },
+          "pre_point": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pre Point"
+          },
+          "remake": {
+            "type": "string",
+            "title": "Remake",
+            "default": ""
+          },
+          "special_point_type": {
+            "type": "string",
+            "title": "Special Point Type",
+            "default": ""
+          },
+          "raw_point_type": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw Point Type"
+          },
+          "anchor": {
+            "type": "string",
+            "title": "Anchor",
+            "default": ""
+          },
+          "type": {
+            "$ref": "#/components/schemas/TraceType",
+            "default": 0
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "default": ""
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "default": ""
+          },
+          "short_description": {
+            "type": "string",
+            "title": "Short Description",
+            "default": ""
+          },
+          "type_description": {
+            "type": "string",
+            "title": "Type Description",
+            "default": ""
+          },
+          "effect": {
+            "type": "string",
+            "title": "Effect",
+            "default": ""
+          },
+          "tag": {
+            "type": "string",
+            "title": "Tag",
+            "default": ""
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "pointId",
+          "level"
+        ],
+        "title": "Trace",
+        "description": "Character trace, skill, or stat node enriched with localized asset data.\n\nAttributes:\n    id: Upstream skill-tree point identifier.\n    level: Current trace level, including any eidolon level boost.\n    trained_level: Unboosted Enka level, retained when enrichment resolves rank bonuses.\n    eidolon_bonus: Total applicable Enka rank level bonus, separate from the trained level.\n    boosted: Whether an unlocked eidolon raises the displayed trace level.\n    icon_sources: Matching trace icon URLs from HoYoLAB or Enka, when known.\n    icon: Preferred or enriched trace icon URL.\n    max_level: Maximum level from the local game metadata, if resolved.\n    is_activated: Whether the node is active when the provider reports it.\n    skill_stages: Raw per-level skill values from metadata; values are not normalized.\n    anchor: Layout anchor used to position the trace in the skill tree.\n    type: Trace category, or UNKNOWN when the provider value is unrecognized.\n    name: Localized trace name, if metadata is available.\n    description: Localized full trace description, if available.\n    short_description: Localized short trace description, if available.\n    type_description: Localized label for the trace category, if available.\n    effect: Effect text supplied by trace metadata.\n    tag: Trace tag supplied by metadata, if present."
+      },
+      "TraceType": {
+        "type": "integer",
+        "enum": [
+          0,
+          2,
+          3,
+          1,
+          4
+        ],
+        "title": "TraceType",
+        "description": "HSR trace types."
+      }
+    },
+    "securitySchemes": {
+      "APIKeyHeader": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    }
+  }
+}

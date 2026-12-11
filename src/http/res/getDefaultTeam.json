@@ -1,0 +1,81 @@
+{
+  "status": 200,
+  "body": {
+    "characterId": "1506",
+    "engineRevision": "098033cd2f4337ee40b3df0c2905d58074560187",
+    "dataVersion": "4.8v5",
+    "selectedMode": "dps",
+    "supportedModes": [
+      "dps"
+    ],
+    "available": true,
+    "reason": null,
+    "teammates": [
+      {
+        "characterId": "1511",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/avatar/1511.webp",
+        "eidolon": 0,
+        "lightConeId": "23065",
+        "lightConeIcon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23065.webp",
+        "superimposition": 1,
+        "setEffects": [],
+        "selectedRelicsSet": null,
+        "selectedPlanarSet": null,
+        "buffsSource": "preset"
+      },
+      {
+        "characterId": "1502",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/avatar/1502.webp",
+        "eidolon": 0,
+        "lightConeId": "21064",
+        "lightConeIcon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/21064.webp",
+        "superimposition": 5,
+        "setEffects": [],
+        "selectedRelicsSet": null,
+        "selectedPlanarSet": null,
+        "buffsSource": "preset"
+      },
+      {
+        "characterId": "1503",
+        "icon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/avatar/1503.webp",
+        "eidolon": 0,
+        "lightConeId": "23055",
+        "lightConeIcon": "https://raw.githubusercontent.com/fribbels/hsr-optimizer/098033cd2f4337ee40b3df0c2905d58074560187/public/assets/icon/light_cone/23055.webp",
+        "superimposition": 1,
+        "setEffects": [],
+        "selectedRelicsSet": null,
+        "selectedPlanarSet": null,
+        "buffsSource": "preset"
+      }
+    ],
+    "configuredTeam": [
+      {
+        "characterId": "1511",
+        "lightCone": "23065",
+        "characterEidolon": 0,
+        "lightConeSuperimposition": 1,
+        "relicSetId": null,
+        "ornamentSetId": null,
+        "relicSetState": null
+      },
+      {
+        "characterId": "1502",
+        "lightCone": "21064",
+        "characterEidolon": 0,
+        "lightConeSuperimposition": 5,
+        "relicSetId": null,
+        "ornamentSetId": null,
+        "relicSetState": null
+      },
+      {
+        "characterId": "1503",
+        "lightCone": "23055",
+        "characterEidolon": 0,
+        "lightConeSuperimposition": 1,
+        "relicSetId": null,
+        "ornamentSetId": null,
+        "relicSetState": null
+      }
+    ]
+  }
+}
