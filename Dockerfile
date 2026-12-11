@@ -9,7 +9,9 @@ COPY . .
 RUN npm --prefix hsr-optimizer ci --include=dev --no-audit --no-fund
 RUN npm --prefix src ci --no-audit --no-fund
 ARG HSR_ENGINE_REVISION
-RUN HSR_ENGINE_REVISION="$(node src/deploy/engine_revision.mjs)" npm --prefix src run build
+RUN set -eu; \
+    engine_revision="$(node src/deploy/engine_revision.mjs)"; \
+    HSR_ENGINE_REVISION="${engine_revision}" npm --prefix src run build
 
 FROM ${PYTHON_IMAGE} AS python-builder
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates \
