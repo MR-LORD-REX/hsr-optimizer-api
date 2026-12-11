@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: hsr-optimizer-api
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health/ready
+    autoDeployTrigger: "off"
+    envVars:
+      - key: WEB_CONCURRENCY
+        value: "1"
+      - key: HSR_NODE_WORKERS
+        value: "1"
+      - key: HSR_NODE_HEAP_MB
+        value: "256"
+      - key: HSR_CACHE_ENTRIES
+        value: "64"
+      - key: HSR_MAX_PENDING
+        value: "2"
+      - key: HSR_API_KEY
+        generateValue: true
