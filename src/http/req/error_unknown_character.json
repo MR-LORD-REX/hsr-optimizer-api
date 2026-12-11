@@ -1,7 +1,0 @@
-{
-  "method": "GET",
-  "path": "/api/getDefaultTeam",
-  "query": {
-    "charId": "1015b"
-  }
-}

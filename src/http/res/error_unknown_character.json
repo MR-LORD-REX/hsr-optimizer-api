@@ -1,9 +1,0 @@
-{
-  "status": 404,
-  "body": {
-    "detail": {
-      "code": "UNKNOWN_CHARACTER",
-      "message": "Character kit is absent from the pinned engine."
-    }
-  }
-}

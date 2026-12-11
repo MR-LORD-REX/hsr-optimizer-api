@@ -1,7 +1,0 @@
-{
-  "method": "GET",
-  "path": "/api/availableLightcones",
-  "query": {
-    "includeBeta": "false"
-  }
-}
