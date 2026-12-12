@@ -1,6 +1,6 @@
 import { Stats } from '../../hsr-optimizer/src/lib/constants/constants'
 
-type StatDefinition = { type: string, engineStat: string, name: string, icon: string, flat?: boolean }
+type StatDefinition = { type: string, engineStat: string, name: string, icon: string, flat?: boolean, boostStat?: string }
 
 // These are the final character-stat keys emitted by hoyo-py. Relic percentage
 // inputs remain separate from final totals; the engine's action-level HP_P etc.
@@ -10,8 +10,8 @@ export const battleStatDefinitions: StatDefinition[] = [
   { type: 'Attack', engineStat: Stats.ATK, name: 'ATK', icon: 'IconAttack', flat: true },
   { type: 'Defence', engineStat: Stats.DEF, name: 'DEF', icon: 'IconDefence', flat: true },
   { type: 'Speed', engineStat: Stats.SPD, name: 'SPD', icon: 'IconSpeed', flat: true },
-  { type: 'CriticalChance', engineStat: Stats.CR, name: 'CRIT Rate', icon: 'IconCriticalChance' },
-  { type: 'CriticalDamage', engineStat: Stats.CD, name: 'CRIT DMG', icon: 'IconCriticalDamage' },
+  { type: 'CriticalChance', engineStat: Stats.CR, name: 'CRIT Rate', icon: 'IconCriticalChance', boostStat: 'CR_BOOST' },
+  { type: 'CriticalDamage', engineStat: Stats.CD, name: 'CRIT DMG', icon: 'IconCriticalDamage', boostStat: 'CD_BOOST' },
   { type: 'BreakDamageAddedRatio', engineStat: Stats.BE, name: 'Break Effect', icon: 'IconBreakUp' },
   { type: 'HealRatio', engineStat: Stats.OHB, name: 'Outgoing Healing Boost', icon: 'IconHealRatio' },
   { type: 'SPRatio', engineStat: Stats.ERR, name: 'Energy Regeneration Rate', icon: 'IconEnergyRecovery' },
@@ -56,7 +56,9 @@ export function projectCombatStats(
   const deltaStats: Record<string, DeltaStat> = {}
   for (const definition of battleStatDefinitions) {
     if (!Number.isFinite(combat[definition.engineStat])) continue
-    const value = finalValue(definition, combat[definition.engineStat])
+    // Conditional CRIT boosts live in separate engine fields; include them in the displayed total and delta.
+    const boost = definition.boostStat ? combat[definition.boostStat] ?? 0 : 0
+    const value = finalValue(definition, combat[definition.engineStat] + boost)
     const base = definition.flat && Number.isFinite(bases[definition.type]) ? bases[definition.type] : null
     const projected = row(definition, value, base, asset)
     combatStats[definition.type] = projected
@@ -73,10 +75,11 @@ export function projectCombatStats(
 export function projectPrimaryActionStats(primary: any, element: string, asset: (path: string) => string) {
   const result: Record<string, BattleStat> = {}
   if (!primary) return result
+  // Fribbels displays generic (action + hit) and elemental bonuses together.
   const entries = [
     ['CriticalChance', primary.sourceEntityCR], ['CriticalDamage', primary.sourceEntityCD],
     [{ Physical: 'PhysicalAddedRatio', Fire: 'FireAddedRatio', Ice: 'IceAddedRatio', Lightning: 'ThunderAddedRatio',
-      Wind: 'WindAddedRatio', Quantum: 'QuantumAddedRatio', Imaginary: 'ImaginaryAddedRatio' }[element], primary.sourceEntityElementDmgBoost],
+      Wind: 'WindAddedRatio', Quantum: 'QuantumAddedRatio', Imaginary: 'ImaginaryAddedRatio' }[element], primary.sourceEntityElementDmgBoost + primary.BOOST],
   ]
   for (const [type, value] of entries) {
     const definition = battleStatDefinitions.find(d => d.type === type)
