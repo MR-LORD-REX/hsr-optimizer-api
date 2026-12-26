@@ -89,6 +89,12 @@ Render reads root `.gitmodules` and clones the optimizer source, but may remove 
 
 Two Uvicorn workers with two Node workers each start four Node processes. The 256 MB heap cap applies to each Node heap. Measure total memory use and latency before scaling. See [environment settings](src/.env.example) and [Render's Docker docs](https://render.com/docs/docker).
 
+## SDK documentation on GitHub Pages
+
+The [documentation workflow](.github/workflows/docs.yml) builds the [SDK documentation](https://mr-lord-rex.github.io/hsr-optimizer-api/) with MkDocs and deploys it on changes to `docs/`, `mkdocs.yml`, `pyproject.toml` or the workflow on `main`.
+
+In **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source. To publish manually, open **Actions → Deploy SDK documentation → Run workflow** and select `main`.
+
 ## Tagged releases
 
 The [publish workflow](.github/workflows/publish.yml) creates a GitHub Release when you push a tag that matches the component version in the tagged commit.

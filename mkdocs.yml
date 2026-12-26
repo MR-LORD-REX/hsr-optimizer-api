@@ -1,4 +1,5 @@
 site_name: HSR Optimizer SDK
+site_url: !ENV PAGES_SITE_URL
 site_description: Benchmark Honkai Star Rail builds with hoyo-py and the Fribbels optimizer API.
 repo_url: https://github.com/MR-LORD-REX/hsr-optimizer-api
 repo_name: MR-LORD-REX/hsr-optimizer-api
