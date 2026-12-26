@@ -11,6 +11,7 @@ Pass a [hoyo-py](https://mr-lord-rex.github.io/hoyo-py/) character to the Fribbe
 from hsr_opt import BenchmarkResponse, CharacterInput, Client
 
 
+
 async def score_build(character: CharacterInput) -> BenchmarkResponse:
     async with Client() as client:
         return await client.benchmark(character)
