@@ -14,8 +14,6 @@ RUN set -eu; \
     HSR_ENGINE_REVISION="${engine_revision}" npm --prefix src run build
 
 FROM ${PYTHON_IMAGE} AS python-builder
-RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates \
-    && rm -rf /var/lib/apt/lists/*
 WORKDIR /build
 COPY src/pyproject.toml src/pyproject.toml
 COPY src/api src/api

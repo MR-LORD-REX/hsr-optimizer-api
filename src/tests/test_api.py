@@ -40,6 +40,34 @@ def test_health_swagger_and_catalog_contracts():
         assert client.get("/api/availablePaths").json()["paths"][0]["id"] == "Hunt"
 
 
+def test_capabilities_report_the_versions_used_for_character_validation():
+    import hoyo
+    from api import __version__
+
+    class MetadataPool(Pool):
+        def __init__(self, settings):
+            super().__init__(settings)
+            self.capabilities = {
+                "engineRevision": "test", "dataVersion": "test", "assumptionsVersion": "test",
+                "sourceSchemas": {"enka": [1], "hoyolab": [1]},
+                "scoringModes": ["dps"], "teamModes": ["default", "configured"],
+                "normalizationPolicies": ["fribbels_max"],
+            }
+
+    with TestClient(create_app(Settings(), MetadataPool)) as client:
+        capabilities = client.get("/api/capabilities").json()
+        schema = client.get("/openapi.json").json()
+        assert capabilities["apiVersion"] == schema["info"]["version"] == __version__
+        envelope = schema["components"]["schemas"]["FetchCharacterEnvelope"]
+        assert capabilities["supportedHoyoPyVersion"] == envelope["x-hoyo-py-version"] == hoyo.__version__
+        assert capabilities["sourceSchemas"] == {"enka": [1], "hoyolab": [1]}
+        assert "apiVersion" not in client.app.state.pool.capabilities
+
+        # SDK consumers also rely on the versioned contract shipped in the repository.
+        contract = Path(__file__).resolve().parents[1] / "contracts/api.openapi.json"
+        assert schema == json.loads(contract.read_bytes()), "Regenerate the API schema per src/README.md."
+
+
 def test_invalid_query_and_duplicate_keys_rejected():
     with TestClient(create_app(Settings(), Pool)) as client:
         assert client.get("/api/availablePaths?unexpected=true").status_code == 422

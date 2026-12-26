@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from collections import Counter
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Self
 from pydantic import Field, field_validator, model_validator
 from .common import ApiModel, EngineId, RelicSetState
 
@@ -22,7 +22,7 @@ class ConfiguredTeammate(ApiModel):
 
     @field_validator("characterId", "lightCone", "relicSetId", "ornamentSetId", mode="before")
     @classmethod
-    def stringify_ids(cls, value):
+    def stringify_ids(cls, value: object) -> object:
         if isinstance(value, int) and not isinstance(value, bool):
             return str(value)
         return value
@@ -61,7 +61,7 @@ class EffectiveTeammate(ApiModel):
     buffsSource: Literal["preset"] = "preset"
 
     @model_validator(mode="after")
-    def ensure_selected_sets_match_effects(self):
+    def ensure_selected_sets_match_effects(self) -> Self:
         selected = []
         for field, pieces in ((self.selectedRelicsSet, 4), (self.selectedPlanarSet, 2)):
             if field is None:

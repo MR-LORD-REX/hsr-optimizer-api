@@ -1,7 +1,7 @@
 """POST /api/benchmark result, score, relic, and main-configuration models."""
 from __future__ import annotations
 
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Self
 from pydantic import Field, model_validator
 from ..common import ApiModel, Issue
 from ..stats import StatValue, DeltaStatValue
@@ -22,7 +22,7 @@ class BreakpointStatus(ApiModel):
     failures: list[BreakpointFailure]
 
     @model_validator(mode="after")
-    def ensure_consistent_hard_status(self):
+    def ensure_consistent_hard_status(self) -> Self:
         has_hard_failure = any(failure.severity == "hard" for failure in self.failures)
         if self.hardPassed == has_hard_failure:
             raise ValueError("hardPassed must agree with the reported hard breakpoint failures.")
@@ -47,7 +47,7 @@ class BenchmarkValues(ApiModel):
     unavailableReason: str | None = None
 
     @model_validator(mode="after")
-    def ensure_public_score_consistency(self):
+    def ensure_public_score_consistency(self) -> Self:
         has_zero_failure = any(failure.penaltyEffect == "zeroOutput" for failure in self.breakpointStatus.failures)
         has_scaled_failure = any(failure.penaltyEffect == "scaled" for failure in self.breakpointStatus.failures)
         if self.benchmarkValue <= self.baselineValue and self.eligibility != "notScoreable":
@@ -78,7 +78,7 @@ class RelicScore(ApiModel):
     mainStatCorrect: bool | None
 
     @model_validator(mode="after")
-    def ensure_position_consistency(self):
+    def ensure_position_consistency(self) -> Self:
         slots = ("head", "hands", "body", "feet", "planarSphere", "linkRope")
         if slots[self.type - 1] != self.slot:
             raise ValueError("Relic type must identify the same position as slot.")
@@ -110,7 +110,7 @@ class MainCharacterChanges(ApiModel):
     supportedAffinitiveEidolonIds: list[str]
 
     @model_validator(mode="after")
-    def ensure_changes_match_configurations(self):
+    def ensure_changes_match_configurations(self) -> Self:
         actual = [field for field in ("eidolon", "lightConeId", "superimposition")
                   if getattr(self.original, field) != getattr(self.effective, field)]
         if self.changedFields != actual:
@@ -157,7 +157,7 @@ class BenchmarkResponse(ApiModel):
     damageDistribution: list[DamageStep]
 
     @model_validator(mode="after")
-    def ensure_stat_identity_and_delta_subset(self):
+    def ensure_stat_identity_and_delta_subset(self) -> Self:
         for stats in (self.combatStats, self.deltaStats, self.primaryActionStats):
             if any(key != stat.type for key, stat in stats.items()):
                 raise ValueError("Stat dictionary keys must match each stat's type.")

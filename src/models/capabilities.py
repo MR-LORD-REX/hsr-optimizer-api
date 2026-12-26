@@ -2,11 +2,14 @@
 from __future__ import annotations
 
 from typing import Literal
+from pydantic import Field
 from .common import ApiModel
 
 
 class CapabilitiesResponse(ApiModel):
     schemaVersion: Literal[1] = 1
+    apiVersion: str = Field(description="HTTP API release, also exposed in OpenAPI info.version.")
+    supportedHoyoPyVersion: str = Field(description="hoyo-py release providing the server's character validation models.")
     engineRevision: str
     dataVersion: str
     assumptionsVersion: str

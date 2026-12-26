@@ -1,7 +1,8 @@
 """POST /api/benchmark request and source-envelope models."""
 from __future__ import annotations
 
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Self
+from hoyo import __version__ as HOYO_PY_VERSION
 from hoyo.core.models import ResponseMeta
 from hoyo.games.hsr.models.character import Character
 from pydantic import BaseModel, ConfigDict, Field, JsonValue, field_validator, model_validator
@@ -15,7 +16,11 @@ class FetchCharacterEnvelope(BaseModel):
     Player fields are retained for envelope compatibility and never sent to the engine.
     Extra envelope fields permit Enka ttl/region/scope and future non-build metadata.
     """
-    model_config = ConfigDict(extra="allow", hide_input_in_errors=True)
+    model_config = ConfigDict(
+        extra="allow",
+        hide_input_in_errors=True,
+        json_schema_extra={"x-hoyo-py-version": HOYO_PY_VERSION},
+    )
     meta: ResponseMeta
     uid: str
     player: dict[str, JsonValue]
@@ -23,7 +28,7 @@ class FetchCharacterEnvelope(BaseModel):
 
     @model_validator(mode="before")
     @classmethod
-    def bound_build_collections(cls, value):
+    def bound_build_collections(cls, value: object) -> object:
         """Bound error amplification before parsing the SDK's retained native fields.
 
         The SDK permits arbitrary provider additions. These generous bounds apply
@@ -33,7 +38,7 @@ class FetchCharacterEnvelope(BaseModel):
             return value
         character = value["character"]
 
-        def bound(mapping, fields, maximum):
+        def bound(mapping: dict[str, object], fields: tuple[str, ...], maximum: int) -> None:
             for field in fields:
                 entries = mapping.get(field)
                 if isinstance(entries, (list, dict)) and len(entries) > maximum:
@@ -73,13 +78,13 @@ class CustomMain(ApiModel):
 
     @field_validator("lightcone", mode="before")
     @classmethod
-    def stringify_id(cls, value):
+    def stringify_id(cls, value: object) -> object:
         if isinstance(value, int) and not isinstance(value, bool):
             return str(value)
         return value
 
     @model_validator(mode="after")
-    def ensure_unequipped_rank(self):
+    def ensure_unequipped_rank(self) -> Self:
         if self.lightcone is None and self.superimposition != 1:
             raise ValueError("An unequipped light cone requires superimposition=1.")
         return self

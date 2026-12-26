@@ -17,7 +17,7 @@ from fastapi.responses import JSONResponse
 from fastapi.security import APIKeyHeader
 from pydantic import ValidationError
 
-from models.benchmark.request import BenchmarkRequest
+from models.benchmark.request import BenchmarkRequest, HOYO_PY_VERSION
 from models.benchmark.response import BenchmarkResponse
 from models.available_characters import CharacterCatalogResponse
 from models.available_lightcones import LightConeCatalogResponse
@@ -30,6 +30,7 @@ from models.capabilities import CapabilitiesResponse
 from models.health import HealthResponse
 from models.errors import ErrorResponse
 from models.common import ScoringMode
+from . import __version__
 from .validation import ContractError, validate_query, validate_request
 from .cache import ResultCache
 from .settings import Settings
@@ -112,7 +113,7 @@ def create_app(settings: Settings | None = None, pool_factory=make_worker_pool) 
             await application.state.pool.close()
 
     errors = {status: {"model": ErrorResponse} for status in (401, 413, 422, 500, 503, 504)}
-    application = FastAPI(title="HSR Optimizer API", version="1.0.0", lifespan=lifespan, responses=errors,
+    application = FastAPI(title="HSR Optimizer API", version=__version__, lifespan=lifespan, responses=errors,
         description="Benchmark an independently fetched hoyo-py build using Fribbels. Teammates use preset buffs and selected sets. Character and light-cone levels and traces follow Fribbels max-level normalization.")
     application.add_middleware(BodyLimitMiddleware, limit=settings.max_body_bytes)
     if settings.cors_origins:
@@ -212,7 +213,11 @@ def create_app(settings: Settings | None = None, pool_factory=make_worker_pool) 
 
     @application.get("/api/capabilities", response_model=CapabilitiesResponse, tags=["metadata"], dependencies=[Depends(authorize), Depends(query_guard(set()))])
     async def capabilities(request: Request):
-        return request.app.state.pool.capabilities
+        return {
+            **request.app.state.pool.capabilities,
+            "apiVersion": request.app.version,
+            "supportedHoyoPyVersion": HOYO_PY_VERSION,
+        }
 
     @application.get("/health/live", response_model=HealthResponse, tags=["health"], dependencies=[Depends(query_guard(set()))])
     async def live():

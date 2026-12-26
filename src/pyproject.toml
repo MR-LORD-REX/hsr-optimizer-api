@@ -4,14 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hsr-optimizer-api"
-version = "1.0.0"
+dynamic = ["version"]
 description = "FastAPI contracts and isolated Fribbels benchmark workers"
 requires-python = ">=3.12"
 dependencies = [
   "fastapi==0.116.1",
   "uvicorn[standard]==0.35.0",
   "pydantic==2.11.7",
-  "hoyo-py @ git+https://github.com/MR-LORD-REX/hoyo-py.git@b9a043c1acffe0d0086702e6f852afa6676fc2ea",
+  "hoyo-py==0.1.0b2",
 ]
 
 [project.optional-dependencies]
@@ -19,6 +19,9 @@ test = ["pytest>=8,<9", "pytest-asyncio>=0.24,<2", "httpx>=0.28,<0.29"]
 
 [project.scripts]
 hsr-optimizer-api = "api.serve:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "api.__version__"}
 
 [tool.setuptools.packages.find]
 where = ["."]

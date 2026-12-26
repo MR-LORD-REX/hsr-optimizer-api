@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+from typing import Self
 from pydantic import model_validator
 from .common import ApiModel, EngineId
 
@@ -23,7 +24,7 @@ class StatValue(ApiModel):
     formatted_value: str
 
     @model_validator(mode="after")
-    def ensure_stat_components(self):
+    def ensure_stat_components(self) -> Self:
         if self.base_value is not None and self.added_value is not None:
             if not math.isclose(self.base_value + self.added_value, self.value, rel_tol=1e-8, abs_tol=1e-6):
                 raise ValueError("base_value plus added_value must equal the stat value.")
@@ -40,7 +41,7 @@ class DeltaStatValue(StatValue):
     delta_value: float
 
     @model_validator(mode="after")
-    def ensure_changed_stat(self):
+    def ensure_changed_stat(self) -> Self:
         if self.delta_value == 0:
             raise ValueError("deltaStats must omit unchanged stats.")
         return self

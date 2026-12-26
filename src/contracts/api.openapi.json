@@ -3,7 +3,7 @@
   "info": {
     "title": "HSR Optimizer API",
     "description": "Benchmark an independently fetched hoyo-py build using Fribbels. Teammates use preset buffs and selected sets. Character and light-cone levels and traces follow Fribbels max-level normalization.",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "paths": {
     "/api/benchmark": {
@@ -1556,6 +1556,16 @@
             "title": "Schemaversion",
             "default": 1
           },
+          "apiVersion": {
+            "type": "string",
+            "title": "Apiversion",
+            "description": "HTTP API release, also exposed in OpenAPI info.version."
+          },
+          "supportedHoyoPyVersion": {
+            "type": "string",
+            "title": "Supportedhoyopyversion",
+            "description": "hoyo-py release providing the server's character validation models."
+          },
           "engineRevision": {
             "type": "string",
             "title": "Enginerevision"
@@ -1650,6 +1660,8 @@
         "additionalProperties": false,
         "type": "object",
         "required": [
+          "apiVersion",
+          "supportedHoyoPyVersion",
           "engineRevision",
           "dataVersion",
           "assumptionsVersion",
@@ -2898,7 +2910,8 @@
           "character"
         ],
         "title": "FetchCharacterEnvelope",
-        "description": "Whole fetch_character().model_dump(mode='json'), for either provider.\n\nPlayer fields are retained for envelope compatibility and never sent to the engine.\nExtra envelope fields permit Enka ttl/region/scope and future non-build metadata."
+        "description": "Whole fetch_character().model_dump(mode='json'), for either provider.\n\nPlayer fields are retained for envelope compatibility and never sent to the engine.\nExtra envelope fields permit Enka ttl/region/scope and future non-build metadata.",
+        "x-hoyo-py-version": "0.1.0b2"
       },
       "HealthResponse": {
         "properties": {
