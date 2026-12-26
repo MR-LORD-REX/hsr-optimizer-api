@@ -4,7 +4,13 @@ node_modules/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 *.egg-info/
+/build/
+/src/build/
+/dist/
+/site/
 .env
 src/worker/dist/
 src/worker/.vite/
@@ -12,6 +18,7 @@ src/research/.vite*/
 
 *.md
 !README.md
+!docs/**/*.md
 
 extra/
 src/http/

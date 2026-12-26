@@ -1,0 +1,4 @@
+include example.py mkdocs.yml
+include src/contracts/api.openapi.json
+recursive-include docs *.md
+recursive-include sdk/tests *.py

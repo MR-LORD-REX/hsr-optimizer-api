@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hsr-opt"
+dynamic = ["version"]
+description = "Async Python SDK for the Fribbels HSR Optimizer API"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "hoyo-py>=0.1.0b2",
+  "httpx>=0.28,<1",
+  "packaging>=23",
+  "pydantic>=2.11,<3",
+]
+classifiers = [
+  "Framework :: AsyncIO",
+  "Programming Language :: Python :: 3",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Repository = "https://github.com/MR-LORD-REX/hsr-optimizer-api"
+Issues = "https://github.com/MR-LORD-REX/hsr-optimizer-api/issues"
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "pytest-asyncio>=0.24,<2", "build>=1.2"]
+docs = ["mkdocs>=1.6,<2", "mkdocs-material>=9.6,<10"]
+
+# Ship the API's Pydantic contracts under the SDK namespace. No FastAPI,
+# Node worker, or top-level 'models' package is needed by consumers.
+[tool.setuptools]
+packages = ["hsr_opt", "hsr_opt.models", "hsr_opt.models.benchmark"]
+package-dir = { hsr_opt = "sdk/src/hsr_opt", "hsr_opt.models" = "src/models" }
+
+[tool.setuptools.dynamic]
+version = {attr = "hsr_opt.version.__version__"}
+
+[tool.setuptools.package-data]
+hsr_opt = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["sdk/tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
