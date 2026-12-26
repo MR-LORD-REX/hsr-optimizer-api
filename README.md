@@ -89,6 +89,19 @@ Render reads root `.gitmodules` and clones the optimizer source, but may remove 
 
 Two Uvicorn workers with two Node workers each start four Node processes. The 256 MB heap cap applies to each Node heap. Measure total memory use and latency before scaling. See [environment settings](src/.env.example) and [Render's Docker docs](https://render.com/docs/docker).
 
+## Tagged releases
+
+The [publish workflow](.github/workflows/publish.yml) creates a GitHub Release when you push a tag that matches the component version in the tagged commit.
+
+| Tag example | Version file | Release assets |
+| --- | --- | --- |
+| `sdk-v0.1.0` | [SDK version](sdk/src/hsr_opt/version.py) | Python wheel and source distribution |
+| `api-v1.1.0` | [API version](src/api/__init__.py) | Server archive with the compiled Fribbels worker and separate OpenAPI schema |
+
+Both releases include `SHA256SUMS`. Use numeric `major.minor.patch` versions and push each tag separately. The workflow only publishes GitHub Releases. PyPI and Render remain separate.
+
+To run an API release, extract the attached `hsr-optimizer-api-vX.Y.Z.tar.gz` and open the extracted directory. With Python 3.12 and Node 26 installed, run `python -m pip install -e ./src` followed by `hsr-optimizer-api`. The automatically generated GitHub source archives omit the compiled worker.
+
 ## Verify
 
 From the repository root, use an activated Python environment to run the offline SDK tests and build the docs.

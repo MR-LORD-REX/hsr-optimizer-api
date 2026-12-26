@@ -1,0 +1,125 @@
+name: Publish GitHub release
+run-name: Release ${{ github.ref_name }}
+
+on:
+  push:
+    tags:
+      - 'sdk-v[0-9]+.[0-9]+.[0-9]+'
+      - 'api-v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: ${{ !github.event.deleted }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: ${{ startsWith(github.ref_name, 'api-v') }}
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Verify the tag against the component version
+        run: |
+          python - <<'PY'
+          import os
+          import runpy
+
+          tag = os.environ["GITHUB_REF_NAME"]
+          component = tag.split("-", 1)[0]
+          files = {"sdk": "sdk/src/hsr_opt/version.py", "api": "src/api/__init__.py"}
+          version = runpy.run_path(files[component])["__version__"]
+          expected = f"{component}-v{version}"
+          if tag != expected:
+              raise SystemExit(f"Tag {tag} does not match {files[component]}. Expected {expected}.")
+          PY
+
+      - name: Build and test the SDK wheel and documentation
+        if: startsWith(github.ref_name, 'sdk-v')
+        run: |
+          python -m pip install build
+          python -m build --outdir release .
+          python -m pip install "release/hsr_opt-${GITHUB_REF_NAME#sdk-v}-py3-none-any.whl[test,docs]"
+          python -m pytest -q sdk/tests
+          python -m mkdocs build --strict
+
+      - name: Set up Node for the API worker
+        if: startsWith(github.ref_name, 'api-v')
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+
+      - name: Build the API bundle with the pinned Fribbels worker
+        if: startsWith(github.ref_name, 'api-v')
+        shell: bash
+        run: |
+          revision=$(node src/deploy/engine_revision.mjs)
+          npm --prefix hsr-optimizer ci --include=dev --no-audit --no-fund
+          npm --prefix src ci --no-audit --no-fund
+          HSR_ENGINE_REVISION="$revision" npm --prefix src run build
+          test -s src/worker/dist/main.mjs
+
+          bundle="hsr-optimizer-${GITHUB_REF_NAME}"
+          mkdir -p release "$bundle/src/worker"
+          git archive HEAD src/api src/models src/contracts src/pyproject.toml \
+            src/.env.example src/deploy/engine-pin.json | tar -x -C "$bundle"
+          cp -R src/worker/dist "$bundle/src/worker/"
+          cp hsr-optimizer/LICENSE.md "$bundle/FRIBBELS-LICENSE.md"
+          cp src/contracts/api.openapi.json release/
+          tar -czf "release/$bundle.tar.gz" "$bundle"
+
+          # Test the bundled worker using synthetic builds. Profile captures are local only.
+          python -m pip install -e "./$bundle/src[test]" .
+          python -m pytest -q -c src/pyproject.toml src/tests \
+            --ignore=src/tests/test_response_consistency.py -k "not test_http_disconnect"
+          python -m pytest -q sdk/tests/integration.py
+
+      - name: Generate checksums
+        working-directory: release
+        run: sha256sum ./* > SHA256SUMS
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: release/
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: release
+
+      - name: Create the GitHub release and attach the verified files
+        working-directory: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum --check SHA256SUMS
+          if [[ "$GITHUB_REF_NAME" == sdk-v* ]]; then
+            title="HSR Optimizer Python SDK ${GITHUB_REF_NAME#sdk-}"
+            notes="Install the wheel with Python 3.11 or later. [SDK guide]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_REF_NAME/docs)"
+          else
+            title="HSR Optimizer API ${GITHUB_REF_NAME#api-}"
+            notes='Extract the API bundle and enter its directory. With Python 3.12 and Node 26, run `python -m pip install -e ./src` and then `hsr-optimizer-api`. The compiled Fribbels worker is included.'
+          fi
+          gh release create "$GITHUB_REF_NAME" ./* --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --title "$title" --notes "$notes" --generate-notes
