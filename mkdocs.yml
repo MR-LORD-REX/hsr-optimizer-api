@@ -1,0 +1,64 @@
+site_name: HSR Optimizer SDK
+site_description: Benchmark Honkai Star Rail builds with hoyo-py and the Fribbels optimizer API.
+repo_url: https://github.com/MR-LORD-REX/hsr-optimizer-api
+repo_name: MR-LORD-REX/hsr-optimizer-api
+edit_uri: edit/main/docs/
+strict: true
+
+theme:
+  name: material
+  language: en
+  icon:
+    logo: material/chart-bell-curve
+    repo: fontawesome/brands/github
+  font: false
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: deep purple
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - content.code.copy
+    - navigation.footer
+    - navigation.sections
+    - navigation.top
+    - search.highlight
+    - search.suggest
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+
+nav:
+  - Overview: index.md
+  - Getting started:
+      - Installation: getting-started/installation.md
+      - Basic usage: getting-started/basic-usage.md
+  - Guides:
+      - Advanced usage: guides/advanced-usage.md
+      - Versions and errors: guides/versions-and-errors.md
+  - Reference:
+      - SDK methods and API paths: reference/methods.md
+      - Request models: reference/request-models.md
+      - Output models: reference/output-models.md
