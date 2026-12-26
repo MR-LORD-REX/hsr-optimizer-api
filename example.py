@@ -6,6 +6,7 @@ from hoyo import Hoyo
 from hsr_opt import Client
 
 
+
 async def main() -> None:
     # Use a public showcase UID and an equipped character from that showcase.
     async with Hoyo.EnkaHSR() as enka:
