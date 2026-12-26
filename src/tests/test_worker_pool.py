@@ -103,3 +103,20 @@ async def test_thread_bridge_propagates_cancellation_and_closes_processes():
         await pool.close()
     assert not pool.thread.is_alive()
     assert pool.loop.is_closed()
+
+
+@pytest.mark.asyncio
+async def test_worker_gets_windows_systemroot_without_api_credentials(monkeypatch):
+    monkeypatch.setenv("SYSTEMROOT", "test-windows-root")
+    monkeypatch.setenv("HSR_API_KEY", "test-only")
+    captured = {}
+
+    async def capture_launch(*args, **kwargs):
+        captured.update(kwargs["env"])
+        raise OSError("No process needed for this check.")
+
+    monkeypatch.setattr(asyncio, "create_subprocess_exec", capture_launch)
+    with pytest.raises(OSError):
+        await WorkerPool(settings())._spawn()
+    assert captured["SYSTEMROOT"] == "test-windows-root"
+    assert "HSR_API_KEY" not in captured

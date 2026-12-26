@@ -77,7 +77,8 @@ class WorkerPool:
 
     async def _spawn(self) -> Worker:
         # Worker has no use for API keys, HoYoLAB cookies or the caller's environment secrets.
-        allowed = {"PATH", "Path", "SystemRoot", "WINDIR", "TEMP", "TMP", "HOME", "USERPROFILE", "HSR_ASSET_BASE_URL", "HSR_ENGINE_REVISION"}
+        # Python uppercases Windows environment keys. Node 26 needs SYSTEMROOT at startup.
+        allowed = {"PATH", "Path", "SystemRoot", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "HOME", "USERPROFILE", "HSR_ASSET_BASE_URL", "HSR_ENGINE_REVISION"}
         environment = {key: value for key, value in os.environ.items() if key in allowed}
         process = await asyncio.create_subprocess_exec(*self.settings.command, cwd=SRC.parent, env=environment,
             stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE, limit=8388608)
