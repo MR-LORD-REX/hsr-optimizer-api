@@ -2525,7 +2525,7 @@
           "delta_value"
         ],
         "title": "DeltaStatValue",
-        "description": "Changed battle stat plus its signed change from the effective native build.\n\nvalue is the battle total; delta_value is battle minus out-of-combat value.\nThe reference uses effective customMain overrides and Fribbels normalization,\nnot rounded source totals or the pre-override character."
+        "description": "Every changed combat stat carries its nonzero added_value as delta_value."
       },
       "EffectiveSetEffect": {
         "properties": {
@@ -4384,7 +4384,7 @@
           "formatted_value"
         ],
         "title": "StatValue",
-        "description": "A battle stat using the same property keys and display shape as hoyo-py.\n\nPercentages remain ratios. base_value is the engine's native base component,\nwhile added_value contains equipment and combat additions. A source/entity\nwhose decomposition is unavailable must use null rather than invent a base."
+        "description": "A battle stat using the same property keys and display shape as hoyo-py.\n\nIn combatStats, base_value is the provider's pre-combat total. Fribbels\nsupplies missing totals and recalculates all totals when the light cone\nor superimposition changes. added_value is the signed change, or zero.\nvalue and formatted_value give the simulated total. Percentages use ratios.\nIn primaryActionStats, base_value and added_value are null."
       },
       "StatsResponse": {
         "properties": {

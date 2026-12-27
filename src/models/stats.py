@@ -10,9 +10,11 @@ from .common import ApiModel, EngineId
 class StatValue(ApiModel):
     """A battle stat using the same property keys and display shape as hoyo-py.
 
-    Percentages remain ratios. base_value is the engine's native base component,
-    while added_value contains equipment and combat additions. A source/entity
-    whose decomposition is unavailable must use null rather than invent a base.
+    In combatStats, base_value is the provider's pre-combat total. Fribbels
+    supplies missing totals and recalculates all totals when the light cone
+    or superimposition changes. added_value is the signed change, or zero.
+    value and formatted_value give the simulated total. Percentages use ratios.
+    In primaryActionStats, base_value and added_value are null.
     """
     type: EngineId
     base_value: float | None
@@ -32,12 +34,7 @@ class StatValue(ApiModel):
 
 
 class DeltaStatValue(StatValue):
-    """Changed battle stat plus its signed change from the effective native build.
-
-    value is the battle total; delta_value is battle minus out-of-combat value.
-    The reference uses effective customMain overrides and Fribbels normalization,
-    not rounded source totals or the pre-override character.
-    """
+    """Every changed combat stat carries its nonzero added_value as delta_value."""
     delta_value: float
 
     @model_validator(mode="after")

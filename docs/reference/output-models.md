@@ -26,8 +26,8 @@ def summarize(result: BenchmarkResponse) -> None:
 | `mainCharacterUsed` | `MainCharacterUsed` | Effective character ID, icon, eidolon, light cone ID, light cone icon and superimposition. |
 | `mainCharacterChanges` | `MainCharacterChanges` | Compare `original` and `effective` configurations, `applied`, `changedFields`, and unlocked versus supported affinity IDs. |
 | `teamMode`, `teamUsed` | `"default"` or `"configured"`, list of `EffectiveTeammate` | Show the actual preset teammates and their equipment effects. |
-| `combatStats` | Dictionary of `StatValue` | Main character's battle stats at the default-action snapshot. |
-| `deltaStats` | Dictionary of `DeltaStatValue` | Changed combat stats with signed differences from the effective out-of-combat build. |
+| `combatStats` | Dictionary of `StatValue` | Main character's pre-combat totals, signed changes and simulated totals. |
+| `deltaStats` | Dictionary of `DeltaStatValue` | Every combat row with a nonzero `added_value`, including decreases. |
 | `primaryActionStats` | Dictionary of `StatValue` | Stats for the specific action and acting entity identified by `primaryActionId` and `primaryEntityId`. |
 | `relicScores` | List of `RelicScore` | One item per equipped position. |
 | `comboDamage`, `damageDistribution` | Optional number and list of `DamageStep` | See the rotation total where available and each action's contribution. |
@@ -54,7 +54,13 @@ The reference values are `baselineValue`, `benchmarkValue` and `perfectionValue`
 
 ## Stats, relics and action details
 
-Stat dictionaries use hoyo-py keys such as `Speed`, `MaxHP` and `CriticalChance`. Each `StatValue` contains `type`, `name`, `icon`, `value`, `is_percentage`, `formatted_value` and nullable `base_value` and `added_value`. Percentage stats are ratios, so 0.25 represents 25%. A `DeltaStatValue` adds `delta_value` in the same units. Use `formatted_value` for the displayed total.
+For a character card, read `combatStats` by hoyo-py keys such as `Speed`, `MaxHP` and `CriticalChance`. Display `formatted_value` as the headline and highlight it when `added_value != 0`. Use `name` and `icon` for the label.
+
+- `base_value` is the Enka or HoYoLAB total, including equipment. Fribbels supplies any missing totals. Changing the main character's light cone or superimposition switches all bases to the recalculated Fribbels build. An eidolon-only override keeps provider totals.
+- `added_value` is `value - base_value`. Each changed row also appears in `deltaStats` with the same amount in `delta_value`. Rounded HoYoLAB inputs can contribute to this difference.
+- `value` is the simulated total. When `is_percentage` is true, the numeric fields use ratios. For example, a base of 0.25 and a change of 0.10 give a total of 0.35, displayed as 35.0%.
+
+The main character's CRIT and matching elemental damage include boosts from their primary damage hit. Other totals use the final default action. When a memosprite performs the primary hit, its values appear in `primaryActionStats`. Primary action rows have null `base_value` and `added_value`.
 
 A `RelicScore` exposes `type` (1–6), `slot`, `itemId`, `setId`, `icon`, `scorePercent`, `grade` and `mainStatCorrect`. Join by slot type to match the original character without relying on list order.
 
