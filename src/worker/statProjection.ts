@@ -1,6 +1,6 @@
-import { Stats } from '../../hsr-optimizer/src/lib/constants/constants'
+import { type ElementName, ElementToDamage, Stats, type StatsValues } from '../../hsr-optimizer/src/lib/constants/constants'
 
-type StatDefinition = { type: string, engineStat: string, name: string, icon: string, flat?: boolean, boostStat?: string }
+type StatDefinition = { type: string, engineStat: StatsValues, name: string, icon: string, flat?: boolean, boostStat?: string }
 
 // These are the final character-stat keys emitted by hoyo-py. Relic percentage
 // inputs remain separate from final totals; the engine's action-level HP_P etc.
@@ -48,26 +48,33 @@ function row(definition: StatDefinition, value: number, base: number | null, ass
   }
 }
 
-export function projectCombatStats(
-  combat: Record<string, number>, basic: Record<string, number>, context: any, asset: (path: string) => string,
-) {
-  const bases: Record<string, number> = { MaxHP: context.baseHP, Attack: context.baseATK, Defence: context.baseDEF, Speed: context.baseSPD }
+type CombatStatInputs = {
+  combat: Record<string, number>
+  basic: Record<StatsValues, number>
+  supplied?: Record<string, { value: number }>
+  element: ElementName
+  mainHitStats?: Record<string, BattleStat>
+}
+
+export function projectCombatStats(inputs: CombatStatInputs, asset: (path: string) => string) {
+  const { combat, basic, supplied, element, mainHitStats } = inputs
   const combatStats: Record<string, BattleStat> = {}
   const deltaStats: Record<string, DeltaStat> = {}
   for (const definition of battleStatDefinitions) {
-    if (!Number.isFinite(combat[definition.engineStat])) continue
-    // Conditional CRIT boosts live in separate engine fields; include them in the displayed total and delta.
-    const boost = definition.boostStat ? combat[definition.boostStat] ?? 0 : 0
-    const value = finalValue(definition, combat[definition.engineStat] + boost)
-    const base = definition.flat && Number.isFinite(bases[definition.type]) ? bases[definition.type] : null
+    const { type, engineStat } = definition
+    const equipped = finalValue(definition, basic[engineStat])
+    const base = supplied?.[type]?.value ?? equipped
+    // Resolved hit totals already include conditional CRIT and generic damage boosts.
+    const boostStat = engineStat === ElementToDamage[element] ? 'BOOST' : definition.boostStat
+    const boost = boostStat ? combat[boostStat] ?? 0 : 0
+    const resolved = mainHitStats?.[type]?.value ?? finalValue(definition, combat[engineStat] + boost)
+    if (!Number.isFinite(base) || !Number.isFinite(resolved)) throw new Error(`Invalid combat stat: ${type}`)
+    // Avoid highlighting Float32 conversion noise when the simulation left a stat alone.
+    const tolerance = definition.flat ? Math.max(1e-4, Math.abs(base) * 1e-7) : 1e-7
+    const value = resolved === equipped && Math.abs(resolved - base) <= tolerance ? base : resolved
     const projected = row(definition, value, base, asset)
-    combatStats[definition.type] = projected
-    const before = finalValue(definition, basic[definition.engineStat])
-    const delta = value - before
-    // Native basic stats use Float32, while resolved combat stats use Float64.
-    // Suppress representational noise rather than fabricating a battle buff.
-    const tolerance = definition.flat ? Math.max(1e-4, Math.abs(before) * 1e-7) : 1e-7
-    if (Number.isFinite(before) && Math.abs(delta) > tolerance) deltaStats[definition.type] = { ...projected, delta_value: delta }
+    combatStats[type] = projected
+    if (projected.added_value) deltaStats[type] = { ...projected, delta_value: projected.added_value }
   }
   return { combatStats, deltaStats }
 }

@@ -309,9 +309,21 @@ export async function benchmark(payload: any) {
   const eligibility = !scoreable ? 'notScoreable' : zeroPenalty ? 'failedBreakpoint' : breakpointStatus.failures.length ? 'penalized' : 'eligible'
   const scorePercent = !scoreable ? null : zeroPenalty ? 0 : orchestrator.percent! * 100
   const grade = !scoreable ? null : zeroPenalty ? 'F' : getSimScoreGrade(orchestrator.percent!, false, 6, Boolean(character.form.lightCone))
-  const { combatStats, deltaStats } = projectCombatStats(original.x.toComputedStatsObject(),
-    original.x.c.toBasicStatsObject(), orchestrator.context, asset)
-  const primaryActionStats = projectPrimaryActionStats(original.primaryActionStats, orchestrator.context!.element, asset)
+  const context = orchestrator.context!
+  const primaryAction = context.defaultActions.find(a => a.actionName === context.primaryAbilityKey)
+  const primaryHit = primaryAction?.hits?.[0]
+  const primaryEntityIndex = primaryHit?.sourceEntityIndex ?? 0
+  const primaryEntity = primaryAction?.config.entitiesArray[primaryEntityIndex]
+  const primaryActionStats = projectPrimaryActionStats(original.primaryActionStats, context.element, asset)
+  const lightConeChanged = changes.changedFields.includes('lightConeId') || changes.changedFields.includes('superimposition')
+  const { combatStats, deltaStats } = projectCombatStats({
+    combat: original.x.toComputedStatsObject(),
+    basic: original.x.c.toBasicStatsObject(),
+    supplied: lightConeChanged ? undefined : body.mainCharacter.character.stats,
+    element: context.element,
+    // A memosprite's hit resolves against its own stats.
+    mainHitStats: primaryEntityIndex === 0 && primaryHit?.outputTag === OutputTag.DAMAGE ? primaryActionStats : undefined,
+  }, asset)
   const scorer = new ScoringCache({ metadataResolver: getDefaultScoringMetadata })
   const relicScores = Object.values(Parts).map((part, i) => {
     const r = character.equipped[part]
@@ -335,11 +347,9 @@ export async function benchmark(payload: any) {
     outputCategory: category(step),
     value: step.damage, sharePercent: outputTotals[category(step)] > 0 ? step.damage / outputTotals[category(step)] * 100 : null
   }))
-  const primaryAction = orchestrator.context?.defaultActions.find(a => a.actionName === orchestrator.context?.primaryAbilityKey)
-  const primaryEntityIndex = primaryAction?.hits?.[0]?.sourceEntityIndex ?? 0
-  const primaryEntity = primaryAction?.config.entitiesArray[primaryEntityIndex]
   const assumptions = ['Character and light cone levels are normalized to 80; all traces are maximized by Fribbels.',
-    'combatStats and deltaStats describe the main character at the final default-action snapshot; primaryActionStats describe the identified primary action and source entity.',
+    'Combat changes use supplied totals. Fribbels provides pre-combat totals for missing stats and after a light cone or superimposition change.',
+    'Combat stats use the final default action and include resolved CRIT and elemental damage when the main character performs the primary damage hit.',
     'Teammates use engine preset stats, conditionals and supported set effects.',
     'The benchmark uses the same effective eidolon, light cone, superimposition, affinity and team as the original simulation.',
     'Scores describe the preset rotation and configuration; timing, action advance, energy and stacking frequency are not simulated.']
