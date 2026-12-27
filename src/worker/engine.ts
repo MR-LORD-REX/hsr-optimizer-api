@@ -250,7 +250,7 @@ function projectTeam(team: any[], source: 'default' | 'configured') {
     }
     return {
       characterId: t.characterId, icon: asset(`icon/avatar/${t.characterId}`), eidolon: t.characterEidolon,
-      lightConeId: t.lightCone ?? null, lightConeIcon: t.lightCone ? asset(`icon/light_cone/${t.lightCone}`) : null,
+      lightConeId: t.lightCone ?? null, lightConeIcon: t.lightCone ? asset(`image/light_cone_portrait/${t.lightCone}`) : null,
       superimposition: t.lightCone ? t.lightConeSuperimposition : null, setEffects,
       selectedRelicsSet: selectedSet(t.teamRelicSet), selectedPlanarSet: selectedSet(t.teamOrnamentSet), buffsSource: 'preset'
     }
@@ -364,7 +364,7 @@ export async function benchmark(payload: any) {
     characterId: character.id, teamMode: body.team ? 'configured' : 'default', normalizationPolicy: 'fribbels_max', assumptions, warnings,
     mainCharacterUsed: {
       characterId: character.id, icon: asset(`icon/avatar/${character.id}`), eidolon: changes.effective.eidolon,
-      lightConeId: changes.effective.lightConeId, lightConeIcon: changes.effective.lightConeId ? asset(`icon/light_cone/${changes.effective.lightConeId}`) : null,
+      lightConeId: changes.effective.lightConeId, lightConeIcon: changes.effective.lightConeId ? asset(`image/light_cone_portrait/${changes.effective.lightConeId}`) : null,
       superimposition: changes.effective.superimposition
     }, mainCharacterChanges: changes,
     benchmark: {
@@ -399,7 +399,7 @@ export async function operation(name: string, payload: any = {}) {
     ...version, includeBeta: payload.includeBeta ?? true,
     lightCones: Object.values(meta.lightCones).filter(l => payload.includeBeta !== false || !l.unreleased).map(l => ({
       id: l.id,
-      name: l.name, icon: asset(`icon/light_cone/${l.id}`), rarity: l.rarity, path: paths().find(p => p.id === l.path), unreleased: l.unreleased
+      name: l.name, icon: asset(`image/light_cone_portrait/${l.id}`), rarity: l.rarity, path: paths().find(p => p.id === l.path), unreleased: l.unreleased
     }))
   }
   if (name === 'availablePaths') return { dataVersion: CURRENT_DATA_VERSION, paths: paths() }
