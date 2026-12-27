@@ -250,7 +250,7 @@ function projectTeam(team: any[], source: 'default' | 'configured') {
     }
     return {
       characterId: t.characterId, icon: asset(`icon/avatar/${t.characterId}`), eidolon: t.characterEidolon,
-      lightConeId: t.lightCone ?? null, lightConeIcon: t.lightCone ? asset(`image/light_cone_portrait/${t.lightCone}`) : null,
+      lightConeId: t.lightCone ?? null, lightConeIcon: t.lightCone ? asset(`icon/light_cone/${t.lightCone}`) : null,
       superimposition: t.lightCone ? t.lightConeSuperimposition : null, setEffects,
       selectedRelicsSet: selectedSet(t.teamRelicSet), selectedPlanarSet: selectedSet(t.teamOrnamentSet), buffsSource: 'preset'
     }
