@@ -63,8 +63,8 @@ def result():
         "icon": "speed.webp",
         "is_percentage": False,
         "value": 140,
-        "base_value": 100,
-        "added_value": 40,
+        "base_value": 130,
+        "added_value": 10,
         "formatted_value": "140.00",
     }
     return {

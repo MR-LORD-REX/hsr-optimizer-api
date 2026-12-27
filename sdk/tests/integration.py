@@ -6,6 +6,7 @@ Run explicitly with python -m pytest sdk/tests/integration.py after server setup
 import hoyo
 import httpx
 import pytest
+from hoyo.games.hsr.models.character import LightCone, Stat
 from hsr_opt import (
     Client,
     CustomMain,
@@ -83,6 +84,60 @@ async def test_hoyolab_character_uses_the_same_worker(client, character):
     assert result.sourceProvider == "hoyolab"
     assert len(result.relicScores) == 6
     assert any(issue.code == "DISPLAY_PRECISION" for issue in result.warnings)
+
+
+@pytest.mark.parametrize("provider", ["enka", "hoyolab"])
+async def test_combat_stats_compare_every_total_with_the_supplied_build(client, character, provider):
+    character.provider = provider
+    character.stats = {
+        "Speed": Stat(type="Speed", base_value=110, added_value=40, value=150),
+        "CriticalChance": Stat(type="CriticalChance", value=0.25),
+        "SPRatio": Stat(type="SPRatio", value=1),
+    }
+    main = CustomMain(eidolon=1, lightcone=None, superimposition=1)
+    result = await client.benchmark(character, custom_main=main)
+    stats = result.combatStats
+    for key, source in character.stats.items():
+        assert stats[key].base_value == source.value
+    assert stats["Speed"].added_value < 0
+    assert stats["CriticalChance"].added_value > 0
+    assert stats["SPRatio"].added_value == 0
+    assert stats["SPRatio"].formatted_value == "100.0%"
+    assert stats["MaxHP"].base_value > 0
+    assert set(result.deltaStats) == {key for key, row in stats.items() if row.value != row.base_value}
+    for key, row in stats.items():
+        assert row.added_value == pytest.approx(row.value - row.base_value)
+        assert row.formatted_value == Stat(type=key, value=row.value).formatted_value
+        if row.added_value:
+            assert result.deltaStats[key].delta_value == row.added_value
+
+
+async def test_changed_light_cone_recalculates_all_precombat_totals(client, character):
+    character.light_cone = LightCone(id=23057, superimpose=1, level=80, name="Test", stats=[])
+    character.stats = {"MaxHP": Stat(type="MaxHP", value=3100), "Speed": Stat(type="Speed", value=204)}
+    same = await client.benchmark(character, custom_main=CustomMain(eidolon=1, lightcone=23057, superimposition=1))
+    assert same.combatStats["MaxHP"].base_value == 3100
+    for cone, rank in [(20023, 1), (23057, 2), (None, 1)]:
+        main = CustomMain(eidolon=0, lightcone=cone, superimposition=rank)
+        changed = await client.benchmark(character, custom_main=main)
+        # A replacement relic request clears all provider totals and forces Fribbels to supply them.
+        native = await client.benchmark(character, relics=character.relics, custom_main=main)
+        assert changed.combatStats == native.combatStats
+        assert changed.deltaStats == native.deltaStats
+
+
+async def test_primary_damage_boosts_belong_to_the_acting_character(client, character):
+    character.id = 1308  # Acheron
+    result = await client.benchmark(character)
+    assert result.deltaStats["ThunderAddedRatio"].added_value > 0
+    for key, primary in result.primaryActionStats.items():
+        assert primary.base_value is None and primary.added_value is None
+        assert result.combatStats[key].value == primary.value
+
+    character.id = 1407  # Castorice's primary attack comes from Netherwing.
+    result = await client.benchmark(character)
+    assert result.primaryEntityId == "Netherwing"
+    assert result.combatStats["CriticalDamage"].value != result.primaryActionStats["CriticalDamage"].value
 
 
 async def test_changed_character_model_warns_then_reports_rejected_field(

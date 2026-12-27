@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -39,18 +39,23 @@ try {
   );
   const sets = await rpc("availableSets");
   assert(sets.sets.some((s) => s.teammateOptions.length > 1));
-  const capture = JSON.parse(
-    readFileSync(resolve(root, "src/runs/showcase-pairs.sanitized.json")),
-  );
-  const pair =
-    capture.pairs.find((p) => p.enka && p.hoyolab && p.engineId === "1506") ??
-    capture.pairs.find((p) => p.enka && p.hoyolab);
+  const capturePath = resolve(root, "src/runs/showcase-pairs.sanitized.json");
+  const pairs = existsSync(capturePath) ? JSON.parse(readFileSync(capturePath)).pairs : [];
+  const pair = pairs.find((p) => p.enka && p.hoyolab && p.engineId === "1506") ??
+    pairs.find((p) => p.enka && p.hoyolab);
+  function characterFor(provider) {
+    if (pair) return pair[provider].model;
+    const path = resolve(root, `src/http/req/benchmark_default_${provider}.json`);
+    return JSON.parse(readFileSync(path)).body.mainCharacter.character;
+  }
+  const enka = characterFor("enka");
+  const engineId = pair?.engineId ?? String(enka.id);
   const body = {
     mainCharacter: {
       meta: { provider: "enka", schema_version: 1 },
-      character: pair.enka.model,
+      character: enka,
     },
-    engineCharacterId: pair.engineId,
+    engineCharacterId: engineId,
     scoringMode: "auto",
   };
   const base = await rpc("benchmark", { body, requestId: "smoke-base" });
@@ -63,18 +68,20 @@ try {
   assert(!("icon_sources" in base.combatStats.MaxHP));
   assert(base.combatStats.SPRatio.value >= 1);
   assert.equal(base.combatStats.SPRatio.formatted_value.endsWith("%"), true);
-  assert(Math.abs(base.combatStats.MaxHP.base_value + base.combatStats.MaxHP.added_value - base.combatStats.MaxHP.value) < 1e-7);
-  assert.equal(base.combatStats.CriticalChance.base_value, null);
   assert(Object.keys(base.deltaStats).length > 0);
-  for (const [key, stat] of Object.entries(base.deltaStats)) {
-    const { delta_value, ...battle } = stat;
-    assert.deepEqual(battle, base.combatStats[key]);
-    assert(Math.abs(delta_value) > 1e-7);
+  for (const [key, stat] of Object.entries(base.combatStats)) {
+    assert.equal(stat.base_value, enka.stats[key].value);
+    assert.equal(stat.added_value, stat.value - stat.base_value);
+    if (stat.added_value === 0) {
+      assert(!(key in base.deltaStats));
+    } else {
+      assert.deepEqual(base.deltaStats[key], { ...stat, delta_value: stat.added_value });
+    }
   }
   assert.deepEqual(base.relicScores.map(relic => relic.type), [1, 2, 3, 4, 5, 6]);
   const statCatalog = await rpc("availableStats");
   assert.deepEqual(statCatalog.stats.map(stat => stat.id).sort(), Object.keys(base.combatStats).sort());
-  const defaultTeam = await rpc("getDefaultTeam", { charId: pair.engineId });
+  const defaultTeam = await rpc("getDefaultTeam", { charId: engineId });
   const members = defaultTeam.configuredTeam;
   members[0].ornamentSetId = "310";
   const configured = await rpc("benchmark", { body: { ...body, team: members } });
@@ -110,7 +117,7 @@ try {
       ...body,
       mainCharacter: {
         meta: { provider: "hoyolab", schema_version: 1 },
-        character: pair.hoyolab.model,
+        character: characterFor("hoyolab"),
       },
     },
     requestId: "smoke-owner",
@@ -130,7 +137,7 @@ try {
   console.log(
     JSON.stringify({
       workerSmoke: "passed",
-      characterId: pair.engineId,
+      characterId: engineId,
       checks: [
         "catalogs",
         "full reference searches",
