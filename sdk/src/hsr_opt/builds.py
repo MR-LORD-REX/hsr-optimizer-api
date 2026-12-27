@@ -9,6 +9,7 @@ from hoyo import Language
 from hoyo.core.models import ResponseMeta
 from hoyo.games.hsr.models.character import Character, Relic
 
+from .errors import NotEligibleError
 from .models import (
     BenchmarkRequest,
     ConfiguredTeammate,
@@ -16,6 +17,7 @@ from .models import (
     FetchCharacterEnvelope,
     ScoringMode,
 )
+from .models.benchmark.eligibility import relic_slots_issue
 
 
 class CharacterSnapshot(Protocol):
@@ -75,8 +77,10 @@ def build_request(
         pieces = list(relics)
         if not all(isinstance(piece, Relic) for piece in pieces):
             raise TypeError("relics must contain hoyo-py Relic objects.")
-        if len(pieces) != 6 or {int(piece.type) for piece in pieces} != set(range(1, 7)):
-            raise ValueError("Supply one relic for each of the six slots.")
+        issue = relic_slots_issue(pieces, "mainCharacter.character.relics")
+        if issue is not None:
+            issue.message = "Supply one relic for each of the six slots."
+            raise NotEligibleError(issue)
         # Only the six pieces drive Fribbels. Do not carry stale set summaries
         # or out-of-combat totals from the original equipment.
         build = build.model_copy(

@@ -14,7 +14,7 @@ class HoyoVersionWarning(UserWarning):
 
 
 class OptimizerError(Exception):
-    """Base exception for SDK transport, API, and response failures."""
+    """Base exception for SDK failures."""
 
 
 class TransportError(OptimizerError):
@@ -26,10 +26,13 @@ class InvalidResponseError(OptimizerError):
 
 
 class APIError(OptimizerError):
-    """An HTTP error with the API's safe validation details, when available."""
+    """An API failure with safe validation details, when available."""
 
     sdk_version = __version__
     _prefix = ""
+
+    def _status_text(self) -> str:
+        return f"HTTP {self.status_code}"
 
     def __init__(
         self,
@@ -54,7 +57,7 @@ class APIError(OptimizerError):
         self.hoyo_py_version = hoyo_py_version
 
         location = f" at {self.path}" if self.path else ""
-        message = f"{self._prefix}HTTP {status_code} [{self.code}]{location}. {details[0].message}"
+        message = f"{self._prefix}{self._status_text()} [{self.code}]{location}. {details[0].message}"
         if capabilities and status_code in (400, 422):
             message += f" Installed hoyo-py {self.hoyo_py_version}."
             if self.supported_hoyo_py_version == "unknown":
@@ -65,6 +68,17 @@ class APIError(OptimizerError):
                 )
             message += f" hsr-opt {self.sdk_version}."
         super().__init__(message)
+
+
+class NotEligibleError(APIError, ValueError):
+    """The SDK rejected an ineligible build before making any HTTP request."""
+
+    def __init__(self, detail: ErrorDetail) -> None:
+        # Retain the API's validation status for existing APIError handlers.
+        super().__init__(422, [detail])
+
+    def _status_text(self) -> str:
+        return "Benchmark build is not eligible"
 
 
 class ModelMismatchError(APIError):

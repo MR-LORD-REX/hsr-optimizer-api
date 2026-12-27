@@ -15,7 +15,13 @@ from packaging.version import InvalidVersion, Version
 from pydantic import BaseModel, ValidationError
 
 from .builds import CharacterInput, _kit_id, benchmark_payload, build_request
-from .errors import HoyoVersionWarning, InvalidResponseError, TransportError, api_error
+from .errors import (
+    HoyoVersionWarning,
+    InvalidResponseError,
+    NotEligibleError,
+    TransportError,
+    api_error,
+)
 from .models import (
     BenchmarkRequest,
     BenchmarkResponse,
@@ -32,6 +38,7 @@ from .models import (
     SetsResponse,
     StatsResponse,
 )
+from .models.benchmark.eligibility import build_eligibility_issue
 from .version import __version__
 
 DEFAULT_BASE_URL = "https://hsr-optimizer-api.onrender.com"
@@ -171,6 +178,7 @@ class Client:
 
         Pass exactly three teammates for a configured team, six relics for a
         replacement build, or a CustomMain to change eidolon and light cone.
+        Ineligible builds raise NotEligibleError before any HTTP request.
         """
         if isinstance(character, BenchmarkRequest):
             if (
@@ -190,6 +198,10 @@ class Client:
                 scoring_mode=scoring_mode,
                 engine_character_id=engine_character_id,
             )
+
+        issue = build_eligibility_issue(request.mainCharacter.character)
+        if issue is not None:
+            raise NotEligibleError(issue)
 
         capabilities = await self.get_capabilities()
         supported = capabilities.supportedHoyoPyVersion

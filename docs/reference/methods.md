@@ -62,7 +62,7 @@ async def run(client: Client, character: CharacterInput) -> BenchmarkResponse:
 
 You can also pass the first four arguments as `await client.benchmark(character, team, relics, custom_main)`. The scoring mode and engine ID are keyword-only.
 
-The first call also requests capabilities for the [version comparison](../guides/versions-and-errors.md). The SDK sends `team=true` if a team is supplied and `customMain=true` if main overrides are supplied.
+The SDK checks the final build locally and raises `NotEligibleError` before making any HTTP request if the build fails. The first eligible call requests capabilities for the [version comparison](../guides/versions-and-errors.md). The SDK sends `team=true` if a team is supplied and `customMain=true` if main overrides are supplied.
 
 ## Local operations
 

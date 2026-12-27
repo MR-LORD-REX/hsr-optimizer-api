@@ -6,7 +6,7 @@ import httpx
 import pytest
 from hoyo import Language, PlayerInfo
 from hoyo.core.models import ResponseMeta
-from hoyo.games.hsr.models.character import Player, PlayerStats
+from hoyo.games.hsr.models.character import LightCone, Player, PlayerStats, Stat
 from hoyo.games.hsr.models.characters import EnkaCharacter, OwnedCharacter
 from hsr_opt import (
     APIError,
@@ -17,6 +17,7 @@ from hsr_opt import (
     CustomMain,
     HoyoVersionWarning,
     ModelMismatchError,
+    NotEligibleError,
     build_request,
 )
 from hsr_opt.models import DeltaStatValue, RelicScore
@@ -142,6 +143,105 @@ def test_replacement_relics_and_local_validation(character):
         build_request(character, team=[])
     with pytest.raises(ValidationError):
         CustomMain(eidolon=3, lightcone=None, superimposition=2)
+
+
+@pytest.mark.parametrize("source", ["character", "snapshot", "prepared", "replacement"])
+@pytest.mark.parametrize("problem", ["missing", "duplicate", "unfinished", "low_rarity"])
+async def test_ineligible_relics_make_no_http_requests(character, source, problem):
+    relics = character.model_copy(deep=True).relics
+    if problem == "missing":
+        relics.pop()
+    elif problem == "duplicate":
+        relics[-1] = relics[0]
+    elif problem == "unfinished":
+        relics[0].level = 14
+    else:
+        relics[0].rarity = 4
+
+    request = build_request(character) if source in {"snapshot", "prepared"} else None
+    if request is not None:
+        request.mainCharacter.character.relics = relics
+    elif source == "character":
+        character.relics = relics
+    argument = request.mainCharacter if source == "snapshot" else request or character
+    options = {"relics": relics} if source == "replacement" else {}
+
+    def handle(req):
+        pytest.fail(f"Unexpected HTTP request to {req.url.path}")
+
+    async with Client(transport=httpx.MockTransport(handle)) as client:
+        with pytest.raises(NotEligibleError, match="not eligible") as exc:
+            await client.benchmark(argument, **options)
+
+    error = exc.value
+    assert isinstance(error, APIError)
+    assert error.status_code == 422
+    assert error.request_id is None
+    if problem in {"missing", "duplicate"}:
+        assert error.code == "INCOMPLETE_OR_DUPLICATE_RELIC_SLOTS"
+        assert error.path == "mainCharacter.character.relics"
+    else:
+        assert error.code == "UNSUPPORTED_RELIC_NORMALIZATION"
+        assert error.path == "mainCharacter.character.relics[0]"
+
+
+@pytest.mark.parametrize(
+    "problem,code,path",
+    [
+        ("level", "INVALID_CHARACTER_LEVEL_OR_EIDOLON", ""),
+        ("eidolon", "INVALID_CHARACTER_LEVEL_OR_EIDOLON", ""),
+        ("light_cone", "INVALID_LIGHT_CONE_LEVEL", ".light_cone"),
+        ("relic_shape", "INVALID_RELIC_SHAPE", ".relics[0]"),
+        ("relic_stat", "NON_FINITE_STAT", ".relics[0]"),
+        ("character_stat", "NON_FINITE_STAT", ".stats"),
+    ],
+)
+async def test_other_build_checks_make_no_http_requests(character, problem, code, path):
+    if problem == "level":
+        character.level = 81
+    elif problem == "eidolon":
+        character.eidolons_unlocked = 7
+    elif problem == "light_cone":
+        character.light_cone = LightCone(id=23057, superimpose=1, level=81, name="Test", stats=[])
+    elif problem == "relic_shape":
+        character.relics[0].stats = []
+    elif problem == "relic_stat":
+        character.relics[0].stats[0].value = float("nan")
+    else:
+        character.stats = {"Speed": Stat(type="Speed", value=float("inf"))}
+
+    def handle(req):
+        pytest.fail(f"Unexpected HTTP request to {req.url.path}")
+
+    async with Client(transport=httpx.MockTransport(handle)) as client:
+        with pytest.raises(NotEligibleError) as exc:
+            await client.benchmark(character)
+    assert (exc.value.code, exc.value.path) == (code, f"mainCharacter.character{path}")
+
+
+async def test_valid_replacements_can_make_an_ineligible_character_eligible(
+    character, capabilities, result
+):
+    relics = character.relics
+    character.relics = []
+    character.level = 60
+    calls = []
+
+    def handle(req):
+        calls.append(req.url.path)
+        if req.method == "GET":
+            return httpx.Response(200, json=capabilities)
+        parsed = BenchmarkRequest.model_validate_json(req.content)
+        assert parsed.mainCharacter.character.relics == relics
+        assert parsed.mainCharacter.character.level == 60
+        assert parsed.mainCharacter.character.light_cone is None
+        return httpx.Response(200, json=result)
+
+    async with Client(transport=httpx.MockTransport(handle)) as client:
+        await client.benchmark(character, relics=relics)
+
+    assert calls == ["/api/capabilities", "/api/benchmark"]
+    assert character.relics == []
 
 
 @pytest.mark.parametrize("swap", [False, True])

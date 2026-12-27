@@ -1,10 +1,10 @@
 """Benchmark request, kit, and configured-set validation."""
 from __future__ import annotations
 
-import math
 from dataclasses import dataclass
 from hoyo.games.hsr.models.character import Character
 from models.common import SetCategory
+from models.benchmark.eligibility import build_eligibility_issue
 from models.benchmark.request import BenchmarkRequest
 from .errors import ContractError
 
@@ -90,23 +90,9 @@ def resolve_engine_character_id(
 
 def validate_build_shape(character: Character, path: str) -> None:
     """Shape guard; source precision, preview safety, and kit fidelity are separate gates."""
-    if not 1 <= character.level <= 80 or not 0 <= character.eidolons_unlocked <= 6:
-        raise ContractError("INVALID_CHARACTER_LEVEL_OR_EIDOLON", path, "Character level or eidolon is outside game bounds.")
-    if character.light_cone and not 1 <= character.light_cone.level <= 80:
-        raise ContractError("INVALID_LIGHT_CONE_LEVEL", path + ".light_cone", "Light cone level is outside game bounds.")
-    if len(character.relics) != 6 or {int(r.type) for r in character.relics} != set(range(1, 7)):
-        raise ContractError("INCOMPLETE_OR_DUPLICATE_RELIC_SLOTS", path + ".relics", "Six unique equipped slots are required.")
-    for i, relic in enumerate(character.relics):
-        if relic.rarity != 5 or relic.level != 15:
-            raise ContractError("UNSUPPORTED_RELIC_NORMALIZATION", f"{path}.relics[{i}]", "This benchmark implementation requires six five-star +15 relics; unfinished and lower-rarity relics need an explicit normalization adapter.")
-        if not 0 <= relic.level <= 15 or not 1 <= len(relic.stats) <= 5:
-            raise ContractError("INVALID_RELIC_SHAPE", f"{path}.relics[{i}]", "Relic must have a main stat and at most four active substats.")
-        for stat in relic.stats:
-            if not math.isfinite(stat.value):
-                raise ContractError("NON_FINITE_STAT", f"{path}.relics[{i}]", "Stat values must be finite.")
-    for stat in character.stats.values():
-        if not math.isfinite(stat.value):
-            raise ContractError("NON_FINITE_STAT", path + ".stats", "Stat values must be finite.")
+    issue = build_eligibility_issue(character, path)
+    if issue is not None:
+        raise ContractError(issue.code, issue.path or path, issue.message)
 
 
 def validate_request(

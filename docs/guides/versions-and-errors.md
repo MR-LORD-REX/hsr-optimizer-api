@@ -27,10 +27,11 @@ async def show_versions(client: Client) -> None:
 
 ## What happens before a benchmark
 
-1. The first benchmark gets `/api/capabilities`. Concurrent calls on one client share the lookup. Catalog calls work independently.
-2. The SDK compares the installed and server-side hoyo-py releases using Python version rules. A difference emits `HoyoVersionWarning` and the SDK still sends the build. Compatible changes can succeed.
-3. If the server rejects the character structure or its source schema, `ModelMismatchError` shows the installed and supported hoyo-py versions, the API and SDK releases, and the API's validation details. A matching release can still produce an invalid build.
-4. Game rules such as an invalid light-cone path or an unfinished relic produce an `APIError` with the server's own code. Authentication and service failures also retain their HTTP status.
+1. The SDK checks the build after applying any replacement relics. It requires one five-star +15 relic per slot, valid character and light cone level bounds, valid relic stat counts, and finite stat values. A failure raises `NotEligibleError` before any network request.
+2. The first eligible benchmark gets `/api/capabilities`. Concurrent calls on one client share the lookup. Catalog calls work independently.
+3. The SDK compares the installed and server-side hoyo-py releases using Python version rules. A difference emits `HoyoVersionWarning` and the SDK still sends the build. Compatible changes can succeed.
+4. If the server rejects the character structure or its source schema, `ModelMismatchError` shows the installed and supported hoyo-py versions, the API and SDK releases, and the API's validation details. A matching release can still produce an invalid build.
+5. The server checks rules that depend on the deployed engine, including supported kits, scoring modes, and light cone paths. These rejections produce an `APIError` with the server's own code. Authentication and service failures also retain their HTTP status.
 
 Use `await client.get_capabilities(refresh=True)` to update cached versions after a server deploy. A fresh client also starts with an empty cache.
 
@@ -42,13 +43,15 @@ Use `await client.get_capabilities(refresh=True)` to update cached versions afte
 ```python
 from hsr_opt import (
     APIError, CharacterInput, Client, InvalidResponseError,
-    ModelMismatchError, TransportError,
+    ModelMismatchError, NotEligibleError, TransportError,
 )
 
 
 async def diagnose(client: Client, character: CharacterInput) -> None:
     try:
         result = await client.benchmark(character)
+    except NotEligibleError as error:
+        print(error.code, error.path, error.details[0].message)
     except ModelMismatchError as error:
         print(error.hoyo_py_version, error.supported_hoyo_py_version)
         for detail in error.details:
@@ -65,7 +68,7 @@ async def diagnose(client: Client, character: CharacterInput) -> None:
         print(result.benchmark.grade)
 ```
 
-`ModelMismatchError` inherits from `APIError`. Catch it first. All SDK transport and API exceptions inherit from `OptimizerError`. Pydantic validates local request models separately and can raise `ValidationError` before an HTTP request. Invalid argument combinations can raise `TypeError` or `ValueError`.
+`NotEligibleError` and `ModelMismatchError` inherit from `APIError`. Catch them first for specific handling. A local rejection has status code 422 for compatibility and has no request ID. All SDK transport and API exceptions inherit from `OptimizerError`. Pydantic validates local request models separately and can raise `ValidationError` before an HTTP request. Invalid argument combinations can raise `TypeError` or `ValueError`.
 
 ## Troubleshooting
 

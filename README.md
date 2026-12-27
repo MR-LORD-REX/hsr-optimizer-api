@@ -4,7 +4,7 @@ Benchmark a [hoyo-py](https://mr-lord-rex.github.io/hoyo-py/) character with Fri
 
 ## Python SDK
 
-Install the latest SDK release with Python 3.11 or later. This installs the release wheel directly without cloning the repository or its submodule.
+Install the published SDK release with Python 3.11 or later. This installs the release wheel directly without cloning the repository or its submodule.
 
 ```bash
 python -m pip install --upgrade https://github.com/MR-LORD-REX/hsr-optimizer-api/releases/download/sdk-v0.1.0/hsr_opt-0.1.0-py3-none-any.whl
@@ -36,7 +36,7 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
-Use a featured character with six five-star +15 relics. A HoYoLAB single-character result or a detailed hoyo-py `Character` works too. Set `Client(base_url="http://127.0.0.1:8080")` to use a different host. The optional `api_key` goes in `X-API-Key`.
+Use a featured character with six five-star +15 relics. A HoYoLAB single-character result or a detailed hoyo-py `Character` works too. Starting with SDK 0.1.1, `benchmark()` raises `NotEligibleError` for builds that fail the local checks before it calls the API. Set `Client(base_url="http://127.0.0.1:8080")` to use a different host. The optional `api_key` goes in `X-API-Key`.
 
 - [Installation](docs/getting-started/installation.md) and [basic usage](docs/getting-started/basic-usage.md)
 - [Teams, relic swaps and main overrides](docs/guides/advanced-usage.md)
@@ -107,7 +107,7 @@ The [publish workflow](.github/workflows/publish.yml) creates a GitHub Release w
 
 | Tag example | Version file | Release assets |
 | --- | --- | --- |
-| `sdk-v0.1.0` | [SDK version](sdk/src/hsr_opt/version.py) | Python wheel and source distribution |
+| `sdk-v0.1.1` | [SDK version](sdk/src/hsr_opt/version.py) | Python wheel and source distribution |
 | `api-v1.1.0` | [API version](src/api/__init__.py) | Server archive with the compiled Fribbels worker and separate OpenAPI schema |
 
 Both releases include `SHA256SUMS`. Use numeric `major.minor.patch` versions and push each tag separately. The workflow only publishes GitHub Releases. PyPI and Render remain separate.

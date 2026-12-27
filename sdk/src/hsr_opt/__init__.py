@@ -8,6 +8,7 @@ from .errors import (
     HoyoVersionWarning,
     InvalidResponseError,
     ModelMismatchError,
+    NotEligibleError,
     OptimizerError,
     TransportError,
 )
@@ -34,6 +35,7 @@ __all__ = [
     "HoyoVersionWarning",
     "InvalidResponseError",
     "ModelMismatchError",
+    "NotEligibleError",
     "OptimizerError",
     "TransportError",
     "__version__",
