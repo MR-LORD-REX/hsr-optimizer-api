@@ -7,7 +7,7 @@ Benchmark a [hoyo-py](https://mr-lord-rex.github.io/hoyo-py/) character with Fri
 Install the published SDK release with Python 3.11 or later. This installs the release wheel directly without cloning the repository or its submodule.
 
 ```bash
-python -m pip install --upgrade https://github.com/MR-LORD-REX/hsr-optimizer-api/releases/download/sdk-v0.1.0/hsr_opt-0.1.0-py3-none-any.whl
+python -m pip install --upgrade https://github.com/MR-LORD-REX/hsr-optimizer-api/releases/download/sdk-v0.1.1/hsr_opt-0.1.1-py3-none-any.whl
 ```
 
 To install from a repository checkout instead, run the following from its root. The SDK uses the hosted simulator by default.
